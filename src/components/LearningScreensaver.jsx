@@ -29,8 +29,8 @@ export default function LearningScreensaver({active,label,logo,kind}){
   return()=>{alive=false;cancelAnimationFrame(frame);resize.disconnect();observer.disconnect();document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',measure);motion.removeEventListener('change',sync);};
  },[active]);
  return <div ref={root} className="lg-screen-saver" data-bounces={state.current.hits} role="img" aria-label={`${label} bouncing logo screensaver`}>
-  <div ref={sprite} className="lg-saver-logo" aria-hidden="true">{logo?<span className="lg-saver-brand" style={{maskImage:`url("${logo}")`,WebkitMaskImage:`url("${logo}")`}}/>:kind==='overview'?<strong className="lg-saver-monogram">BB.</strong>:<SubjectMark kind={kind}/>}
-   <span>{label}</span>
+  <div ref={sprite} className="lg-saver-logo" aria-hidden="true">{logo?<span className="lg-saver-brand" style={{maskImage:`url("${logo}")`,WebkitMaskImage:`url("${logo}")`}}/>:kind==='overview'?<strong className="lg-saver-monogram">BB</strong>:<SubjectMark kind={kind}/>}
+   {kind!=='overview'&&<span>{label}</span>}
   </div>
  </div>;
 }

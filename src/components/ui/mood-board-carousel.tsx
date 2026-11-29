@@ -22,7 +22,14 @@ export function MoodBoardGallery({media,layout=0,paused=false,onActivate}:MoodBo
  const railCount=layout===2?3:4,size=Math.ceil(media.length/railCount),groups=Array.from({length:railCount},(_,i)=>media.slice(i*size,(i+1)*size)).map(group=>group.length?group:media.slice(0,1));
  useEffect(()=>{
   const node=root.current;if(!node)return;const preference=matchMedia('(prefers-reduced-motion: reduce)');let disposed=false;
-  const sync=()=>motions.current.forEach(a=>{if(visible.current&&!held.current&&!document.hidden&&!preference.matches&&!focused.current)a.play();else a.pause()});engine.current=sync;
+  const videoNodes=[...node.querySelectorAll<HTMLVideoElement>('video')],visibleVideos=new Set<HTMLVideoElement>();
+  const sync=()=>{
+   const running=visible.current&&!held.current&&!document.hidden&&!preference.matches&&!focused.current;
+   motions.current.forEach(a=>{if(running)a.play();else a.pause()});
+   for(const video of videoNodes){if(running&&visibleVideos.has(video)){video.muted=true;if(video.paused)video.play().catch(()=>{});}else video.pause();}
+  };engine.current=sync;
+  const videoObserver=new IntersectionObserver(entries=>{for(const entry of entries){const video=entry.target as HTMLVideoElement;if(entry.isIntersecting&&entry.intersectionRatio>=.12)visibleVideos.add(video);else visibleVideos.delete(video);}sync();},{root:node,threshold:[0,.12]});
+  videoNodes.forEach(video=>videoObserver.observe(video));
   const measure=()=>{
    const w=node.clientWidth,h=node.clientHeight,phone=w<700,gap=phone?12:20;node.style.setProperty('--mood-gap',gap+'px');
    const first=motions.current[0];if(first)phase.current=Number(first.currentTime||0)/(Number(first.effect?.getTiming().duration)||1);
@@ -45,10 +52,10 @@ export function MoodBoardGallery({media,layout=0,paused=false,onActivate}:MoodBo
   };
   const observer=new IntersectionObserver(([entry])=>{visible.current=entry.isIntersecting;sync()},{threshold:.02});observer.observe(node);
   const resize=new ResizeObserver(()=>{if(!disposed)measure()});resize.observe(node);document.addEventListener('visibilitychange',sync);preference.addEventListener('change',sync);measure();
-  return()=>{const first=motions.current[0];if(first)phase.current=Number(first.currentTime||0)/(Number(first.effect?.getTiming().duration)||1);disposed=true;engine.current=null;observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync);preference.removeEventListener('change',sync);motions.current.forEach(a=>a.cancel());motions.current=[]};
+  return()=>{const first=motions.current[0];if(first)phase.current=Number(first.currentTime||0)/(Number(first.effect?.getTiming().duration)||1);disposed=true;engine.current=null;videoObserver.disconnect();videoNodes.forEach(video=>video.pause());visibleVideos.clear();observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',sync);preference.removeEventListener('change',sync);motions.current.forEach(a=>a.cancel());motions.current=[]};
  },[media,layout]);
  useEffect(()=>{engine.current?.()},[paused]);
  return <div className='mood-perimeter' data-layout={layout} ref={root} aria-label='Personal mood board' onFocusCapture={event=>{const tile=event.target as HTMLElement;focused.current=tile.matches(':focus-visible');if(focused.current&&tile.tabIndex===0){const rail=Number(tile.closest<HTMLElement>('.mood-rail')?.dataset.rail),slot=Number(tile.dataset.slot),animation=motions.current[rail];if(animation){const reverse=rail===0||rail===3,progress=reverse?1-slot/groups[rail].length:slot/groups[rail].length;animation.currentTime=Math.min(.99999,progress)*Number(animation.effect?.getTiming().duration||0)}}engine.current?.()}} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget)){focused.current=false;engine.current?.()}}}>
-  {groups.map((group,rail)=><div className={'mood-rail is-'+['top','bottom','left','right'][rail]} data-rail={rail} key={rail}><div className='mood-rail-track' ref={node=>{tracks.current[rail]=node}}>{Array.from({length:4},(_,copy)=>group.map((item,i)=><button className='mood-frame' data-slot={i} type='button' key={`${copy}-${i}`} aria-label={`Explore ${item.alt}`} aria-hidden={copy>0?true:undefined} tabIndex={copy>0?-1:0} onClick={event=>onActivate(item.collection,item.entry||0,event.currentTarget)}><div className='mood-frame-face' key={item.src} style={{'--reveal-delay':`${rail*25+i*30}ms`} as CSSProperties}><img src={item.src} alt='' decoding='async' loading='eager' draggable={false}/><span aria-hidden='true'>↗</span></div></button>))}</div></div>)}
+  {groups.map((group,rail)=><div className={'mood-rail is-'+['top','bottom','left','right'][rail]} data-rail={rail} key={rail}><div className='mood-rail-track' ref={node=>{tracks.current[rail]=node}}>{Array.from({length:4},(_,copy)=>group.map((item,i)=><button className='mood-frame' data-slot={i} type='button' key={`${copy}-${i}`} aria-label={`Explore ${item.alt}`} aria-hidden={copy>0?true:undefined} tabIndex={copy>0?-1:0} onClick={event=>onActivate(item.collection,item.entry||0,event.currentTarget)}><div className='mood-frame-face' key={item.src} style={{'--reveal-delay':`${rail*25+i*30}ms`} as CSSProperties}><img src={item.src} alt='' decoding='async' loading='eager' draggable={false}/>{item.video&&<video src={item.video} poster={item.src} muted loop playsInline preload='none' disableRemotePlayback tabIndex={-1} aria-hidden='true' onLoadedData={event=>{event.currentTarget.dataset.ready='true'}} onError={event=>{delete event.currentTarget.dataset.ready}}/>}<span aria-hidden='true'>↗</span></div></button>))}</div></div>)}
  </div>;
 }

@@ -3,7 +3,7 @@ import {monitorPowerSound} from './learningSound.js';
 import LearningScreensaver from './LearningScreensaver.jsx';
 import './retro-learning-frame.css';
 
-export default function RetroLearningFrame({children,active,label='Learning',logo,kind}){
+export default function RetroLearningFrame({children,active,label='Learning',logo,kind,onStandbyChange}){
  const [mode,setMode]=useState('content');
  useEffect(()=>{
   if(mode!=='powering-off'&&mode!=='powering-on')return;
@@ -11,6 +11,7 @@ export default function RetroLearningFrame({children,active,label='Learning',log
   return()=>clearTimeout(timer);
  },[mode]);
  const standby=mode==='powering-off'||mode==='screensaver';
+ useEffect(()=>{onStandbyChange?.(standby)},[standby,onStandbyChange]);
  const toggle=event=>{event.stopPropagation();const powerOn=standby;monitorPowerSound(powerOn);setMode(powerOn?'powering-on':'powering-off');};
  return <div className="lg-monitor" data-active={active} data-mode={mode}>
   <div className="lg-monitor-casing" aria-hidden="true"><span className="lg-monitor-vents"/><span className="lg-monitor-name">LEARN / BUILD</span><span className="lg-monitor-power"/></div>

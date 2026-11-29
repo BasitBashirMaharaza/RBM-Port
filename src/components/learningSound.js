@@ -13,7 +13,7 @@ export function unlockLearningSound(){
    transientNoise=context.createBuffer(1,Math.ceil(context.sampleRate*.05),context.sampleRate);const transientSamples=transientNoise.getChannelData(0);for(let i=0;i<transientSamples.length;i++)transientSamples[i]=Math.random()*2-1;
    friction=context.createBufferSource();friction.buffer=noise;friction.loop=true;frictionBand=context.createBiquadFilter();frictionBand.type='bandpass';frictionBand.frequency.value=900;frictionBand.Q.value=.8;frictionLevel=context.createGain();frictionLevel.gain.value=0;friction.connect(frictionBand).connect(frictionLevel).connect(sliderPan);friction.start();
   }
-  if(context.state==='suspended')context.resume().catch(()=>{});
+  if(context.state==='suspended')context.resume().catch(()=>{});warmComputerSamples();
  }catch{/* Audio support must never gate the gallery. */}
 }
 function ready(){return allowed()&&context?.state==='running';}
@@ -43,7 +43,7 @@ export function computerSound(phase){
 }
 export function stopLearningSound(){clearTimeout(tail);if(context?.state==='running')frictionLevel.gain.setTargetAtTime(0,context.currentTime,.015);sources.forEach(source=>{try{source.stop();}catch{}});}
 export function disposeLearningSound(){
- stopLearningSound();sources.clear();
+ stopLearningSound();sources.clear();sampleVoices.clear();for(const sample of Object.values(computerSamples)){sample.owner=null;sample.decoded=null;sample.decoding=null;}
  try{friction?.stop();friction?.disconnect();frictionBand?.disconnect();frictionLevel?.disconnect();sliderPan?.disconnect();bus?.disconnect();}catch{/* Already stopped. */}
  context?.close().catch(()=>{});context=bus=sliderPan=noise=transientNoise=friction=frictionLevel=frictionBand=undefined;
 }
@@ -51,5 +51,49 @@ export function disposeLearningSound(){
 export function monitorPowerSound(powerOn=false){
  unlockLearningSound();
  const play=()=>{if(!ready())return;stopLearningSound();if(powerOn){tone(370,1050,.018,.26);burst({gain:.025,decay:.06,band:1800,q:.7});}else{tone(1350,180,.018,.24);tone(150,58,.024,.12);burst({gain:.035,decay:.035,hp:1700,lp:5500,q:.6});}};
+ if(context?.state==='suspended')context.resume().then(play).catch(()=>{});else play();
+}
+
+// User-provided recordings. Only silent padding is trimmed; pitch is unchanged.
+const computerSamples={
+ 'keyboard-key':{url:'/audio/keyboard-key.mp3'},
+ 'keyboard-wide-key':{url:'/audio/keyboard-wide-key.mp3'},
+ 'mouse-click':{url:'/audio/mouse-click.mp3'},
+};
+const sampleVoices=new Map();
+function sampleBytes(sample){
+ if(!sample.request)sample.request=fetch(sample.url).then(response=>{if(!response.ok)throw Error('Sample unavailable');return response.arrayBuffer()}).catch(()=>{sample.request=null;return null});
+ return sample.request;
+}
+export function preloadComputerSamples(){Object.values(computerSamples).forEach(sample=>{sampleBytes(sample)});}
+async function decodedSample(sample){
+ const owner=context;if(!owner)return null;
+ if(sample.owner===owner&&sample.decoded)return sample.decoded;
+ if(sample.owner===owner&&sample.decoding)return sample.decoding;
+ sample.owner=owner;
+ sample.decoding=sampleBytes(sample).then(async bytes=>{
+  if(!bytes||context!==owner)return null;
+  const buffer=await owner.decodeAudioData(bytes.slice(0));if(context!==owner)return null;
+  let peak=0;const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+  for(const channel of channels)for(let i=0;i<channel.length;i++)peak=Math.max(peak,Math.abs(channel[i]));
+  const threshold=Math.max(.003,peak*.018);let first=buffer.length,last=0;
+  for(const channel of channels)for(let i=0;i<channel.length;i++)if(Math.abs(channel[i])>threshold){first=Math.min(first,i);last=Math.max(last,i);}
+  const start=Math.max(0,first/buffer.sampleRate-.004),end=Math.min(buffer.duration,last/buffer.sampleRate+.025);
+  const decoded={buffer,start,duration:Math.max(.025,end-start),gain:Math.min(.8,.38/Math.max(.1,peak))};sample.decoded=decoded;return decoded;
+ }).catch(()=>{sample.decoding=null;return null});
+ return sample.decoding;
+}
+function warmComputerSamples(){if(context)Object.values(computerSamples).forEach(sample=>{decodedSample(sample)});}
+export function computerStressSound(kind='key',side=1,key=''){
+ unlockLearningSound();const name=kind==='mouse'?'mouse-click':/^[!-~]$/.test(key)?'keyboard-key':'keyboard-wide-key';
+ const owner=context,requested=performance.now();
+ const play=()=>decodedSample(computerSamples[name]).then(sample=>{
+  if(!sample||!ready()||context!==owner||performance.now()-requested>600)return;
+  if(sampleVoices.size>=6){const[first,level]=sampleVoices.entries().next().value;sampleVoices.delete(first);level.gain.setTargetAtTime(.0001,context.currentTime,.003);try{first.stop(context.currentTime+.012)}catch{}}
+  const source=context.createBufferSource(),level=context.createGain(),at=context.currentTime;source.buffer=sample.buffer;source.playbackRate.value=1;
+  level.gain.setValueAtTime(.0001,at);level.gain.linearRampToValueAtTime(sample.gain,at+.002);level.gain.setValueAtTime(sample.gain,at+Math.max(.003,sample.duration-.01));level.gain.linearRampToValueAtTime(.0001,at+sample.duration);
+  source.connect(level).connect(bus);sources.add(source);sampleVoices.set(source,level);source.onended=()=>{source.disconnect();level.disconnect();sources.delete(source);sampleVoices.delete(source)};
+  source.start(at,sample.start,sample.duration);document.querySelector('#education')?.setAttribute('data-last-computer-sound',name);
+ });
  if(context?.state==='suspended')context.resume().then(play).catch(()=>{});else play();
 }

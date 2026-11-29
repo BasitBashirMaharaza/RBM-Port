@@ -2,7 +2,7 @@ import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 
 export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}){
- const root=useRef(null),audio=useRef(null),closeRef=useRef(()=>{}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
+ const root=useRef(null),audio=useRef(null),video=useRef(null),closeRef=useRef(()=>{}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
  const themes={trails:['FIELD JOURNAL','↟'],music:['RECORD SLEEVE','◎'],cinema:['SCREENING NOTES','▤'],games:['PLAYER FILE','✛'],social:['A SMALL CONNECTION','↗']};
  const [edition,symbol]=themes[book.id];
  useLayoutEffect(()=>{
@@ -21,7 +21,7 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
    for(const child of node.children)if(child!==image&&child.tagName!=='AUDIO')fades.push(child.animate([{opacity:0},{opacity:1}],{duration:220,delay:160,fill:'both'}));
   }
   const close=(immediate=false)=>{
-   if(closing||disposed)return;closing=true;audio.current?.pause();
+   if(closing||disposed)return;closing=true;audio.current?.pause();video.current?.pause();
    if(immediate||reduce){onClosed();return;}
    const current=getComputedStyle(node).transform;motion?.cancel();fades.forEach(a=>a.cancel());
    const destination=trigger?.isConnected?trigger.getBoundingClientRect():anchor;
@@ -35,9 +35,9 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
   const cancel=event=>{event.preventDefault();close(true)};
   const resize=()=>close(true);node.addEventListener('pointerdown',outside);node.addEventListener('cancel',cancel);window.addEventListener('resize',resize);
   node.querySelector('button')?.focus({preventScroll:true});
-  return()=>{disposed=true;motion?.cancel();fades.forEach(a=>a.cancel());node.removeEventListener('pointerdown',outside);node.removeEventListener('cancel',cancel);window.removeEventListener('resize',resize);audio.current?.pause();node.close();document.body.style.overflow=overflow;trigger?.focus({preventScroll:true})};
+  return()=>{disposed=true;motion?.cancel();fades.forEach(a=>a.cancel());node.removeEventListener('pointerdown',outside);node.removeEventListener('cancel',cancel);window.removeEventListener('resize',resize);audio.current?.pause();video.current?.pause();node.close();document.body.style.overflow=overflow;trigger?.focus({preventScroll:true})};
  },[]);
- useEffect(()=>{const hide=()=>{if(document.hidden)audio.current?.pause()};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
+ useEffect(()=>{const hide=()=>{if(document.hidden){audio.current?.pause();video.current?.pause();}};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  const play=async()=>{const node=audio.current;if(!node)return;setError('');if(!node.paused){node.pause();return}try{if(node.error)node.load();await node.play()}catch(cause){if(cause.name!=='AbortError')setError('Preview unavailable. Try the streaming links.')}};
  const facts=[['Artist',entry.artist],['Profile',entry.handle],['Released',entry.year],['Format',entry.kind],['Genre',entry.genre],['Creator',entry.credit],['Publisher',entry.publisher],['Location',entry.region],['Elevation',entry.altitude],['Terrain',entry.terrain]].filter(([,value])=>value);
  const labels={trails:'A NOTE FROM THE TRAIL',music:'ON THE RECORD',cinema:'THE STORY',games:'INSIDE THE WORLD',social:'BEHIND THE PROFILE'};
@@ -46,10 +46,10 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
  const chunk=matchMedia('(max-height:650px)').matches?90:200;
  const pages=paragraphs.flatMap(text=>text.match(new RegExp('.{1,'+chunk+'}(?:\\s|$)','g'))||[text]);
  if(entry.route)pages.push(entry.route.join(' → '));
- return createPortal(<dialog ref={root} className={'mood-card-preview mood-stage-preview mood-preview-'+book.id+(playing?' is-playing':'')} role='dialog' aria-modal='true' aria-labelledby={id} style={{'--preview-color':entry.accent||book.color}}>
+ return createPortal(<dialog ref={root} className={'mood-card-preview mood-stage-preview mood-preview-'+book.id+(playing?' is-playing':'')+(entry.video?' has-trail-video':'')} role='dialog' aria-modal='true' aria-labelledby={id} style={{'--preview-color':entry.accent||book.color}}>
   <img className='mood-preview-flight-art' src={src} alt='' aria-hidden='true'/>
   <header><span><b aria-hidden='true'>{symbol}</b> {edition}</span><button type='button' aria-label='Close card preview' onClick={()=>closeRef.current()}>×</button></header>
-  <div className='mood-card-preview-summary'><div className='mood-card-preview-art'><img src={src} alt={entry.alt||entry.artAlt||entry.title}/>{entry.preview&&<button type='button' aria-label={(playing?'Pause ':'Preview ')+entry.title} onClick={play}>{playing?'Ⅱ':'▷'}</button>}</div><div><span>{entry.tag||entry.label||entry.collection||'A PERSONAL PICK'}</span><h3 id={id}>{entry.title}</h3>{entry.subtitle&&<small>{entry.subtitle}</small>}<dl className='mood-preview-facts'>{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></div>
+  <div className='mood-card-preview-summary'>{entry.video?<div className='mood-trail-video'><h3 id={id}>{entry.title}</h3><video ref={video} src={entry.video} poster={src} controls playsInline preload='metadata' aria-label={entry.title}/></div>:<><div className='mood-card-preview-art'><img src={src} alt={entry.alt||entry.artAlt||entry.title}/>{entry.preview&&<button type='button' aria-label={(playing?'Pause ':'Preview ')+entry.title} onClick={play}>{playing?'Ⅱ':'▷'}</button>}</div><div><span>{entry.tag||entry.label||entry.collection||'A PERSONAL PICK'}</span><h3 id={id}>{entry.title}</h3>{entry.subtitle&&<small>{entry.subtitle}</small>}<dl className='mood-preview-facts'>{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></>}</div>
   <div className='mood-card-preview-body'><span className='mood-preview-detail-label'>{labels[book.id]}</span><p key={page}>{pages[page]}</p>{pages.length>1&&<nav aria-label='Preview details'><button type='button' aria-label='Previous detail' disabled={page===0} onClick={()=>setPage(page-1)}>←</button><span>{String(page+1).padStart(2,'0')} / {String(pages.length).padStart(2,'0')}</span><button type='button' aria-label='Next detail' disabled={page===pages.length-1} onClick={()=>setPage(page+1)}>→</button></nav>}</div>
   <footer>{entry.url&&<a href={entry.url} target='_blank' rel='noreferrer'>{book.id==='music'?'Spotify':book.id==='games'?'Explore game':book.id==='social'?'Visit '+entry.title:'Explore title'} <span aria-hidden='true'>↗</span></a>}{entry.youtubeMusic&&<a href={entry.youtubeMusic} target='_blank' rel='noreferrer'>YouTube Music <span aria-hidden='true'>↗</span></a>}{entry.source&&<a href={entry.source} target='_blank' rel='noreferrer'>{entry.sourceName||'Route information'} <span aria-hidden='true'>↗</span></a>}</footer>
   {error&&<p className='mood-preview-error' role='alert'>{error}</p>}

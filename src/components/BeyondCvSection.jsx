@@ -12,7 +12,7 @@ export default memo(function BeyondCvSection(){
  activeRef.current=active;
  const media=useMemo(()=>{
   const book=beyondBooks[active];
-  const images=book.entries.map((entry,i)=>({src:entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`,alt:entry.title,collection:active,entry:i}));
+  const images=book.entries.map((entry,i)=>({src:entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`,alt:entry.title,collection:active,entry:i,video:entry.video}));
   return Array.from({length:Math.max(12,images.length)},(_,i)=>images[i%images.length]);
  },[active]);
  useEffect(()=>{const effects=createBeyondBookSound();sound.current=effects;return()=>{effects.dispose();sound.current=null}},[]);

@@ -1,10 +1,10 @@
-import {trekCollection} from './trekCollection.js';
+import {trekGallery} from './trekCollection.js';
 import {cinemaCollection} from './cinemaCollection.js';
 import {gamingCollection} from './gamingCollection.js';
 import {socialProfiles} from './socialProfiles.js';
 // Personal choices and profile URLs can be added here without changing the shelf.
 export const beyondBooks = [
- {id:'trails',title:'Trekking & camping',coverTitle:'The long way.',kicker:'OUTSIDE THE EVERYDAY',caption:'A little farther from the usual.',note:'Fresh air. Open skies. A different perspective.',color:'#b6c4a8',ink:'#283f35',entries:trekCollection,url:null,coverImage:null},
+ {id:'trails',title:'Trekking & camping',coverTitle:'The long way.',kicker:'OUTSIDE THE EVERYDAY',caption:'A little farther from the usual.',note:'Fresh air. Open skies. A different perspective.',color:'#b6c4a8',ink:'#283f35',entries:trekGallery,url:null,coverImage:null},
  {id:'music',video:'/beyond-cv/music/favourite-songs-cover.mp4',videoPoster:'/beyond-cv/music/favourite-songs-cover.jpg',title:'Favourite songs',coverTitle:'On repeat.',kicker:'THE PERSONAL SOUNDTRACK',caption:'A soundtrack for the in-between.',note:'Some things are better with a soundtrack.',color:'#c1b8de',ink:'#30293e',entries:[
   {title:'All the Stars',artist:'Kendrick Lamar & SZA',url:'https://open.spotify.com/track/3GCdLUSnKSMJhs4Tj6CV3s',youtubeMusic:'https://music.youtube.com/watch?v=JQbjS0_ZfJ0',cover:"/beyond-cv/music/01.jpg",preview:"/beyond-cv/music/previews/01.mp3",accent:"#b6a36c"},
   {title:'Loser',artist:'Tame Impala',url:'https://open.spotify.com/track/3RmFPuTTAjSQ2pbEd2j9oA',youtubeMusic:'https://music.youtube.com/watch?v=GQgL-Dk9sq0',cover:"/beyond-cv/music/02.jpg",preview:"/beyond-cv/music/previews/02.mp3",accent:"#a59bae"},
