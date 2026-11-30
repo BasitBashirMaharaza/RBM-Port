@@ -2,9 +2,9 @@
 .contact-studio {
   position: relative;
   z-index: 1;
-  padding: 18px clamp(8px, 1vw, 15px) clamp(8px, 1vw, 15px);
+  padding: 0;
   border-top: 0;
-  background: linear-gradient(180deg, var(--accent) 0 18px, var(--bg) 18px);
+  background: var(--accent);
   color: var(--accent-ink);
 }
 .contact-studio-panel {
@@ -14,7 +14,7 @@
   flex-direction: column;
   min-height: min(690px, 79svh);
   overflow: hidden;
-  border-radius: clamp(17px, 2vw, 28px);
+  border-radius: 0;
   background: var(--accent);
 }
 .contact-studio-topline,
@@ -115,35 +115,45 @@
   display: flex;
   align-items: end;
   justify-content: center;
-  min-height: clamp(220px, 31vh, 330px);
+  min-height: clamp(310px, 36vh, 390px);
   padding-inline: clamp(5px, 2vw, 28px);
 }
 .contact-studio-stage .footer-wordmark {
   display: block;
-  width: 100%;
-  max-width: 1500px;
+  width: calc(100% - clamp(100px, 12vw, 190px));
+  max-width: 1250px;
   padding: 0;
-  margin: 0 0 clamp(-29px, -2.5vw, -10px);
+  margin: 0 0 12px;
   border: 0;
   background: transparent;
   color: var(--accent-ink);
   cursor: pointer;
 }
 .contact-studio-stage .footer-wordmark-letters {
-  display: flex;
-  justify-content: center;
-  gap: .13em;
+  display: block;
+  width: 100%;
   white-space: nowrap;
-  font: italic 900 clamp(84px, 15.5vw, 250px)/.78 Newsreader, Georgia, serif;
+  text-align: center;
+  font: italic 900 clamp(72px, 13.5vw, 210px)/.92 Newsreader, Georgia, serif;
   letter-spacing: -.07em;
-  text-transform: lowercase;
-  -webkit-text-stroke: .018em currentColor;
+  text-rendering: geometricPrecision;
 }
-.footer-wordmark-letters > span { display: block; }
-.footer-wordmark.is-written .footer-wordmark-letters > span { animation: studio-name-in .75s cubic-bezier(.2,.8,.2,1) both; }
-.footer-wordmark.is-written .footer-wordmark-letters > span:last-child { animation-delay: .12s; }
-@keyframes studio-name-in { from { opacity: 0; transform: translate3d(0,.16em,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
-.contact-studio-stage .footer-wordmark-flourish { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer-wordmark:not(.is-written) .footer-wordmark-letters { visibility: hidden; }
+  .footer-wordmark.is-written .footer-wordmark-letters { animation: footer-name-reveal 2.35s .12s cubic-bezier(.55,.1,.35,1) both; }
+}
+@keyframes footer-name-reveal { from { clip-path: inset(0 100% 0 0); visibility: visible; } to { clip-path: inset(0 0 0 0); visibility: visible; } }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-studio-stage:not(.is-wordmark-visible) .studio-sticker { opacity: 0; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker { animation: footer-sticker-slap .55s cubic-bezier(.22,1.35,.36,1) both; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-wow { animation-delay: .48s; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-smile { animation-delay: .84s; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-heart { animation-delay: 1.3s; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-flower { animation-delay: 1.52s; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-hello { animation-delay: 1.83s; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-camera { animation-delay: 2.23s; }
+}
+@keyframes footer-sticker-slap { 0% { opacity: 0; scale: 1.7; translate: 0 -24px; } 62% { opacity: 1; scale: .91; translate: 0 2px; } 85% { scale: 1.04; translate: 0 0; } 100% { opacity: 1; scale: 1; translate: 0 0; } }
 .studio-sticker {
   position: absolute;
   z-index: 2;
@@ -160,17 +170,18 @@
   transition: transform .28s cubic-bezier(.2,.8,.2,1);
 }
 .studio-sticker svg { width: 78%; height: 78%; stroke: currentColor; stroke-width: 3.3; stroke-linecap: round; stroke-linejoin: round; }
-.studio-sticker-wow { left: 13%; bottom: 10%; transform: rotate(-13deg); clip-path: polygon(12% 0,26% 13%,48% 2%,59% 15%,85% 7%,83% 30%,100% 49%,83% 60%,91% 88%,66% 84%,48% 100%,31% 86%,4% 91%,12% 65%,0 46%,17% 32%); border-radius: 10%; background: color-mix(in srgb, var(--accent-ink) 14%, var(--accent)); }
+.studio-sticker-wow,.studio-sticker-camera { width: clamp(50px, 5vw, 72px); }
+.studio-sticker-wow { left: 1%; bottom: 24%; transform: rotate(-13deg); clip-path: polygon(12% 0,26% 13%,48% 2%,59% 15%,85% 7%,83% 30%,100% 49%,83% 60%,91% 88%,66% 84%,48% 100%,31% 86%,4% 91%,12% 65%,0 46%,17% 32%); border-radius: 10%; background: color-mix(in srgb, var(--accent-ink) 14%, var(--accent)); }
 .studio-sticker-wow span { font: italic 900 clamp(16px, 2vw, 30px)/1 Syne, sans-serif; letter-spacing: -.08em; }
-.studio-sticker-smile { left: 27%; bottom: 53%; transform: rotate(12deg); border-radius: 50%; }
-.studio-sticker-heart { left: 47%; bottom: 45%; transform: rotate(-9deg); border-radius: 36%; }
-.studio-sticker-hello { right: 19%; bottom: 40%; width: clamp(52px, 7vw, 95px); aspect-ratio: 1.15; transform: rotate(8deg); border-radius: 22% 22% 22% 7%; }
+.studio-sticker-smile { left: 17%; top: 4%; transform: rotate(12deg); border-radius: 50%; }
+.studio-sticker-heart { left: 39%; top: 0; transform: rotate(-9deg); border-radius: 36%; }
+.studio-sticker-hello { right: 17%; top: 4%; width: clamp(52px, 7vw, 95px); aspect-ratio: 1.15; transform: rotate(8deg); border-radius: 22% 22% 22% 7%; }
 .studio-sticker-hello span { font: italic 900 clamp(19px, 2.8vw, 40px)/1 Newsreader, serif; }
-.studio-sticker-flower { right: 36%; bottom: 63%; border-radius: 50%; transform: rotate(12deg); background: color-mix(in srgb, var(--accent) 72%, var(--surface)); }
+.studio-sticker-flower { right: 39%; top: 0; border-radius: 50%; transform: rotate(12deg); background: color-mix(in srgb, var(--accent) 72%, var(--surface)); }
 .studio-sticker-flower svg { fill: color-mix(in srgb, var(--accent) 50%, var(--accent-ink)); stroke: var(--accent-ink); stroke-width: 2.2; }
 .studio-sticker-flower svg circle { fill: var(--accent); }
 .studio-sticker-flower svg path:last-child { fill: none; }
-.studio-sticker-camera { right: 5%; bottom: 12%; transform: rotate(-12deg); border-radius: 22%; }
+.studio-sticker-camera { right: 1%; bottom: 24%; transform: rotate(-12deg); border-radius: 22%; }
 @media (hover:hover) and (pointer:fine) {
   .studio-sticker:hover { transform: translateY(-9px) rotate(0); }
 }
@@ -194,11 +205,11 @@
   .contact-studio-column h2,.contact-studio-column address,.contact-studio-email { font-size: clamp(18px, 4.5vw, 25px); }
   .contact-studio-column p { margin-top: 11px; }
   .contact-studio-socials { margin-top: 13px; }
-  .contact-studio-stage { min-height: 205px; }
-  .contact-studio-stage .footer-wordmark { margin-bottom: -7px; }
-  .contact-studio-stage .footer-wordmark-letters { font-size: clamp(56px, 13.3vw, 96px); }
+  .contact-studio-stage { min-height: 250px; }
+  .contact-studio-stage .footer-wordmark { width: calc(100% - 56px); margin-bottom: 10px; }
+  .contact-studio-stage .footer-wordmark-letters { font-size: clamp(51px, 12vw, 84px); }
   .studio-sticker { width: clamp(40px, 10vw, 68px); border-width: 4px; }
-  .studio-sticker-smile { bottom: 58%; }
+  .studio-sticker-smile { left: 18%; top: 3%; }
   .studio-sticker-flower,.studio-sticker-camera { width: clamp(40px, 10vw, 68px); }
   .studio-sticker-hello { width: clamp(40px, 10vw, 68px); }
   .contact-studio-bottom { flex-wrap: wrap; padding: 16px 22px 18px; }
@@ -209,16 +220,15 @@
   .contact-studio-column:last-child { grid-column: auto; }
   .contact-studio-column p { max-width: 100%; }
   .contact-studio-tag { margin-bottom: 10px; }
-  .contact-studio-stage { min-height: 190px; }
-  .contact-studio-stage .footer-wordmark-letters { font-size: 12.3vw; }
-  .studio-sticker-smile { left: 30%; bottom: 53%; }
-  .studio-sticker-wow { left: 10%; bottom: 8%; }
-  .studio-sticker-heart { left: 49%; bottom: 48%; }
-  .studio-sticker-flower { right: 27%; bottom: 68%; }
-  .studio-sticker-camera { right: 2%; bottom: 16%; }
-  .studio-sticker-hello { right: 18%; bottom: 44%; }
+  .contact-studio-stage { min-height: 240px; }
+  .studio-sticker-smile { left: 30%; top: 3%; bottom: auto; }
+  .studio-sticker-wow { left: 2%; top: 44%; bottom: auto; }
+  .studio-sticker-heart { left: 43%; top: 3%; bottom: auto; }
+  .studio-sticker-flower { right: 35%; top: 3%; bottom: auto; }
+  .studio-sticker-camera { right: 2%; top: 44%; bottom: auto; }
+  .studio-sticker-hello { right: 8%; top: 3%; bottom: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer-wordmark.is-written .footer-wordmark-letters > span { animation: none; }
+  .footer-wordmark-letters { clip-path: none; }
   .studio-sticker,.contact-studio-topline a span,.contact-studio-email span,.contact-studio-socials a { transition: none; }
 }
