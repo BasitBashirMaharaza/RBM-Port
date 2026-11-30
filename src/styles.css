@@ -67,7 +67,7 @@ main, footer { position: relative; z-index: 1; }
 
 /* Multilingual opening sequence */
 .welcome-screen { --welcome-x: 0deg; --welcome-y: 0deg; position: fixed; z-index: 1000; inset: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; padding: clamp(24px, 4vw, 58px); color: var(--text); background: var(--bg); isolation: isolate; }
-.welcome-screen.is-leaving { animation: welcome-out .3s var(--ease) forwards; }
+.welcome-screen.is-leaving { animation: welcome-out .26s var(--ease) forwards; }
 .welcome-screen > .ink-ridges { position: absolute; z-index: 0; opacity: 1; }
 .welcome-grid { position: absolute; z-index: 0; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(var(--ambient-rgb), .11), transparent 35%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 30%, transparent), transparent 42%, color-mix(in srgb, var(--bg) 42%, transparent)); transform: perspective(900px) rotateX(var(--welcome-y)) rotateY(var(--welcome-x)) scale(1.12); transition: transform .18s linear; pointer-events: none; }
 .welcome-top, .welcome-stage { position: relative; z-index: 1; }
