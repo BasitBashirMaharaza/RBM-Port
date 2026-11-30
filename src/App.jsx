@@ -214,16 +214,16 @@ function WelcomeScreen({ onComplete, leaving }) {
 
   useEffect(() => {
     if (leaving) return undefined;
-    const exit = window.setTimeout(() => setPhase('exiting'), 350);
+    const exit = window.setTimeout(() => setPhase('exiting'), 280);
     const advance = window.setTimeout(() => {
       setCompleted(greeting + 1);
       if (greeting < greetings.length - 1) {
         setGreeting(greeting + 1);
         setPhase('entering');
       }
-    }, 480);
+    }, 390);
     const finish = greeting === greetings.length - 1
-      ? window.setTimeout(() => completeRef.current(), 690)
+      ? window.setTimeout(() => completeRef.current(), 490)
       : 0;
     return () => {window.clearTimeout(exit);window.clearTimeout(advance);window.clearTimeout(finish)};
   }, [greeting, leaving]);
@@ -735,7 +735,7 @@ function App() {
       welcomeSoundArmed.current = true;
       setWelcomeOpen(false);
       requestWelcomeSound();
-    }, 480);
+    }, 300);
   };
 
   useEffect(() => {
