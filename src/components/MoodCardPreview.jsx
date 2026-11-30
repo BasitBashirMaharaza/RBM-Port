@@ -1,9 +1,10 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import ScrollWheel from './ScrollWheel.jsx';
+import {lockDialogScroll} from './dialogScrollLock.js';
 
 export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}){
- const root=useRef(null),audio=useRef(null),video=useRef(null),closeRef=useRef(()=>{}),wheel=useRef({delta:0,last:0}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
+ const root=useRef(null),audio=useRef(null),video=useRef(null),closeRef=useRef(()=>{}),wheel=useRef({delta:0,last:0,timer:0}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
  const themes={trails:['FIELD JOURNAL','↟'],music:['RECORD SLEEVE','◎'],cinema:['SCREENING NOTES','▤'],games:['PLAYER FILE','✛'],social:['A SMALL CONNECTION','↗']};
  const [edition,symbol]=themes[book.id];
  useLayoutEffect(()=>{
@@ -12,7 +13,7 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
   const width=Math.min(760,innerWidth-24),height=Math.min(540,(window.visualViewport?.height||innerHeight)-24);
   const left=(innerWidth-width)/2,top=(innerHeight-height)/2;
   Object.assign(node.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
-  node.showModal();const overflow=document.body.style.overflow;document.body.style.overflow='hidden';
+  node.showModal();const releaseScroll=lockDialogScroll();
   const origin=rect=>`translate(${rect.left+rect.width/2-left-width/2}px,${rect.top+rect.height/2-top-height/2}px) scale(${rect.width/width},${rect.height/height})`;
   const image=node.querySelector('.mood-preview-flight-art');
   if(!reduce){
@@ -33,11 +34,18 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
   closeRef.current=close;
   const outside=event=>{const r=node.getBoundingClientRect();if(event.target===node&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))close()};
   const cancel=event=>{event.preventDefault();close(true)};
-  const resize=()=>close(true);node.addEventListener('pointerdown',outside);node.addEventListener('cancel',cancel);window.addEventListener('resize',resize);
+  // Native video fullscreen and its exit both resize the viewport. Keep the
+  // preview mounted so the browser never loses the playing media element.
+  const resize=()=>{
+   if(document.fullscreenElement||video.current?.webkitDisplayingFullscreen)return;
+   const nextWidth=Math.min(760,innerWidth-24),nextHeight=Math.min(540,(window.visualViewport?.height||innerHeight)-24);
+   Object.assign(node.style,{left:(innerWidth-nextWidth)/2+'px',top:(innerHeight-nextHeight)/2+'px',width:nextWidth+'px',height:nextHeight+'px'});
+  };
+  node.addEventListener('pointerdown',outside);node.addEventListener('cancel',cancel);window.addEventListener('resize',resize);
   node.querySelector('button')?.focus({preventScroll:true});
-  return()=>{disposed=true;motion?.cancel();fades.forEach(a=>a.cancel());node.removeEventListener('pointerdown',outside);node.removeEventListener('cancel',cancel);window.removeEventListener('resize',resize);audio.current?.pause();video.current?.pause();node.close();document.body.style.overflow=overflow;trigger?.focus({preventScroll:true})};
+  return()=>{disposed=true;clearTimeout(wheel.current.timer);motion?.cancel();fades.forEach(a=>a.cancel());node.removeEventListener('pointerdown',outside);node.removeEventListener('cancel',cancel);window.removeEventListener('resize',resize);audio.current?.pause();video.current?.pause();node.close();releaseScroll();trigger?.focus({preventScroll:true})};
  },[]);
- useEffect(()=>{const hide=()=>{if(document.hidden){audio.current?.pause();video.current?.pause();}};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
+ useEffect(()=>{const hide=()=>{if(document.hidden)audio.current?.pause()};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  const play=async()=>{const node=audio.current;if(!node)return;setError('');if(!node.paused){node.pause();return}try{if(node.error)node.load();await node.play()}catch(cause){if(cause.name!=='AbortError')setError('Preview unavailable. Try the streaming links.')}};
  const facts=[['Artist',entry.artist],['Profile',entry.handle],['Released',entry.year],['Format',entry.kind],['Genre',entry.genre],['Creator',entry.credit],['Publisher',entry.publisher],['Location',entry.region],['Elevation',entry.altitude],['Terrain',entry.terrain]].filter(([,value])=>value);
  const labels={trails:'A NOTE FROM THE TRAIL',music:'ON THE RECORD',cinema:'THE STORY',games:'INSIDE THE WORLD',social:'BEHIND THE PROFILE'};
@@ -49,12 +57,11 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
  const turnWithWheel=(event)=>{
   if(pages.length<2)return;
   const state=wheel.current,now=performance.now();
-  if(now-state.last<420)return;
   state.delta+=event.deltaY;
   if(Math.abs(state.delta)<45)return;
-  const direction=Math.sign(state.delta);
-  state.delta=0;state.last=now;
-  setPage(value=>Math.max(0,Math.min(pages.length-1,value+direction)));
+  const turn=()=>{const direction=Math.sign(state.delta);state.delta=0;state.last=performance.now();state.timer=0;setPage(value=>Math.max(0,Math.min(pages.length-1,value+direction)))};
+  if(now-state.last>=280){clearTimeout(state.timer);turn()}
+  else if(!state.timer)state.timer=window.setTimeout(turn,280-(now-state.last));
  };
  return createPortal(<dialog ref={root} className={'mood-card-preview mood-stage-preview mood-preview-'+book.id+(playing?' is-playing':'')+(entry.video?' has-trail-video':'')} role='dialog' aria-modal='true' aria-labelledby={id} style={{'--preview-color':entry.accent||book.color}} onWheel={turnWithWheel}>
   <img className='mood-preview-flight-art' src={src} alt='' aria-hidden='true'/>

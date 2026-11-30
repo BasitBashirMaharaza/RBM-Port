@@ -4,6 +4,7 @@ import {beyondBooks} from './beyondCvData.js';
 import {createBeyondBookSound} from './beyondBookSound.js';
 import MoodCardPreview from './MoodCardPreview.jsx';
 import ScrollWheel from './ScrollWheel.jsx';
+import {lockDialogScroll} from './dialogScrollLock.js';
 import './beyond-mood-board.css';
 import './beyond-space.css';
 
@@ -77,27 +78,27 @@ function WorkspaceArrows({workspace,notes}){
 }
 
 function CollectionOverlay({book,index,onClose,onEntry}){
- const dialog=useRef(null),wheel=useRef({delta:0,last:0}),[page,setPage]=useState(0);
+ const dialog=useRef(null),wheel=useRef({delta:0,last:0,timer:0}),closeRef=useRef(onClose),[page,setPage]=useState(0);
+ closeRef.current=onClose;
  const pageSize=6,total=Math.ceil(book.entries.length/pageSize);
  const entries=book.entries.slice(page*pageSize,(page+1)*pageSize);
  const turnWithWheel=(event)=>{
   if(total<2)return;
   const state=wheel.current,now=performance.now();
-  if(now-state.last<420)return;
   state.delta+=event.deltaY;
   if(Math.abs(state.delta)<45)return;
-  const direction=Math.sign(state.delta);
-  state.delta=0;state.last=now;
-  setPage(value=>Math.max(0,Math.min(total-1,value+direction)));
+  const turn=()=>{const direction=Math.sign(state.delta);state.delta=0;state.last=performance.now();state.timer=0;setPage(value=>Math.max(0,Math.min(total-1,value+direction)))};
+  if(now-state.last>=280){clearTimeout(state.timer);turn()}
+  else if(!state.timer)state.timer=window.setTimeout(turn,280-(now-state.last));
  };
  useEffect(()=>{
-  const node=dialog.current,previous=document.body.style.overflow;
-  node.showModal();document.body.style.overflow='hidden';
+  const node=dialog.current;
+  node.showModal();const releaseScroll=lockDialogScroll();
   node.querySelector('.space-collection-close')?.focus({preventScroll:true});
-  const cancel=(event)=>{event.preventDefault();onClose()};
+  const cancel=(event)=>{event.preventDefault();closeRef.current()};
   node.addEventListener('cancel',cancel);
-  return()=>{node.removeEventListener('cancel',cancel);node.close();document.body.style.overflow=previous};
- },[onClose]);
+  return()=>{clearTimeout(wheel.current.timer);node.removeEventListener('cancel',cancel);node.close();releaseScroll()};
+ },[]);
  return createPortal(<dialog ref={dialog} className="space-collection" data-collection={book.id} style={{'--collection-color':book.color}} aria-labelledby="space-collection-title" onWheel={turnWithWheel} onClick={event=>{if(event.target===dialog.current)onClose()}}>
   <div className="space-collection-inner">
    <header className="space-collection-head"><span><i aria-hidden="true"><CategoryIcon index={index}/></i> PERSONAL COLLECTION / 0{index+1}</span><button type="button" className="space-collection-close" onClick={onClose} aria-label="Close collection">×</button></header>

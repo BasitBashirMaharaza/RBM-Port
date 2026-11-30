@@ -76,13 +76,20 @@ main, footer { position: relative; z-index: 1; }
 .welcome-screen::after { width: 72vw; height: 72vw; left: 14vw; top: calc(50% - 36vw); border-style: dashed; opacity: .34; animation: welcome-ring 18s linear infinite; }
 .welcome-top { display: flex; justify-content: space-between; gap: 20px; color: rgba(246,248,242,.62); font: 500 9px/1 'DM Mono', monospace; letter-spacing: .13em; }
 .welcome-stage { position: relative; display: grid; place-items: center; perspective: 1100px; transform-style: preserve-3d; }
-.welcome-word { position: relative; z-index: 2; display: grid; place-items: center; transform-style: preserve-3d; animation: greeting-arrive .3s cubic-bezier(.16,.84,.26,1) both; }
-.welcome-emoji { position: absolute; top: -22px; right: -24px; color: var(--accent); font-size: clamp(12px, 1.7vw, 20px); filter: saturate(.72); animation: emoji-float .3s var(--ease) both; }
+.welcome-word { position: relative; z-index: 2; display: grid; place-items: center; animation: greeting-arrive .46s cubic-bezier(.22,1,.36,1) both; }
+.welcome-word.is-exiting { animation: greeting-depart .22s cubic-bezier(.45,0,.7,.45) both; }
+.welcome-emoji { position: absolute; top: -22px; right: -24px; color: var(--accent); font-size: clamp(12px, 1.7vw, 20px); filter: saturate(.72); animation: emoji-float .46s var(--ease) both; }
 .welcome-word strong { color: var(--text); font: italic 400 clamp(46px, 8.5vw, 118px)/.88 Newsreader, 'Times New Roman', Times, serif; letter-spacing: -.05em; text-align: center; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; text-shadow: 0 14px 44px rgba(0,0,0,.22); }
 .welcome-word small { margin-top: clamp(18px, 2.3vw, 28px); color: var(--accent); font: 500 7px/1 'DM Mono', monospace; letter-spacing: .17em; text-transform: uppercase; }
 .welcome-echo { position: absolute; color: transparent; font: italic 400 clamp(42px, 8vw, 112px)/.8 Newsreader, 'Times New Roman', serif; letter-spacing: -.05em; -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 13%, transparent); opacity: .52; }
 .echo-one { left: -4%; top: 20%; transform: translateZ(-130px) rotate(-8deg); }.echo-two { right: -5%; bottom: 16%; transform: translateZ(-180px) rotate(7deg); }
-@keyframes greeting-arrive { 0% { opacity: 0; transform: translateY(28px) rotateX(-34deg) scale(.96); } 58% { opacity: 1; transform: translateY(-3px) rotateX(3deg) scale(1.012); } 100% { opacity: 1; transform: none; } }
+@keyframes greeting-arrive { from { opacity: 0; transform: translate3d(0,16px,0) scale(.985); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+@keyframes greeting-depart { from { opacity: 1; transform: translate3d(0,0,0); } to { opacity: 0; transform: translate3d(0,-12px,0); } }
+.welcome-progress { position: relative; z-index: 2; align-self: end; justify-self: center; width: min(370px,72vw); padding-bottom: 4px; }
+.welcome-progress-label { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; color: var(--muted); font: 600 9px/1.2 'DM Mono',monospace; letter-spacing: .13em; }
+.welcome-progress-track { height: 3px; overflow: hidden; border-radius: 99px; background: color-mix(in srgb,var(--text) 17%,transparent); }
+.welcome-progress-track span { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(var(--welcome-progress)); transform-origin: left center; transition: transform .42s cubic-bezier(.22,1,.36,1); }
+@media(prefers-reduced-motion:reduce){.welcome-word,.welcome-word.is-exiting,.welcome-emoji{animation:none}.welcome-progress-track span{transition-duration:.15s}}
 @keyframes emoji-float { from { opacity: 0; transform: translateY(8px) rotate(-12deg) scale(.7); } to { opacity: .78; transform: none; } }
 @keyframes welcome-ring { to { transform: rotate(1turn); } }
 @keyframes welcome-out { to { opacity: 0; visibility: hidden; transform: scale(1.025); } }

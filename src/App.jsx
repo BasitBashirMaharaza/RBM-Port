@@ -181,10 +181,10 @@ const greetings = [
   { word: 'Sat Sri Akal', emoji: '✨' },
 ];
 
-const WelcomeGreetings = memo(function WelcomeGreetings({greeting,onComplete}) {
+const WelcomeGreetings = memo(function WelcomeGreetings({greeting,phase}) {
   const item = greetings[greeting];
   return <div className="welcome-stage" aria-hidden="true">
-      <div className="welcome-word" key={item.word} onAnimationEnd={greeting===greetings.length-1?event=>{if(event.target===event.currentTarget&&event.animationName==='greeting-arrive')onComplete();}:undefined}>
+      <div className={`welcome-word is-${phase}`} key={item.word}>
         <span className="welcome-emoji">{item.emoji}</span>
         <strong>{item.word}</strong><small>A portfolio of applied intelligence</small>
       </div>
@@ -193,7 +193,11 @@ const WelcomeGreetings = memo(function WelcomeGreetings({greeting,onComplete}) {
 
 function WelcomeScreen({ onComplete, leaving }) {
   const [greeting, setGreeting] = useState(0);
+  const [phase, setPhase] = useState('entering');
+  const [completed, setCompleted] = useState(0);
   const screen = useRef(null);
+  const completeRef = useRef(onComplete);
+  completeRef.current = onComplete;
 
   useEffect(() => {
     // Warm only the assets needed by the next screen, without parsing the
@@ -203,20 +207,26 @@ function WelcomeScreen({ onComplete, leaving }) {
     robot.href = '/robot/companion.glb'; robot.fetchPriority = 'low';
     document.head.appendChild(robot);
     document.fonts?.load('italic 400 118px Newsreader').catch(() => {});
-    const interval = window.setInterval(() => {
-      setGreeting((current) => {
-        if (current >= greetings.length - 2) {
-          window.clearInterval(interval);
-          return greetings.length - 1;
-        }
-        return current + 1;
-      });
-    }, 300);
     return () => {
-      window.clearInterval(interval);
       robot.remove();
     };
-  }, [onComplete]);
+  }, []);
+
+  useEffect(() => {
+    if (leaving) return undefined;
+    const exit = window.setTimeout(() => setPhase('exiting'), 720);
+    const advance = window.setTimeout(() => {
+      setCompleted(greeting + 1);
+      if (greeting < greetings.length - 1) {
+        setGreeting(greeting + 1);
+        setPhase('entering');
+      }
+    }, 940);
+    const finish = greeting === greetings.length - 1
+      ? window.setTimeout(() => completeRef.current(), 1220)
+      : 0;
+    return () => {window.clearTimeout(exit);window.clearTimeout(advance);window.clearTimeout(finish)};
+  }, [greeting, leaving]);
 
   const parallax = (event) => {
     const rect = screen.current.getBoundingClientRect();
@@ -229,7 +239,8 @@ function WelcomeScreen({ onComplete, leaving }) {
       <InkRidges />
       <div className="welcome-grid" aria-hidden="true" />
       <div className="welcome-top"><span>BASIT BASHIR</span><span>WELCOME · 0{greeting + 1}/0{greetings.length}</span></div>
-      <WelcomeGreetings greeting={greeting} onComplete={onComplete} />
+      <WelcomeGreetings greeting={greeting} phase={phase} />
+      <div className="welcome-progress" aria-hidden="true"><div className="welcome-progress-label"><span>OPENING THE PORTFOLIO</span><span>{String(completed).padStart(2,'0')} / {String(greetings.length).padStart(2,'0')}</span></div><div className="welcome-progress-track"><span style={{'--welcome-progress':completed/greetings.length}} /></div></div>
       <span className="sr-only" aria-live="polite">{greetings[greeting].word}</span>
     </div>
   );
