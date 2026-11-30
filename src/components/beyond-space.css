@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Patrick+Hand&display=swap');
+
+/* The portfolio's own atmosphere remains visible beneath the workspace. */
+.space-cv{position:relative;isolation:isolate;min-height:0;height:100svh;height:100dvh;overflow:hidden;background:transparent;color:var(--text);scroll-margin-top:0}
+.space-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 86%,transparent 100%)}
+.space-workspace{position:relative;width:min(100%,1600px);height:100%;min-height:inherit;margin:auto}
+.space-center-stage{position:absolute;z-index:2;top:49%;left:50%;width:min(62%,870px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.space-overline{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--text);font:700 clamp(9px,1vw,13px)/1.2 'DM Mono',monospace;letter-spacing:.05em;white-space:nowrap}
+.space-overline span{font:500 25px/1 'Patrick Hand',cursive;color:var(--accent);transform:rotate(12deg)}
+.space-title{display:flex;flex-direction:column;align-items:center;margin:0;color:var(--text);font:500 clamp(64px,8vw,128px)/.9 Chewy,'Arial Rounded MT Bold',Manrope,sans-serif;letter-spacing:.012em;text-wrap:balance}
+.space-title-word{display:block;white-space:nowrap}.space-title-word:nth-child(2){font-size:.68em;line-height:1.08}
+.space-letter{display:inline-block;opacity:1;transform:none;transform-origin:50% 80%}
+.space-cv.is-visible .space-letter{animation:space-ink-in 420ms cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--letter)*68ms)}
+@keyframes space-ink-in{from{opacity:0;transform:translateY(16px) rotate(-7deg) scale(.88)}to{opacity:1;transform:none}}
+.space-word-space{display:inline-block;width:.17em}
+.space-deck{max-width:530px;margin:20px 0 22px;font:500 clamp(17px,1.7vw,22px)/1.25 'Patrick Hand',Manrope,sans-serif;color:var(--text)}
+.space-primary{display:inline-flex;align-items:center;justify-content:center;gap:32px;min-height:42px;padding:0 19px;border:1px solid var(--accent);border-radius:4px;background:var(--accent);color:var(--accent-ink);font:700 10px/1 'DM Mono',monospace;letter-spacing:.04em;cursor:pointer;transition:transform 180ms cubic-bezier(.23,1,.32,1),background-color 180ms ease}
+.space-primary:hover{transform:translateY(-3px)}.space-primary:active{transform:scale(.97)}.space-primary span{font-size:17px}
+.space-stage-caption{margin-top:14px;color:var(--muted);font:500 8px/1.4 'DM Mono',monospace;letter-spacing:.13em}
+.space-note{position:absolute;z-index:3;display:block;width:clamp(148px,13vw,204px);min-height:88px;padding:13px 15px;border:1px solid color-mix(in srgb,var(--note-color) 55%,var(--line-strong));border-radius:4px;background:color-mix(in srgb,var(--note-color) 55%,var(--surface));color:var(--text);text-align:left;box-shadow:5px 7px 0 color-mix(in srgb,var(--text) 8%,transparent);cursor:pointer;transform:rotate(var(--tilt,0deg));transition:transform 220ms cubic-bezier(.23,1,.32,1),box-shadow 220ms ease,background-color 220ms ease}
+.space-note:hover{transform:translateY(-6px) rotate(0deg);box-shadow:8px 12px 0 color-mix(in srgb,var(--text) 11%,transparent);background:color-mix(in srgb,var(--note-color) 67%,var(--surface))}
+.space-note:active{transform:scale(.97) rotate(0deg)}
+.space-note-pin{position:absolute;top:-4px;left:38%;width:35px;height:8px;background:color-mix(in srgb,var(--text) 17%,transparent);transform:rotate(1deg)}
+.space-note-content{display:flex;align-items:center;gap:11px}.space-note-glyph{display:grid;place-items:center;flex:none;width:31px;height:31px;border:1.5px solid currentColor;border-radius:50%;font:700 19px/1 'Patrick Hand',cursive}
+.space-note strong{display:block;max-width:124px;font:600 clamp(15px,1.25vw,19px)/1.05 'Patrick Hand',Manrope,sans-serif}.space-note small{display:block;margin-top:4px;color:var(--muted);font:600 8px/1.3 'DM Mono',monospace}
+.space-note-arrow{position:absolute;right:9px;bottom:7px;color:var(--text);font-size:13px}
+.space-note-1{left:5.5%;top:20%;--tilt:-2deg}.space-note-2{right:6.5%;top:17%;--tilt:1.5deg}.space-note-3{left:7.5%;bottom:22%;--tilt:1deg}.space-note-4{right:4.5%;top:47%;--tilt:-1deg}.space-note-5{right:9%;bottom:14%;--tilt:1deg}
+.space-arrow{position:absolute;z-index:1;width:65px;height:65px;fill:none;stroke:var(--text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.65;pointer-events:none}.space-arrow-left{left:16%;top:33%;transform:rotate(8deg)}.space-arrow-right{right:17%;top:30%;transform:rotate(-10deg)}
+.space-tools{position:absolute;left:20px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:3px;padding:6px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface)}
+.space-tools button{display:grid;place-items:center;width:29px;height:29px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted);font:600 17px/1 'Patrick Hand',cursive;cursor:pointer;transition:background-color 160ms ease,color 160ms ease}
+.space-tools button:hover,.space-tools button:focus-visible{background:var(--accent);color:var(--accent-ink)}
+.space-bottomline{position:absolute;right:30px;bottom:24px;left:30px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:500 9px/1.3 'DM Mono',monospace;letter-spacing:.08em}.space-bottomline b{font-size:14px;color:var(--accent)}
+.space-cv button:focus-visible,.space-collection button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* A collection is a compact desk, not a carousel of anonymous cards. */
+.space-collection{position:fixed;inset:0;width:min(980px,calc(100vw - 32px));max-width:none;height:min(670px,calc(100dvh - 32px));max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid var(--line-strong);border-radius:14px;background:var(--bg);color:var(--text);box-shadow:0 26px 70px color-mix(in srgb,var(--text) 18%,transparent);animation:space-dialog-in 250ms cubic-bezier(.23,1,.32,1) both}
+.space-collection::backdrop{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px)}
+.space-collection-inner{display:grid;grid-template-rows:46px auto 32px minmax(0,1fr) 49px;height:100%;background-image:linear-gradient(to right,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px);background-size:24px 24px}
+.space-collection-head,.space-collection-guide,.space-collection-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;border-bottom:1px solid var(--line-strong);font:600 9px/1.2 'DM Mono',monospace;letter-spacing:.08em}
+.space-collection-head i{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:8px;border-radius:4px;background:color-mix(in srgb,var(--collection-color) 65%,var(--surface));color:var(--text);font:700 18px 'Patrick Hand',cursive;font-style:normal;vertical-align:middle}
+.space-collection-close{display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface);color:var(--text);font:400 23px/1 Manrope,sans-serif;cursor:pointer;transition:transform 160ms ease}.space-collection-close:hover{transform:rotate(90deg)}
+.space-collection-intro{position:relative;display:flex;justify-content:space-between;gap:20px;min-height:128px;padding:18px 28px;background:linear-gradient(112deg,color-mix(in srgb,var(--collection-color) 30%,var(--bg)),var(--bg) 75%);border-bottom:1px solid var(--line-strong)}
+.space-collection-intro p{margin:0 0 3px;font:600 9px/1.3 'DM Mono',monospace;letter-spacing:.1em;color:var(--muted)}
+.space-collection-intro h2{margin:0;color:var(--text);font:500 clamp(34px,4vw,56px)/1 Chewy,Manrope,sans-serif}
+.space-collection-intro span{display:block;margin-top:7px;font:400 16px/1.2 'Patrick Hand',sans-serif}
+.space-collection-intro>strong{align-self:center;color:color-mix(in srgb,var(--collection-color) 62%,var(--text));font:600 78px/1 'Patrick Hand',sans-serif}
+.space-collection-guide{border-bottom:0;color:var(--muted);font-size:8px}
+.space-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;padding:8px 22px 16px;min-height:0}
+.space-entry{display:flex;align-items:center;gap:10px;min-width:0;min-height:0;padding:9px;border:1px solid var(--line-strong);border-radius:5px;background:color-mix(in srgb,var(--collection-color) 10%,var(--surface));color:var(--text);text-align:left;cursor:pointer;transition:transform 170ms cubic-bezier(.23,1,.32,1),background-color 170ms ease}
+.space-entry:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--collection-color) 22%,var(--surface))}.space-entry:active{transform:scale(.98)}
+.space-entry-image{position:relative;display:block;flex:none;width:39%;height:100%;min-height:0;overflow:hidden;border-radius:3px;background:var(--surface-2)}.space-entry-image img{display:block;width:100%;height:100%;object-fit:cover}.space-entry-image i{position:absolute;right:4px;bottom:4px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--surface);color:var(--text);font:500 13px/1 Manrope,sans-serif;font-style:normal}
+.space-entry-copy{display:block;min-width:0}.space-entry-copy small{display:block;margin-bottom:7px;color:var(--muted);font:600 8px/1.3 'DM Mono',monospace;text-transform:uppercase}.space-entry-copy strong{display:block;font:500 clamp(17px,1.6vw,22px)/1.1 'Patrick Hand',Manrope,sans-serif;overflow-wrap:anywhere}
+.space-collection-foot{border-top:1px solid var(--line-strong);border-bottom:0;color:var(--muted)}
+.space-collection-foot>div{display:flex;gap:6px}.space-collection-foot button{width:33px;height:33px;border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);color:var(--text);font:500 18px/1 Manrope,sans-serif;cursor:pointer}.space-collection-foot button:disabled{opacity:.35;cursor:default}
+@keyframes space-dialog-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+
+/* Detail previews use the same desk material and readable, theme-based ink. */
+.mood-stage-preview[open]{--preview-bg:var(--bg);--preview-ink:var(--text);--preview-muted:var(--muted);--preview-line:var(--line-strong);grid-template-rows:44px minmax(0,1fr) auto 46px auto;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg);color:var(--text);box-shadow:0 24px 70px color-mix(in srgb,var(--text) 16%,transparent)}
+.mood-stage-preview::backdrop{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px)}
+.mood-stage-preview>header{background:color-mix(in srgb,var(--preview-color) 18%,var(--surface));border-bottom:1px solid var(--line-strong)}
+.mood-stage-preview .mood-card-preview-summary{grid-template-columns:minmax(130px,38%) minmax(0,1fr);gap:28px;padding:18px 24px 8px}
+.mood-stage-preview .mood-card-preview-art{max-height:none;height:100%;min-height:0;background:var(--surface-2)}
+.mood-stage-preview .mood-card-preview-summary h3{font:500 clamp(28px,3vw,48px)/1 Chewy,Manrope,sans-serif;color:var(--text)}
+.mood-stage-preview .mood-card-preview-summary>div>span,.mood-preview-detail-label{font-size:9px}
+.mood-stage-preview .mood-card-preview-body{background:transparent;border-top:1px solid var(--line-strong);margin:0 24px;padding:7px 0}
+.mood-stage-preview .mood-card-preview-body>p{font:400 clamp(15px,1.5vw,19px)/1.25 'Patrick Hand',Manrope,sans-serif;color:var(--text)}
+.mood-stage-preview>footer>a{background:color-mix(in srgb,var(--preview-color) 20%,var(--surface));color:var(--text)}
+.mood-stage-preview .mood-preview-facts dd{font-size:12px}
+.mood-stage-preview.has-trail-video .mood-card-preview-summary{display:block}
+.mood-stage-preview .mood-trail-video video{background:var(--surface-2)}
+
+@media(max-width:900px){.space-note{width:145px;padding:10px;min-height:76px}.space-note strong{font-size:16px}.space-note-1{left:6%;top:18%}.space-note-2{right:5%;top:18%}.space-note-3{left:7%;bottom:18%}.space-note-4{right:4%;top:46%}.space-note-5{right:7%;bottom:12%}.space-center-stage{width:62%}.space-title{font-size:clamp(58px,8vw,80px)}.space-deck{max-width:380px}.space-tools{left:8px}}
+@media(max-width:700px){.space-cv{height:100dvh;min-height:660px;overflow:auto}.space-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(3,minmax(74px,1fr)) auto;align-content:center;gap:11px;padding:92px 15px 15px;min-height:660px;height:100%}.space-center-stage{position:relative;top:auto;left:auto;grid-column:1/-1;width:100%;transform:none;padding:0 8px 12px}.space-overline{font-size:8px;white-space:normal;text-align:center;margin-bottom:10px}.space-title{font-size:clamp(53px,14vw,82px)}.space-title-word:nth-child(2){font-size:.66em}.space-deck{max-width:320px;margin:10px 0 12px;font-size:16px}.space-primary{min-height:38px;font-size:9px}.space-stage-caption{margin-top:9px;font-size:7px}.space-note{position:relative;left:auto;right:auto;top:auto;bottom:auto;grid-column:auto;width:100%;height:100%;min-height:74px;box-shadow:3px 4px 0 color-mix(in srgb,var(--text) 8%,transparent)}.space-note-5{grid-column:1/-1;max-width:calc(50% - 5px);justify-self:center}.space-note-glyph{width:25px;height:25px;font-size:16px}.space-note strong{font-size:16px}.space-note small{font-size:7px}.space-tools,.space-arrow{display:none}.space-bottomline{position:relative;left:auto;right:auto;bottom:auto;grid-column:1/-1;align-self:end;font-size:6px}.space-collection{width:calc(100vw - 16px);height:calc(100dvh - 16px);border-radius:9px}.space-collection-inner{grid-template-rows:40px auto 30px minmax(0,1fr) 43px}.space-collection-head,.space-collection-guide,.space-collection-foot{padding-inline:12px}.space-collection-head{font-size:8px}.space-collection-intro{min-height:104px;padding:12px 16px}.space-collection-intro h2{font-size:clamp(30px,9vw,48px)}.space-collection-intro>strong{font-size:52px}.space-collection-intro span{font-size:14px}.space-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:7px;padding:5px 10px 8px}.space-entry{flex-direction:column;align-items:stretch;gap:4px;padding:5px}.space-entry-image{width:100%;height:65%;min-height:0}.space-entry-copy small{font-size:6px;margin-bottom:1px}.space-entry-copy strong{font-size:14px;line-height:1.05}.space-collection-foot{font-size:7px}.space-collection-foot>span:last-child{max-width:90px;text-align:right}.mood-stage-preview .mood-card-preview-summary{grid-template-columns:32% minmax(0,1fr);gap:12px;padding:12px}.mood-stage-preview .mood-card-preview-summary h3{font-size:clamp(22px,5vw,32px)}.mood-stage-preview .mood-card-preview-body{margin-inline:12px}.mood-stage-preview .mood-card-preview-body>p{font-size:15px}.mood-stage-preview .mood-preview-facts dd{font-size:10px}}
+@media(max-width:700px) and (max-height:740px){.space-cv,.space-workspace{min-height:620px}.space-workspace{padding-top:66px;gap:7px}.space-center-stage{padding-bottom:5px}.space-title{font-size:clamp(48px,12vw,68px)}.space-deck{font-size:14px;margin:6px 0 8px}.space-stage-caption{margin-top:5px}.space-note{min-height:66px}.space-note small{display:none}}
+@media(prefers-reduced-motion:reduce){.space-cv.is-visible .space-letter,.space-collection{animation:none}.space-note,.space-entry,.space-primary{transition:none}}
+
+/* Crisp stationery, kept at the original compact scale. Each note points inward. */
+.space-note{width:clamp(145px,12vw,180px);transform:none;background:color-mix(in srgb,var(--note-color) 36%,var(--surface));box-shadow:4px 5px 0 color-mix(in srgb,var(--text) 8%,transparent)}
+.space-note:hover{transform:translateY(-4px);background:color-mix(in srgb,var(--note-color) 48%,var(--surface))}
+.space-note strong{max-width:120px;color:var(--text);font:700 clamp(12px,1vw,15px)/1.18 Manrope,system-ui,sans-serif;letter-spacing:-.02em}
+.space-note small{color:color-mix(in srgb,var(--text) 75%,var(--note-color));font:500 8px/1.3 'DM Mono',monospace}
+.space-note-glyph{border:0;border-radius:0;width:26px;height:26px}
+.space-note-glyph svg,.space-tools svg,.space-collection-head svg,.space-collection-intro svg{display:block;width:100%;height:100%;shape-rendering:geometricPrecision}
+.space-tools button{width:32px;height:32px}
+.space-tools svg{width:19px;height:19px}
+.space-note-1{left:9%}.space-note-2{right:10%}.space-note-3{left:11%}.space-note-4{right:8%}.space-note-5{right:12%}
+.space-collection-head i{padding:4px}.space-collection-head i svg{width:17px;height:17px}
+.space-collection-intro>strong svg{width:72px;height:72px;stroke-width:1}
+.space-collection-foot button{width:38px;height:36px;border-color:color-mix(in srgb,var(--text) 35%,var(--line-strong));font-size:22px;line-height:1}
+.space-collection-foot button:not(:disabled):hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mood-stage-preview .mood-card-preview-body nav button{border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);font-size:17px}
+.mood-stage-preview .mood-card-preview-body nav button:not(:disabled):hover{background:var(--accent);color:var(--accent-ink)}
+.space-collection[data-collection='social'] .space-entry-grid{width:min(100%,750px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.space-note-1{left:8%}.space-note-2{right:7%}.space-note-3{left:9%}.space-note-4{right:6%}.space-note-5{right:9%}}
+@media(max-width:700px){.space-note{width:100%;height:100%;min-height:74px}.space-note-1,.space-note-2,.space-note-3,.space-note-4,.space-note-5{left:auto;right:auto}.space-note-5{max-width:calc(50% - 5px)}.space-note strong{font-size:12px}.space-note small{font-size:7px}.space-note-glyph{width:22px;height:22px}.space-collection[data-collection='social'] .space-entry-grid{width:100%}}
+
+/* A closer orbit leaves the title clear and keeps every pointer attached to a note. */
+.space-deck{max-width:440px}
+.space-note-1{left:11%}.space-note-2{right:13%}.space-note-3{left:12%;bottom:16%}.space-note-4{right:11%}.space-note-5{right:15%}
+.space-collection-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.space-collection-foot>span:last-child{justify-self:end;text-align:right}
+.space-collection-foot .space-wheel-controls{display:flex;align-items:center;justify-content:center;gap:9px}
+.space-wheel-controls>span{min-width:48px;text-align:center;color:var(--text);font:700 10px/1 'DM Mono',monospace}
+.mood-stage-preview .mood-card-preview-body nav{justify-content:center;gap:12px}
+.mood-stage-preview .mood-card-preview-body nav>span{min-width:48px;text-align:center;font:700 10px/1 'DM Mono',monospace;color:var(--text)}
+@media(max-width:900px){.space-note-1{left:10%}.space-note-2{right:12%}.space-note-3{left:11%;bottom:16%}.space-note-4{right:10%}.space-note-5{right:13%}}
+@media(max-width:700px){.space-note-1,.space-note-2,.space-note-3,.space-note-4,.space-note-5{left:auto;right:auto;bottom:auto}.space-deck{max-width:320px}.space-collection-foot{gap:4px}.space-collection-foot>span{font-size:6px}.space-collection-foot .space-wheel-controls{gap:4px}.space-wheel-controls>span{min-width:38px;font-size:8px}.space-collection-foot button{width:30px;height:30px;font-size:16px}}
+
+/* The scroll control is one physical wheel, with no square arrow buttons. */
+.space-collection-foot .space-wheel-controls{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.space-scroll-wheel{position:relative;display:block;flex:none;width:23px;height:32px;border:1px solid color-mix(in srgb,var(--text) 55%,var(--line-strong));border-radius:99px;background:color-mix(in srgb,var(--text) 9%,var(--surface));box-shadow:inset 0 1px 2px color-mix(in srgb,var(--text) 12%,transparent);cursor:ns-resize;touch-action:none;user-select:none}
+.space-scroll-wheel:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.space-wheel-thumb{position:absolute;top:3px;left:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:15px;height:14px;border-radius:99px;background:var(--accent);box-shadow:0 1px 2px color-mix(in srgb,var(--text) 25%,transparent);transform:translateY(calc(var(--page-progress)*11px + var(--wheel-drag,0px)));transition:transform 170ms cubic-bezier(.23,1,.32,1);pointer-events:none}
+.space-wheel-thumb i{display:block;width:7px;height:1px;background:var(--accent-ink);opacity:.85}
+.space-collection-foot .space-wheel-controls>span:last-child{min-width:42px;text-align:center;color:var(--text);font:700 8px/1 'DM Mono',monospace}
+.mood-stage-preview .mood-card-preview-body nav{align-items:center;justify-content:center;gap:10px}
+.mood-stage-preview .mood-card-preview-body nav>span:last-child{min-width:42px;text-align:left}
+.space-workspace-arrows{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.9}
+@media(max-width:700px){.space-workspace-arrows{display:none}.space-scroll-wheel{height:32px}.space-collection-foot .space-wheel-controls{gap:2px}}

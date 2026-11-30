@@ -1,16 +1,16 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
+import ScrollWheel from './ScrollWheel.jsx';
 
 export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}){
- const root=useRef(null),audio=useRef(null),video=useRef(null),closeRef=useRef(()=>{}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
+ const root=useRef(null),audio=useRef(null),video=useRef(null),closeRef=useRef(()=>{}),wheel=useRef({delta:0,last:0}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
  const themes={trails:['FIELD JOURNAL','↟'],music:['RECORD SLEEVE','◎'],cinema:['SCREENING NOTES','▤'],games:['PLAYER FILE','✛'],social:['A SMALL CONNECTION','↗']};
  const [edition,symbol]=themes[book.id];
  useLayoutEffect(()=>{
   const node=root.current,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches||trigger?.matches(':focus-visible');
   let disposed=false,closing=false,motion=null;const fades=[];
-  const area=document.querySelector('#beyond-cv .mood-center-mat').getBoundingClientRect();
-  const width=Math.min(area.width,innerWidth-24),height=Math.min(area.height,(window.visualViewport?.height||innerHeight)-24);
-  const left=Math.max(12,Math.min(innerWidth-width-12,area.left)),top=Math.max(12,Math.min(innerHeight-height-12,area.top));
+  const width=Math.min(760,innerWidth-24),height=Math.min(540,(window.visualViewport?.height||innerHeight)-24);
+  const left=(innerWidth-width)/2,top=(innerHeight-height)/2;
   Object.assign(node.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
   node.showModal();const overflow=document.body.style.overflow;document.body.style.overflow='hidden';
   const origin=rect=>`translate(${rect.left+rect.width/2-left-width/2}px,${rect.top+rect.height/2-top-height/2}px) scale(${rect.width/width},${rect.height/height})`;
@@ -46,11 +46,21 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
  const chunk=matchMedia('(max-height:650px)').matches?90:200;
  const pages=paragraphs.flatMap(text=>text.match(new RegExp('.{1,'+chunk+'}(?:\\s|$)','g'))||[text]);
  if(entry.route)pages.push(entry.route.join(' → '));
- return createPortal(<dialog ref={root} className={'mood-card-preview mood-stage-preview mood-preview-'+book.id+(playing?' is-playing':'')+(entry.video?' has-trail-video':'')} role='dialog' aria-modal='true' aria-labelledby={id} style={{'--preview-color':entry.accent||book.color}}>
+ const turnWithWheel=(event)=>{
+  if(pages.length<2)return;
+  const state=wheel.current,now=performance.now();
+  if(now-state.last<420)return;
+  state.delta+=event.deltaY;
+  if(Math.abs(state.delta)<45)return;
+  const direction=Math.sign(state.delta);
+  state.delta=0;state.last=now;
+  setPage(value=>Math.max(0,Math.min(pages.length-1,value+direction)));
+ };
+ return createPortal(<dialog ref={root} className={'mood-card-preview mood-stage-preview mood-preview-'+book.id+(playing?' is-playing':'')+(entry.video?' has-trail-video':'')} role='dialog' aria-modal='true' aria-labelledby={id} style={{'--preview-color':entry.accent||book.color}} onWheel={turnWithWheel}>
   <img className='mood-preview-flight-art' src={src} alt='' aria-hidden='true'/>
   <header><span><b aria-hidden='true'>{symbol}</b> {edition}</span><button type='button' aria-label='Close card preview' onClick={()=>closeRef.current()}>×</button></header>
   <div className='mood-card-preview-summary'>{entry.video?<div className='mood-trail-video'><h3 id={id}>{entry.title}</h3><video ref={video} src={entry.video} poster={src} controls playsInline preload='metadata' aria-label={entry.title}/></div>:<><div className='mood-card-preview-art'><img src={src} alt={entry.alt||entry.artAlt||entry.title}/>{entry.preview&&<button type='button' aria-label={(playing?'Pause ':'Preview ')+entry.title} onClick={play}>{playing?'Ⅱ':'▷'}</button>}</div><div><span>{entry.tag||entry.label||entry.collection||'A PERSONAL PICK'}</span><h3 id={id}>{entry.title}</h3>{entry.subtitle&&<small>{entry.subtitle}</small>}<dl className='mood-preview-facts'>{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></>}</div>
-  <div className='mood-card-preview-body'><span className='mood-preview-detail-label'>{labels[book.id]}</span><p key={page}>{pages[page]}</p>{pages.length>1&&<nav aria-label='Preview details'><button type='button' aria-label='Previous detail' disabled={page===0} onClick={()=>setPage(page-1)}>←</button><span>{String(page+1).padStart(2,'0')} / {String(pages.length).padStart(2,'0')}</span><button type='button' aria-label='Next detail' disabled={page===pages.length-1} onClick={()=>setPage(page+1)}>→</button></nav>}</div>
+  <div className='mood-card-preview-body'><span className='mood-preview-detail-label'>{labels[book.id]}</span><p key={page}>{pages[page]}</p>{pages.length>1&&<nav aria-label='Preview details'><ScrollWheel page={page} total={pages.length} label='Detail page wheel' onTurn={direction=>setPage(value=>Math.max(0,Math.min(pages.length-1,value+direction)))}/><span aria-live='polite'>{String(page+1).padStart(2,'0')} / {String(pages.length).padStart(2,'0')}</span></nav>}</div>
   <footer>{entry.url&&<a href={entry.url} target='_blank' rel='noreferrer'>{book.id==='music'?'Spotify':book.id==='games'?'Explore game':book.id==='social'?'Visit '+entry.title:'Explore title'} <span aria-hidden='true'>↗</span></a>}{entry.youtubeMusic&&<a href={entry.youtubeMusic} target='_blank' rel='noreferrer'>YouTube Music <span aria-hidden='true'>↗</span></a>}{entry.source&&<a href={entry.source} target='_blank' rel='noreferrer'>{entry.sourceName||'Route information'} <span aria-hidden='true'>↗</span></a>}</footer>
   {error&&<p className='mood-preview-error' role='alert'>{error}</p>}
   {entry.preview&&<audio ref={audio} src={entry.preview} preload='none' onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError('Preview unavailable. Try the streaming links.')}}/>}

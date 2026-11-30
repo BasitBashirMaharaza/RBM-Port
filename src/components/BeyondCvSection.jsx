@@ -1,82 +1,130 @@
-import {Fragment,memo,useEffect,useMemo,useRef,useState} from 'react';
+import {memo,useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
 import {beyondBooks} from './beyondCvData.js';
-import {MoodBoardGallery} from './ui/mood-board-carousel';
 import {createBeyondBookSound} from './beyondBookSound.js';
-import './beyond-mood-board.css';
 import MoodCardPreview from './MoodCardPreview.jsx';
-import MoodFluidCursor from './MoodFluidCursor.jsx';
+import ScrollWheel from './ScrollWheel.jsx';
+import './beyond-mood-board.css';
+import './beyond-space.css';
+
+const notes=['Out in the open','The songs I return to','Stories worth keeping','A different kind of play','A little more of my world'];
+const coverFor=(entry)=>entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`;
+
+function CategoryIcon({index}){
+ const paths=[
+  <><path d="m2 19 6.5-11 4.1 6 2.8-4L22 19H2Z"/><path d="M8.5 8 11 4l2.5 4"/></>,
+  <><path d="M9 18V5l11-2v13"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2"/><ellipse cx="17.5" cy="16" rx="2.5" ry="2"/></>,
+  <><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M7 5l3 5m3-5 3 5"/><path d="m10 13 5 2.5-5 2.5v-5Z"/></>,
+  <><path d="M7 9h10a5 5 0 0 1 4.8 4l.8 4a2 2 0 0 1-3.3 1.9L17 17H7l-2.3 1.9A2 2 0 0 1 1.4 17l.8-4A5 5 0 0 1 7 9Z"/><path d="M7 11v4m-2-2h4m8 0h.01m2 2h.01"/></>,
+  <><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.9 7.6-3.8m-7.6 6 7.6 3.8"/></>
+ ];
+ return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[index]}</svg>;
+}
+
+function WrittenTitle(){
+ const words=['Beyond','the','CV'];
+ let letter=0;
+ return <h2 id="beyond-cv-title" className="space-title" aria-label="Beyond the CV">{words.map((word,index)=><span className="space-title-word" aria-hidden="true" key={word}>{[...word].map((char)=> <span className="space-letter" style={{'--letter':letter++}} key={`${word}-${char}-${letter}`}>{char}</span>)}{index<words.length-1&&<span className="space-word-space">&nbsp;</span>}</span>)}</h2>;
+}
+
+function WorkspaceArrows({workspace,notes}){
+ const [paths,setPaths]=useState([]);
+ useEffect(()=>{
+  const root=workspace.current;
+  if(!root)return;
+  let frame=0;
+  const measure=()=>{
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    const title=root.querySelector('.space-title')?.getBoundingClientRect();
+    const origin=root.getBoundingClientRect();
+    if(!title)return;
+    const routes=[
+     {index:0,side:1,top:true},
+     {index:1,side:-1,top:true},
+     {index:2,side:1,top:false},
+     {index:4,side:-1,top:false},
+    ].map(({index,side,top})=>{
+     const card=notes.current[index]?.getBoundingClientRect();
+     if(!card)return null;
+     const endX=(side===1?title.left-15:title.right+15)-origin.left;
+     const endY=(top?title.top+title.height*.27:title.bottom-18)-origin.top;
+     const cardEdge=(side===1?card.right:card.left)-origin.left;
+     const gap=Math.abs(endX-cardEdge);
+     const startX=top?cardEdge+side*Math.min(48,gap*.22):(side===1?card.left+card.width*.82:card.right-card.width*.82)-origin.left;
+     const startY=(top?card.bottom+8:card.top-31)-origin.top;
+     const reach=Math.abs(endX-startX);
+     const bend=top?Math.min(62,Math.max(32,reach*.28)):0;
+     const c1x=startX+side*(top?Math.min(34,reach*.28):2),c1y=startY+(top?bend:-45);
+     const c2x=endX-side*(top?Math.min(34,reach*.28):19),c2y=endY+(top?bend:13);
+     const angle=Math.atan2(endY-c2y,endX-c2x),spread=.48,length=11;
+     const headA=[endX-length*Math.cos(angle-spread),endY-length*Math.sin(angle-spread)];
+     const headB=[endX-length*Math.cos(angle+spread),endY-length*Math.sin(angle+spread)];
+     return {line:`M${startX} ${startY} C${c1x} ${c1y} ${c2x} ${c2y} ${endX} ${endY}`,head:`M${headA[0]} ${headA[1]} L${endX} ${endY} L${headB[0]} ${headB[1]}`};
+    }).filter(Boolean);
+    setPaths(routes);
+   });
+  };
+  const observer=new ResizeObserver(measure);
+  observer.observe(root);
+  observer.observe(root.querySelector('.space-title'));
+  notes.current.forEach(node=>node&&observer.observe(node));
+  document.fonts?.ready.then(measure);
+  measure();
+  return()=>{observer.disconnect();cancelAnimationFrame(frame)};
+ },[workspace,notes]);
+ return <svg className="space-workspace-arrows" viewBox={`0 0 ${workspace.current?.clientWidth||1} ${workspace.current?.clientHeight||1}`} preserveAspectRatio="none" aria-hidden="true">{paths.map((path,index)=><g key={index}><path d={path.line}/><path d={path.head}/></g>)}</svg>;
+}
+
+function CollectionOverlay({book,index,onClose,onEntry}){
+ const dialog=useRef(null),wheel=useRef({delta:0,last:0}),[page,setPage]=useState(0);
+ const pageSize=6,total=Math.ceil(book.entries.length/pageSize);
+ const entries=book.entries.slice(page*pageSize,(page+1)*pageSize);
+ const turnWithWheel=(event)=>{
+  if(total<2)return;
+  const state=wheel.current,now=performance.now();
+  if(now-state.last<420)return;
+  state.delta+=event.deltaY;
+  if(Math.abs(state.delta)<45)return;
+  const direction=Math.sign(state.delta);
+  state.delta=0;state.last=now;
+  setPage(value=>Math.max(0,Math.min(total-1,value+direction)));
+ };
+ useEffect(()=>{
+  const node=dialog.current,previous=document.body.style.overflow;
+  node.showModal();document.body.style.overflow='hidden';
+  node.querySelector('.space-collection-close')?.focus({preventScroll:true});
+  const cancel=(event)=>{event.preventDefault();onClose()};
+  node.addEventListener('cancel',cancel);
+  return()=>{node.removeEventListener('cancel',cancel);node.close();document.body.style.overflow=previous};
+ },[onClose]);
+ return createPortal(<dialog ref={dialog} className="space-collection" data-collection={book.id} style={{'--collection-color':book.color}} aria-labelledby="space-collection-title" onWheel={turnWithWheel} onClick={event=>{if(event.target===dialog.current)onClose()}}>
+  <div className="space-collection-inner">
+   <header className="space-collection-head"><span><i aria-hidden="true"><CategoryIcon index={index}/></i> PERSONAL COLLECTION / 0{index+1}</span><button type="button" className="space-collection-close" onClick={onClose} aria-label="Close collection">×</button></header>
+   <div className="space-collection-intro"><div><p>{book.kicker}</p><h2 id="space-collection-title">{book.title}</h2><span>{book.note}</span></div><strong aria-hidden="true"><CategoryIcon index={index}/></strong></div>
+   <div className="space-collection-guide"><span>EXPLORE THE BOARD</span><span>{String(book.entries.length).padStart(2,'0')} PIECES IN THIS COLLECTION</span></div>
+   <div className="space-entry-grid">{entries.map((entry,position)=><button className="space-entry" type="button" key={entry.id||entry.title} onClick={event=>onEntry(index,page*pageSize+position,event.currentTarget)}><span className="space-entry-image"><img src={coverFor(entry)} alt="" loading="lazy"/><i aria-hidden="true">↗</i></span><span className="space-entry-copy"><small>{entry.artist||entry.tag||entry.genre||entry.kind||book.kicker}</small><strong>{entry.title}</strong></span></button>)}</div>
+   <footer className="space-collection-foot"><span>DRAG OR SCROLL TO TURN PAGES</span><div className="space-wheel-controls"><ScrollWheel page={page} total={total} label="Collection page wheel" onTurn={direction=>setPage(value=>Math.max(0,Math.min(total-1,value+direction)))}/><span aria-live="polite">{String(page+1).padStart(2,'0')} / {String(total).padStart(2,'0')}</span></div><span>SELECT A CARD TO LOOK CLOSER</span></footer>
+  </div>
+ </dialog>,document.body);
+}
 
 export default memo(function BeyondCvSection(){
- const root=useRef(null),sound=useRef(null),aura=useRef(null),[active,setActive]=useState(0),[preview,setPreview]=useState(null),[visible,setVisible]=useState(false),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion:reduce)').matches);
- const panel=useRef(null),animation=useRef(null),transitionId=useRef(0),activeRef=useRef(active),phaseRef=useRef('idle'),changeRef=useRef(null),welcomed=useRef(false),waitTimer=useRef(null),waitResolve=useRef(null),[phase,setPhase]=useState('idle'),[directChange,setDirectChange]=useState(false),[settled,setSettled]=useState(false),[intro,setIntro]=useState(true);
- activeRef.current=active;
- const media=useMemo(()=>{
-  const book=beyondBooks[active];
-  const images=book.entries.map((entry,i)=>({src:entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`,alt:entry.title,collection:active,entry:i,video:entry.video}));
-  return Array.from({length:Math.max(12,images.length)},(_,i)=>images[i%images.length]);
- },[active]);
+ const root=useRef(null),workspace=useRef(null),noteRefs=useRef([]),sound=useRef(null),[visible,setVisible]=useState(false),[collection,setCollection]=useState(null),[preview,setPreview]=useState(null);
  useEffect(()=>{const effects=createBeyondBookSound();sound.current=effects;return()=>{effects.dispose();sound.current=null}},[]);
- useEffect(()=>{
-  const node=root.current,observer=new IntersectionObserver(([entry])=>{
-   const shown=entry.isIntersecting&&entry.intersectionRatio>=.55;setVisible(shown);if(shown)setIntro(true);if(shown&&welcomed.current&&phaseRef.current==='idle'){setSettled(false);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)changeRef.current?.(activeRef.current,{welcome:true})}
-   if(shown&&!welcomed.current){welcomed.current=true;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)changeRef.current?.(activeRef.current,{welcome:true})}
-  },{threshold:[0,.55]});observer.observe(node);
-  const preference=matchMedia('(prefers-reduced-motion:reduce)'),change=()=>{setReduced(preference.matches);if(preference.matches)changeRef.current?.(activeRef.current,{direct:true})};preference.addEventListener('change',change);
-  return()=>{observer.disconnect();preference.removeEventListener('change',change);transitionId.current++;animation.current?.cancel();clearTimeout(waitTimer.current);waitResolve.current?.()};
- },[]);
- useEffect(()=>{if(!visible||preview||reduced)return;const timer=setInterval(()=>{if(phaseRef.current==='idle'&&!document.hidden&&!(document.activeElement?.matches(':focus-visible')&&root.current?.contains(document.activeElement)))changeRef.current?.((activeRef.current+1)%beyondBooks.length)},12000);return()=>clearInterval(timer)},[visible,preview,reduced]);
- useEffect(()=>{
-  const node=root.current,glow=aura.current,stages=node.querySelectorAll('.mood-depth-scene,.mood-depth-title');if(!visible||reduced||preview||phase!=='idle')return;
-  let frame=0,bounds=null,x=0,y=0,gx=0,gy=0,entered=false;
-  const tick=()=>{frame=0;x+=(gx-x)*.16;y+=(gy-y)*.16;glow.style.transform=`translate3d(${x-220}px,${y-220}px,0)`;for(const stage of stages)stage.style.transform=`perspective(1500px) translate3d(${(x/bounds.width-.5)*-8}px,${(y/bounds.height-.5)*-5}px,-75px) rotateX(${2+(y/bounds.height-.5)*-1.6}deg) rotateY(${(x/bounds.width-.5)*1.8}deg)`;if(Math.abs(gx-x)+Math.abs(gy-y)>.2)frame=requestAnimationFrame(tick)};
-  const move=event=>{if(event.pointerType!=='mouse')return;bounds||=node.getBoundingClientRect();gx=event.clientX-bounds.left;gy=event.clientY-bounds.top;if(!entered){x=gx;y=gy;entered=true}glow.style.opacity='1';if(!frame)frame=requestAnimationFrame(tick)};
-  const leave=()=>{glow.style.opacity='0';stages.forEach(stage=>stage.style.removeProperty('transform'));entered=false;cancelAnimationFrame(frame);frame=0};
-  const scroll=()=>{bounds=null;leave()};node.addEventListener('pointermove',move,{passive:true});node.addEventListener('pointerleave',leave);window.addEventListener('scroll',scroll,{passive:true});
-  return()=>{leave();node.removeEventListener('pointermove',move);node.removeEventListener('pointerleave',leave);window.removeEventListener('scroll',scroll)};
- },[visible,reduced,!!preview,phase]);
- const change=async(index,{welcome=false,direct=false}={})=>{
-  index=(index+beyondBooks.length)%beyondBooks.length;const node=panel.current;if(!node)return;
-  if(index===activeRef.current&&phaseRef.current==='idle'&&!welcome&&!direct)return;
-  const ticket=++transitionId.current,from=getComputedStyle(node).transform;
-  animation.current?.cancel();clearTimeout(waitTimer.current);waitResolve.current?.();waitResolve.current=null;
-  const mark=value=>{phaseRef.current=value;setPhase(value)};
-  const done=()=>{animation.current?.cancel();animation.current=null;node.style.opacity='0';node.style.transform='translateY(100%)';mark('idle');setSettled(true)};
-  if(direct||matchMedia('(prefers-reduced-motion:reduce)').matches){setDirectChange(true);setIntro(welcome);setActive(index);done();return;}
-  setDirectChange(false);setSettled(false);node.dataset.collection=beyondBooks[index].id;node.style.opacity='1';node.style.transformOrigin='center';
-  try{
-   if(welcome){
-    mark('welcoming');animation.current=node.animate([{opacity:0},{opacity:0}],{duration:1500,fill:'both'});
-    await animation.current.finished;
-   }else{
-    mark('covering');animation.current=node.animate([{transform:from,opacity:1},{transform:'translateY(0)',opacity:1}],{duration:480,easing:'cubic-bezier(.77,0,.175,1)',fill:'both'});
-    await animation.current.finished;if(ticket!==transitionId.current)return;
-    node.style.transform='translateY(0)';animation.current.cancel();setIntro(false);setActive(index);mark('holding');
-    await new Promise(resolve=>{waitResolve.current=resolve;waitTimer.current=setTimeout(()=>{waitResolve.current=null;resolve()},260)});if(ticket!==transitionId.current)return;
-    mark('revealing');animation.current=node.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-100%)',opacity:1}],{duration:760,easing:'cubic-bezier(.77,0,.175,1)',fill:'both'});await animation.current.finished;
-   }
-   if(ticket===transitionId.current)done();
-  }catch{/* A new selection retargets the currently visible panel. */}
- };
- changeRef.current=change;
- const select=(index,direct=false)=>{sound.current?.unlock();sound.current?.play('select');change(index,{direct})};
- const open=(collection,entry,node)=>{const item=beyondBooks[collection].entries[entry];setActive(collection);sound.current?.unlock();sound.current?.play('select');setPreview({collection,entry,src:item.cover||`/beyond-cv/social/mood-${item.id}.svg`,anchor:node.getBoundingClientRect().toJSON(),trigger:node})};
- const current=beyondBooks[active],title=intro?'Beyond the CV':current.title;
- return <section id='beyond-cv' ref={root} className={'beyond-mood-section'+(!visible||preview||phase!=='idle'?' is-resting':'')+(visible?' is-in-view':'')+' is-'+phase+(directChange?' has-direct-change':'')+(settled?' has-settled-title':'')} aria-labelledby='beyond-cv-title' data-layout={0} data-phase={phase} aria-busy={phase!=='idle'} style={{'--mood-accent':current.color}} onKeyDown={event=>{if(preview)return;if(event.key==='ArrowRight'){event.preventDefault();select(active+1,true)}if(event.key==='ArrowLeft'){event.preventDefault();select(active-1,true)}}}>
-  <MoodFluidCursor active={visible&&!preview&&phase==='idle'&&!reduced} color={current.color} containerRef={root}/>
-  <div className='mood-depth-scene'>
-  <MoodBoardGallery media={media} layout={0} paused={!!preview||!visible||phase==='holding'||phase==='welcoming'} onActivate={open}/>
-  <div className='mood-center-mat' aria-hidden='true'/>
-  <div className='mood-cursor-aura' ref={aura} aria-hidden='true'/>
-  <p className='mood-section-signoff'>THE THINGS THAT NEVER FIT ON A CV</p>
+ useEffect(()=>{const node=root.current,observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.18});observer.observe(node);return()=>observer.disconnect()},[]);
+ const openCollection=(index)=>{sound.current?.unlock();sound.current?.play('select');setCollection(index)};
+ const openEntry=(index,entryIndex,node)=>{const entry=beyondBooks[index].entries[entryIndex];sound.current?.play('select');setPreview({collection:index,entry:entryIndex,src:coverFor(entry),anchor:node.getBoundingClientRect().toJSON(),trigger:node});setCollection(null)};
+ return <section id="beyond-cv" ref={root} className={`space-cv${visible?' is-visible':''}`} aria-labelledby="beyond-cv-title">
+  <div className="space-grid" aria-hidden="true"/>
+  <div className="space-workspace" ref={workspace}>
+   <WorkspaceArrows workspace={workspace} notes={noteRefs}/>
+   <div className="space-tools" aria-label="Collection shortcuts">{beyondBooks.map((book,index)=><button key={book.id} type="button" aria-label={`Explore ${book.title}`} onClick={()=>openCollection(index)}><CategoryIcon index={index}/></button>)}</div>
+   <div className="space-center-stage"><p className="space-overline"><span aria-hidden="true">↘</span> THE THINGS THAT NEVER FIT ON A CV</p><WrittenTitle/><p className="space-deck">A little look beyond the work: the places, music, stories and moments that stay with me.</p><button className="space-primary" type="button" onClick={()=>openCollection(0)}>EXPLORE MY WORLD <span aria-hidden="true">↗</span></button><span className="space-stage-caption">FIVE COLLECTIONS · COUNTLESS SMALL STORIES</span></div>
+   {beyondBooks.map((book,index)=><button className={`space-note space-note-${index+1}`} ref={node=>{noteRefs.current[index]=node}} type="button" key={book.id} onClick={()=>openCollection(index)} style={{'--note-color':book.color}} aria-label={`Open ${book.title} collection`}><span className="space-note-pin" aria-hidden="true"/><span className="space-note-content"><span className="space-note-glyph"><CategoryIcon index={index}/></span><span><strong>{book.title}</strong><small>{notes[index]}</small></span></span></button>)}
+   <div className="space-bottomline"><span>BASIT BASHIR / BEYOND THE CV</span><span>CLICK A NOTE TO EXPLORE <b aria-hidden="true">↗</b></span></div>
   </div>
-  <div className='mood-transition-panel' ref={panel} aria-hidden='true'/>
-  <div className='mood-depth-title'>
-  <div className='mood-center'>
-   <span className='mood-eyebrow' key={active+'-label'}>{current.kicker}</span>
-   <h2 id='beyond-cv-title' className='mood-title' key={title}>{title.split(' ').map((word,i)=><Fragment key={i}>{i>0?' ':null}<span>{word}</span></Fragment>)}</h2>
-   <div className='mood-pagination' role='group' aria-label='Choose a personal collection'>{beyondBooks.map((book,i)=><button type='button' key={book.id} aria-label={'Select '+book.title} aria-current={active===i?'true':undefined} onClick={event=>select(i,event.detail===0)}><span key={i===active?`${active}-${visible}`:'idle'}><i/></span></button>)}</div>
-  </div>
-  </div>
-  {preview&&<MoodCardPreview key={preview.collection+'-'+preview.entry} book={beyondBooks[preview.collection]} entry={beyondBooks[preview.collection].entries[preview.entry]} src={preview.src} anchor={preview.anchor} trigger={preview.trigger} onClosed={()=>setPreview(null)}/>}
+  {collection!==null&&<CollectionOverlay key={collection} book={beyondBooks[collection]} index={collection} onClose={()=>setCollection(null)} onEntry={openEntry}/>}
+  {preview&&<MoodCardPreview key={`${preview.collection}-${preview.entry}`} book={beyondBooks[preview.collection]} entry={beyondBooks[preview.collection].entries[preview.entry]} src={preview.src} anchor={preview.anchor} trigger={preview.trigger} onClosed={()=>{setCollection(preview.collection);setPreview(null)}}/>}
  </section>;
 });

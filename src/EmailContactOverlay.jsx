@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import MorphOrb from './MorphOrb.jsx';
 import { playEmailSound, stopEmailSound } from './emailContactSound.js';
-import './email-contact-redesign.css';
+import { prepareContactVideo } from './contactVideo.js';
+import './email-contact-launchpad.css';
 
-const empty = { name: '', email: '', subject: '', message: '', website: '' };
+const topics = ['Opportunity', 'Project collaboration', 'Customer support / AI', 'Just saying hello'];
+const empty = { name: '', email: '', subject: topics[0], message: '', website: '' };
 
 export default function EmailContactOverlay({ triggerRef, onClosed }) {
   const [closing, setClosing] = useState(false);
@@ -14,6 +16,7 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
   const [morphPhase, setMorphPhase] = useState('idle');
   const firstFieldRef = useRef(null);
   const dialogRef = useRef(null);
+  const videoSlotRef = useRef(null);
   const closeTimer = useRef(null);
   const abortRef = useRef(null);
   const closeRef = useRef(false);
@@ -32,7 +35,7 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
     const onKey = (event) => {
       if (event.key === 'Escape') { event.preventDefault(); close(); return; }
       if (event.key !== 'Tab') return;
-      const controls = [...(dialogRef.current?.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled)') || [])].filter(node=>node.getClientRects().length);
+      const controls = [...(dialogRef.current?.parentElement?.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled)') || [])].filter(node=>node.getClientRects().length);
       const first=controls[0],last=controls[controls.length-1];
       if(!first){event.preventDefault();dialogRef.current?.focus();return;}
       if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialogRef.current)){event.preventDefault();last.focus();}
@@ -62,23 +65,38 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
   const failed = (cause) => setError(cause?.name === 'AbortError' ? 'The request timed out. Your message was not confirmed; please try again.' : cause?.message || 'Connection unavailable. Please try again.');
 
   const immersive = morphPhase !== 'idle';
-  return createPortal(<div className={`email-contact-overlay email-contact-orb-overlay email-contact-redesigned${closing ? ' is-closing' : ''}${immersive ? ' is-morphing' : ''}`} onPointerDown={(event) => { if (event.target === event.currentTarget && !sending) close(); }}>
-    {!immersive&&<div className="contact-liquid-scene" aria-hidden="true"><i/><i/><span/><span/><span/></div>}
+  useLayoutEffect(() => {
+    if (immersive || !videoSlotRef.current) return undefined;
+    const video = prepareContactVideo();
+    video.className = 'contact-launch-video';
+    videoSlotRef.current.appendChild(video);
+    video.currentTime = 0;
+    video.play().catch(() => {});
+    return () => { video.pause(); video.currentTime = 0; video.remove(); };
+  }, [immersive]);
+  return createPortal(<div className={`email-contact-overlay email-contact-orb-overlay email-contact-launchpad${closing ? ' is-closing' : ''}${immersive ? ' is-morphing' : ''}`} onPointerDown={(event) => { if (event.target === event.currentTarget && !sending) close(); }}>
+    <div className="contact-launch-frame">
+    {!immersive && <button className="email-contact-close" type="button" onClick={close} data-sound="silent" aria-label="Close message form"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>}
+    {!immersive&&<section className="contact-launch-film" aria-label="A note travelling into a postbox">
+      <div className="contact-launch-video-slot" ref={videoSlotRef} />
+      <div className="contact-launch-film-top"><span>BASIT BASHIR</span><span>OPEN INBOX</span></div>
+      <div className="contact-launch-film-bottom"><span>A DIRECT LINE</span><h2>Good things<br/>begin with<br/>a conversation.</h2><small>Basit ↗</small></div>
+    </section>}
     <div ref={dialogRef} tabIndex={-1} className="email-contact-dialog email-contact-orb-dialog" role="dialog" aria-modal="true" aria-labelledby="email-contact-title">
-      <div className="email-contact-titlebar"><span>A personal connection</span><button className="email-contact-close" type="button" onClick={close} data-sound="silent" aria-label="Close message form"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button></div>
       <div className="email-contact-content">
-        {!immersive&&<span className="contact-compose-eyebrow">A DIRECT LINE TO BASIT</span>}
-        <h2 id="email-contact-title">A little <em>hello.</em></h2>
-        {!immersive&&<p className="contact-compose-subtitle">A thought, an idea, or the beginning of something good.</p>}
+        <div className="contact-compose-meta"><span>LET’S TALK</span><span>FROM YOUR DESK TO MINE</span></div>
+        <h2 id="email-contact-title">What’s on your mind?</h2>
+        <p className="contact-compose-intro">A role, an idea, a problem worth solving. Tell me where to start and I’ll write back.</p>
         <div className="email-contact-fields" aria-hidden={sending}>
-          <div className="email-contact-row"><label>Name<input ref={firstFieldRef} value={fields.name} onChange={update('name')} autoComplete="name" maxLength="100" placeholder="Your name" aria-required="true" disabled={sending} /></label><label>Email address<input value={fields.email} onChange={update('email')} type="email" autoComplete="email" maxLength="254" placeholder="you@example.com" aria-required="true" disabled={sending} /></label></div>
-          <label>Subject<input value={fields.subject} onChange={update('subject')} maxLength="160" placeholder="What would you like to discuss?" aria-required="true" disabled={sending} /></label>
+          <div className="email-contact-row"><label><span className="contact-field-label"><span aria-hidden="true">✳</span> YOUR NAME</span><input ref={firstFieldRef} value={fields.name} onChange={update('name')} autoComplete="name" maxLength="100" placeholder="What should I call you?" aria-required="true" disabled={sending} /></label><label><span className="contact-field-label"><span aria-hidden="true">@</span> YOUR EMAIL</span><input value={fields.email} onChange={update('email')} type="email" autoComplete="email" maxLength="254" placeholder="Where can I reply?" aria-required="true" disabled={sending} /></label></div>
+          <fieldset className="contact-compose-topics"><legend><span aria-hidden="true">◇</span> WHAT’S ON YOUR MIND?</legend><div>{topics.map((topic, index) => <button key={topic} type="button" className={fields.subject === topic ? 'is-selected' : ''} aria-pressed={fields.subject === topic} onClick={() => setFields((current) => ({ ...current, subject: topic }))} disabled={sending}><span className="contact-topic-icon" aria-hidden="true">{['✦', '◇', '✳', '☼'][index]}</span>{topic}<span className="contact-topic-check" aria-hidden="true">{fields.subject === topic ? '✓' : ''}</span></button>)}</div></fieldset>
         </div>
-        {!immersive&&<div className="contact-compose-message-heading"><label htmlFor="contact-compose-message">Your message</label><span aria-hidden="true">{fields.message.length.toLocaleString()} / 5,000</span></div>}
-        <MorphOrb value={fields.message} onChange={(message) => setFields((current) => ({ ...current, message }))} onValidate={validate} onSubmit={deliver} onFailure={failed} onPhaseChange={setMorphPhase} onClose={close} disabled={sending} />
+        {!immersive&&<div className="contact-compose-message-heading"><label htmlFor="contact-compose-message"><span aria-hidden="true">✎</span> YOUR NOTE</label><span aria-hidden="true">{fields.message.length.toLocaleString()} / 5,000</span></div>}
+        <MorphOrb value={fields.message} placeholder="Write your message here…" onChange={(message) => setFields((current) => ({ ...current, message }))} onValidate={validate} onSubmit={deliver} onFailure={failed} onPhaseChange={setMorphPhase} onClose={close} disabled={sending} />
         {error && <p className="email-contact-error" role="alert">{error}</p>}
-        <p className="email-contact-note">Your email is only used to reply to your message.</p>
+        <p className="email-contact-note">A direct line to my inbox ↗</p>
       </div>
+    </div>
     </div>
   </div>, document.body);
 }

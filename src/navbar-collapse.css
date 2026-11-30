@@ -16,6 +16,18 @@
 }
 .nav-morph-glass::before { content:'';position:absolute;inset:2px 12% auto;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--text) 23%,transparent),transparent); }
 html[data-theme='light'] .nav-morph-glass { background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 32%,transparent),color-mix(in srgb,var(--bg) 15%,transparent) 55%,color-mix(in srgb,var(--surface) 24%,transparent));box-shadow:inset 0 1px 0 #ffffff94,inset 0 -1px 0 color-mix(in srgb,var(--text) 5%,transparent); }
+/* The contact section is saturated; a solid themed rail keeps every control legible. */
+html[data-contact-view='true'] .site-header.nav-expanded .nav-morph-glass,
+html[data-contact-view='true'][data-theme='light'] .site-header.nav-expanded .nav-morph-glass {
+ background:var(--surface);
+ border-color:color-mix(in srgb,var(--text) 24%,transparent);
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+ box-shadow:0 8px 24px color-mix(in srgb,var(--text) 12%,transparent);
+}
+html[data-contact-view='true'] .site-header.nav-expanded { color:var(--text); }
+html[data-contact-view='true'] .site-header.nav-expanded .expandable-tab { color:var(--text); }
+html[data-contact-view='true'] .site-header.nav-expanded .expandable-tab.is-selected { color:var(--accent); }
+html[data-contact-view='true'] .site-header.nav-expanded .brand-name small { color:var(--muted); }
 .site-header .nav-profile-toggle { border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;pointer-events:auto;justify-self:start;border-radius:999px;translate:0 0;
  transition:translate 850ms cubic-bezier(.22,1,.36,1); }
 .nav-collapsed .nav-profile-toggle::after { content:'';position:absolute;left:0;top:50%;width:44px;height:44px;transform:translateY(-50%);border-radius:50%; }

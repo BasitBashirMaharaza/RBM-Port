@@ -25,6 +25,7 @@ import './section-labels.css';
 import './navbar-collapse.css';
 import VoiceNoteOverlay from './VoiceNoteOverlay.jsx';
 import EmailContactOverlay from './EmailContactOverlay.jsx';
+import { prepareContactVideo } from './contactVideo.js';
 import { playEmailSound, stopEmailSound } from './emailContactSound.js';
 import './email-contact.css';
 import MichiganCertificateOverlay from './MichiganCertificateOverlay.jsx';
@@ -638,6 +639,11 @@ function App() {
   const welcomeSoundArmed = useRef(false);
   useInterfaceSounds();
 
+  useEffect(() => {
+    const id = window.setTimeout(prepareContactVideo, 900);
+    return () => window.clearTimeout(id);
+  }, []);
+
   const revealEmail = () => {
     if (emailVisibleRef.current) return;
     emailVisibleRef.current = true;
@@ -661,6 +667,16 @@ function App() {
     }, { threshold: .2 });
     observer.observe(section);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = contactSection.current;
+    if (!section) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      document.documentElement.dataset.contactView = entry.isIntersecting ? 'true' : 'false';
+    }, { rootMargin: '10% 0px 20% 0px', threshold: 0 });
+    observer.observe(section);
+    return () => { observer.disconnect(); delete document.documentElement.dataset.contactView; };
   }, []);
 
   const openEmailContact = () => {
