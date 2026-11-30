@@ -214,16 +214,16 @@ function WelcomeScreen({ onComplete, leaving }) {
 
   useEffect(() => {
     if (leaving) return undefined;
-    const exit = window.setTimeout(() => setPhase('exiting'), 280);
+    const exit = window.setTimeout(() => setPhase('exiting'), 260);
     const advance = window.setTimeout(() => {
       setCompleted(greeting + 1);
       if (greeting < greetings.length - 1) {
         setGreeting(greeting + 1);
         setPhase('entering');
       }
-    }, 390);
+    }, 360);
     const finish = greeting === greetings.length - 1
-      ? window.setTimeout(() => completeRef.current(), 490)
+      ? window.setTimeout(() => completeRef.current(), 460)
       : 0;
     return () => {window.clearTimeout(exit);window.clearTimeout(advance);window.clearTimeout(finish)};
   }, [greeting, leaving]);
