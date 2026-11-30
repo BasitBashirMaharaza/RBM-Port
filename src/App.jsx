@@ -898,13 +898,13 @@ function App() {
 
         <BeyondCvSection />
 
-        <HeroProfileTransition compact direction="reverse" topic="contact" />
 
       </main>
 
       <footer ref={contactSection} className="contact-studio" id="contact" aria-label="Contact and portfolio footer">
+        <HeroProfileTransition compact direction="reverse" topic="contact" />
         <div className="contact-studio-panel">
-          <div className="contact-studio-topline"><span>Basit Bashir</span><span>Let’s build something useful.</span><a href="#home">Back to top <span aria-hidden="true">↗</span></a></div>
+          <div className="contact-studio-topline"><span>Let’s build something useful.</span><a href="#home" aria-label="Back to top"><span aria-hidden="true">↗</span></a></div>
           <div className="contact-studio-columns">
             <div className="contact-studio-column"><span className="contact-studio-tag">What I do</span><h2>AI & data science<br /><em>for real-world care.</em></h2><p>Thoughtful systems shaped by data, engineering, and frontline healthcare experience.</p></div>
             <div className="contact-studio-column"><span className="contact-studio-tag">Based in</span><address>Anantnag,<br /><em>Jammu & Kashmir</em></address><p>India · Onsite & remote<br />Open to opportunities</p></div>
@@ -919,7 +919,7 @@ function App() {
             <a className="studio-sticker studio-sticker-flower" href="#education" aria-label="Explore education and learning"><svg viewBox="0 0 80 80" fill="none"><path d="M40 20c-4-18-18-14-17-4-13-7-21 6-13 15-17 3-14 19-3 21-7 13 6 22 15 14 4 17 19 14 22 3 13 7 22-6 14-15 17-4 14-19 3-22 7-13-6-21-15-14-4-17-18-14-22-3Z"/><circle cx="40" cy="40" r="13"/><path d="M35 38v2m10-2v2m-10 6c3 3 7 3 10 0"/></svg></a>
             <a className="studio-sticker studio-sticker-camera" href="#beyond-cv" aria-label="Explore moments beyond the CV"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 18h11l5-6h12l5 6h11a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5Z"/><circle cx="32" cy="36" r="12"/><path d="M48 25h3"/></svg></a>
           </div>
-          <div className="contact-studio-bottom"><span>© {new Date().getFullYear()} Basit Bashir</span><span>Computer Science Engineer · AI, Data & Healthcare</span><a href="#home" aria-label="Back to top">Back to top ↑</a></div>
+          <div className="contact-studio-bottom"><span>© {new Date().getFullYear()} Basit Bashir</span><a href="#home" aria-label="Back to top">Back to top ↑</a></div>
         </div>
       </footer>
       <ContactJourney onRevealEmail={revealEmail}/>

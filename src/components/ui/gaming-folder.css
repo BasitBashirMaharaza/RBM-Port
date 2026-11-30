@@ -1,0 +1,29 @@
+.game-folder-collection .trek-fan-stage{perspective:1100px;background:radial-gradient(ellipse at 50% 70%,#9eaf7c16,transparent 60%)}
+.game-folder-collection .trek-fan-card{top:39%;border-color:#e6efcf70;box-shadow:0 15px 30px #0005}
+.game-folder-collection .trek-card-badge{display:none}
+.game-folder-collection .trek-card-caption{bottom:70px}
+.game-folder-collection .trek-card-caption strong{font-size:20px}
+.game-folder-collection .trek-card-caption em{display:none}
+.game-folder-back{position:absolute;left:18%;top:43%;width:64%;height:49%;border:1px solid #c3d1a67a;border-radius:26px;background:linear-gradient(120deg,#78875d,#3e5036 65%,#293b2b);box-shadow:inset 2px 2px 3px #eff7cf66,0 24px 30px #0004;z-index:8}
+.game-folder-back>span{position:absolute;left:5%;bottom:calc(100% - 1px);width:24%;height:26px;border:1px solid #c3d1a67a;border-bottom:0;border-radius:14px 20px 0 0;background:linear-gradient(120deg,#77865c,#495d3c)}
+.game-controller-panel{position:absolute;z-index:110;left:17%;top:44%;width:66%;height:49%;padding:0;border:1px solid #c5d3ab9c;border-radius:27px;background:linear-gradient(125deg,#87976d 0%,#61734d 38%,#3d5136 100%);box-shadow:inset 3px 3px 4px #e1edc373,inset -2px -5px 5px #17241588,0 20px 24px #0006;transform-origin:50% 100%;transform:rotateX(0deg);transition:transform 400ms cubic-bezier(.23,1,.32,1);cursor:pointer;isolation:isolate}
+.game-controller-panel.is-expanded{transform:translateY(8px) rotateX(42deg)}
+.game-controller-contour{position:absolute;inset:12% 4%;border:1px solid #2437209c;border-radius:46% 46% 30% 30% / 36% 36% 26% 26%;box-shadow:inset 0 1px #f1f5d345;background:linear-gradient(170deg,#c4d4a214,transparent)}
+.game-dpad{position:absolute;left:10%;top:27%;width:17%;aspect-ratio:1;filter:drop-shadow(0 4px 2px #18231599)}
+.game-dpad:before,.game-dpad:after{content:'';position:absolute;border-radius:5px;background:linear-gradient(145deg,#35422f,#101810);box-shadow:inset 1px 1px 2px #d0d8bb4d}
+.game-dpad:before{left:32%;width:36%;height:100%}.game-dpad:after{top:32%;height:36%;width:100%}
+.game-dpad i{position:absolute;z-index:1;color:#e6e5c1;font:normal clamp(8px,1.2vw,15px)/1 sans-serif}.game-dpad i:nth-child(1){left:44%;top:8%}.game-dpad i:nth-child(2){left:8%;top:43%}.game-dpad i:nth-child(3){right:8%;top:43%}.game-dpad i:nth-child(4){left:44%;bottom:8%}
+.game-stick{position:absolute;top:57%;width:11%;aspect-ratio:1;border:5px solid #263523;border-radius:50%;background:radial-gradient(circle at 40% 35%,#49513f,#151c14 75%);box-shadow:inset 0 0 0 2px #8c9a7188,0 3px 4px #18221199}
+.game-stick:after{content:'';position:absolute;inset:11%;border:1px dashed #79846b75;border-radius:50%}.game-stick-left{left:32%}.game-stick-right{right:32%}
+.game-system-buttons{position:absolute;left:39%;top:34%;width:22%;display:flex;justify-content:space-between}.game-system-buttons i{width:29%;padding:2px 0;border:1px solid #151e1280;border-radius:6px;background:linear-gradient(#394331,#182014);box-shadow:0 2px 2px #17201199;color:#e5e2ba;font:normal clamp(8px,1.5vw,17px)/1.1 sans-serif}
+.game-face-buttons{position:absolute;right:8%;top:22%;width:21%;aspect-ratio:1}.game-face-buttons i{position:absolute;display:grid;place-items:center;width:34%;aspect-ratio:1;border-radius:50%;border:1px solid #a3ae8255;background:linear-gradient(140deg,#39442f,#111b10);box-shadow:0 3px 3px #15200fb3,inset 1px 1px #a6b28959;font:normal clamp(9px,2vw,24px)/1 sans-serif;color:#e9e2b7}.game-face-buttons i:nth-child(1){top:0;left:33%}.game-face-buttons i:nth-child(2){top:33%;left:0}.game-face-buttons i:nth-child(3){top:33%;right:0}.game-face-buttons i:nth-child(4){bottom:0;left:33%}
+.game-folder-status{position:absolute;bottom:7%;left:25%;width:50%;font:500 8px/1.2 'DM Mono',monospace;letter-spacing:.15em;color:#e4ebd2}
+.game-folder-collection .trek-pagination{max-width:190px;overflow:hidden}.game-folder-collection .trek-pagination button{width:13px;flex:none}
+@media(max-width:600px){.game-folder-back{left:8%;width:84%;top:47%;height:38%;border-radius:17px}.game-controller-panel{left:6%;width:88%;top:48%;height:38%;border-radius:18px}.game-folder-collection .trek-fan-card{top:37%}.game-folder-collection .trek-card-caption{left:10px;bottom:48px}.game-folder-collection .trek-card-caption strong{font-size:15px}.game-folder-status{font-size:6px}.game-folder-collection .trek-pagination{max-width:140px}.game-folder-collection .trek-pagination button{width:10px}.game-folder-collection .trek-collection-foot{padding-inline:10px}.game-stick{border-width:3px}}
+@media(max-width:360px){.game-folder-collection .trek-pagination{max-width:116px}.game-folder-collection .trek-pagination button{width:8px}}
+@media(prefers-reduced-motion:reduce){.game-controller-panel{transition:none}}
+.game-dpad:before{top:0}.game-dpad:after{left:0}
+.game-folder-collection .trek-fan-card>img:not(.game-card-atmosphere){object-fit:contain;object-position:center 25%;padding-bottom:55px}
+.game-folder-collection .trek-fan-card>.game-card-atmosphere{object-fit:cover;filter:blur(12px) brightness(.45);transform:scale(1.12)}
+.game-folder-collection .trek-card-caption{bottom:74px}.game-folder-collection .trek-card-caption em{display:block;font:400 10px/1.5 Manrope,sans-serif;margin-top:5px}
+@media(max-width:600px){.game-folder-collection .trek-card-caption{bottom:48px}.game-folder-collection .trek-card-caption em{font-size:8px}.game-folder-collection .trek-fan-card>img:not(.game-card-atmosphere){padding-bottom:45px}}

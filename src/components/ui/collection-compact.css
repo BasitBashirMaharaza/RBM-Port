@@ -1,0 +1,28 @@
+/* Shared compact collection canvas: labels and counter sit inside the artwork area. */
+dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{width:min(880px,calc(100vw - 32px));height:min(460px,calc(100dvh - 32px));border-radius:18px}
+.trek-collection[open],.music-fan-dialog[open],.movie-sphere-dialog[open]{display:block}
+.trek-collection-head,.music-fan-head,.movie-sphere-head{position:absolute;inset:0 0 auto;z-index:220;height:48px;margin:0;padding:15px 22px 0;border:0;pointer-events:none}
+.trek-collection-head>span,.music-fan-head>span,.movie-sphere-head>span{font-size:8px;letter-spacing:.09em;gap:10px}
+.trek-collection-head svg,.music-fan-head svg,.movie-sphere-head svg{width:23px;height:23px}
+.trek-collection-close,.music-fan-close,.movie-sphere-close{width:30px;height:30px;font-size:20px;pointer-events:auto;align-self:flex-start}
+.trek-collection-intro,.music-fan-intro,.movie-sphere-intro{position:absolute;z-index:210;left:22px;top:43px;padding:0;pointer-events:none;max-width:330px}
+.trek-collection-intro h2,.music-fan-intro h2,.movie-sphere-intro h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trek-collection-intro p,.music-fan-intro p,.movie-sphere-intro p{margin:0;font:400 9px/1.5 Manrope,sans-serif;color:var(--muted)}
+.trek-fan-stage,.music-fan-stage{position:absolute;inset:0;overflow:hidden}
+.trek-fan-card{top:52.5%}
+.trek-card-caption strong{font-size:20px}.trek-card-caption em{font-size:14px}
+.music-album{top:49%}.music-fan-note{font-size:21px}.music-fan-note small{font-size:9px;margin-top:4px}.music-fan-note svg{height:32px;width:38px}.music-fan-note-0{width:300px}
+.music-fan-note--1,.music-fan-note-1{padding-bottom:5px}
+.game-folder-collection .game-folder-back{top:34%;height:50%}
+.game-folder-collection .game-controller-panel{top:34%;height:50%}
+.game-folder-collection .trek-fan-card{top:37%}
+.game-folder-collection .game-controller-panel.is-expanded{transform:translateY(8px) rotateX(42deg)}
+.movie-sphere-stage{position:absolute;inset:62px 10px 25px}
+.compact-collection-counter{position:absolute;z-index:220;bottom:16px;right:22px;display:grid;place-items:center;min-width:44px;height:20px;color:var(--muted);font:400 9px/1 'DM Mono',monospace;letter-spacing:.05em}
+.compact-collection-counter select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.compact-collection-counter option{background:var(--bg-soft);color:var(--text)}.compact-collection-counter:focus-within{outline:1px solid var(--text);outline-offset:4px;border-radius:3px}
+@media(max-width:600px){dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{width:calc(100vw - 24px);height:min(440px,calc(100dvh - 32px));border-radius:15px}.trek-collection-head,.music-fan-head,.movie-sphere-head{padding:12px 16px 0;height:40px}.trek-collection-head>span,.music-fan-head>span,.movie-sphere-head>span{font-size:7px;gap:8px}.trek-collection-intro,.music-fan-intro,.movie-sphere-intro{left:16px;top:43px;max-width:calc(100% - 65px)}.trek-collection-intro p,.music-fan-intro p,.movie-sphere-intro p{font-size:8px}.compact-collection-counter{right:16px;bottom:12px;font-size:8px}.trek-fan-card{top:54%}.music-album{top:49%}.music-fan-note--1,.music-fan-note-1{display:none}.music-fan-note-0{font-size:20px;width:250px}.music-fan-note small{font-size:8px}.game-folder-collection .game-controller-panel{left:7%;width:86%;top:36%;height:46%}.game-folder-collection .game-folder-back{left:9%;width:82%;top:36%;height:46%}.game-folder-collection .trek-fan-card{top:38%}.movie-sphere-stage{inset:63px 6px 25px}}
+@media(max-height:480px){dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{height:calc(100dvh - 24px)}.movie-sphere-stage{inset:58px 6px 22px}.music-album{top:47%}.music-fan-note--1,.music-fan-note-1{display:none}.music-fan-note-0{font-size:17px}.music-fan-note small{font-size:7px}.music-fan-note svg{height:24px}.compact-collection-counter{bottom:9px}}
+.trek-collection::backdrop,.music-fan-dialog::backdrop,.movie-sphere-dialog::backdrop,.mood-card-preview::backdrop{transition:opacity 240ms ease}
+.mood-card-preview[data-closing='true']::backdrop{opacity:0}
+@starting-style{.trek-collection::backdrop,.music-fan-dialog::backdrop,.movie-sphere-dialog::backdrop,.mood-card-preview::backdrop{opacity:0}}
+@media(prefers-reduced-motion:reduce){.trek-collection::backdrop,.music-fan-dialog::backdrop,.movie-sphere-dialog::backdrop,.mood-card-preview::backdrop{transition:none}}

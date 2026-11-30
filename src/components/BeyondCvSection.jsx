@@ -4,9 +4,14 @@ import {beyondBooks} from './beyondCvData.js';
 import {createBeyondBookSound} from './beyondBookSound.js';
 import MoodCardPreview from './MoodCardPreview.jsx';
 import ScrollWheel from './ScrollWheel.jsx';
+import TrekkingCarousel from './ui/trekking-carousel.jsx';
+import MusicFan from './ui/music-fan.jsx';
+import MovieSphere from './ui/movie-sphere.jsx';
+import SocialStackCard from './ui/social-stack-card.jsx';
 import {lockDialogScroll} from './dialogScrollLock.js';
 import './beyond-mood-board.css';
 import './beyond-space.css';
+import './ui/collection-compact.css';
 
 const notes=['Out in the open','The songs I return to','Stories worth keeping','A different kind of play','A little more of my world'];
 const coverFor=(entry)=>entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`;
@@ -46,8 +51,10 @@ function WorkspaceArrows({workspace,notes}){
      {index:2,side:1,top:false},
      {index:4,side:-1,top:false},
     ].map(({index,side,top})=>{
-     const card=notes.current[index]?.getBoundingClientRect();
-     if(!card)return null;
+     const note=notes.current[index];
+     if(!note)return null;
+     const left=origin.left+note.offsetLeft,topEdge=origin.top+note.offsetTop;
+     const card={left,top:topEdge,right:left+note.offsetWidth,bottom:topEdge+note.offsetHeight,width:note.offsetWidth,height:note.offsetHeight};
      const endX=(side===1?title.left-15:title.right+15)-origin.left;
      const endY=(top?title.top+title.height*.27:title.bottom-18)-origin.top;
      const cardEdge=(side===1?card.right:card.left)-origin.left;
@@ -74,7 +81,7 @@ function WorkspaceArrows({workspace,notes}){
   measure();
   return()=>{observer.disconnect();cancelAnimationFrame(frame)};
  },[workspace,notes]);
- return <svg className="space-workspace-arrows" viewBox={`0 0 ${workspace.current?.clientWidth||1} ${workspace.current?.clientHeight||1}`} preserveAspectRatio="none" aria-hidden="true">{paths.map((path,index)=><g key={index}><path d={path.line}/><path d={path.head}/></g>)}</svg>;
+ return <svg className="space-workspace-arrows" viewBox={`0 0 ${workspace.current?.clientWidth||1} ${workspace.current?.clientHeight||1}`} preserveAspectRatio="none" aria-hidden="true">{paths.map((path,index)=><g key={index} style={{'--arrow-delay':[1410,1470,1570,1610][index]+'ms'}}><path pathLength="1" d={path.line}/><path d={path.head}/></g>)}</svg>;
 }
 
 function CollectionOverlay({book,index,onClose,onEntry}){
@@ -111,21 +118,26 @@ function CollectionOverlay({book,index,onClose,onEntry}){
 }
 
 export default memo(function BeyondCvSection(){
- const root=useRef(null),workspace=useRef(null),noteRefs=useRef([]),sound=useRef(null),[visible,setVisible]=useState(false),[collection,setCollection]=useState(null),[preview,setPreview]=useState(null);
+ const root=useRef(null),workspace=useRef(null),noteRefs=useRef([]),sound=useRef(null),[visible,setVisible]=useState(false),[collection,setCollection]=useState(null),[preview,setPreview]=useState(null),[trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(null),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(0);
  useEffect(()=>{const effects=createBeyondBookSound();sound.current=effects;return()=>{effects.dispose();sound.current=null}},[]);
- useEffect(()=>{const node=root.current,observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.18});observer.observe(node);return()=>observer.disconnect()},[]);
- const openCollection=(index)=>{sound.current?.unlock();sound.current?.play('select');setCollection(index)};
- const openEntry=(index,entryIndex,node)=>{const entry=beyondBooks[index].entries[entryIndex];sound.current?.play('select');setPreview({collection:index,entry:entryIndex,src:coverFor(entry),anchor:node.getBoundingClientRect().toJSON(),trigger:node});setCollection(null)};
+ useEffect(()=>{
+  const node=root.current,title=node.querySelector('.space-title');
+  const enter=new IntersectionObserver(([entry])=>{if(entry.isIntersecting)setVisible(true)},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+  const leave=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)setVisible(false)},{threshold:0});
+  enter.observe(title);leave.observe(node);return()=>{enter.disconnect();leave.disconnect()};
+ },[]);
+ const openCollection=(index)=>{if(index===3)setGameIndex(null);sound.current?.unlock();sound.current?.play('select');setCollection(index)};
+ const openEntry=(index,entryIndex,node)=>{if(index===0)setTrailIndex(entryIndex);if(index===3)setGameIndex(entryIndex);if(index===1)setMusicIndex(entryIndex);if(index===2)setMovieIndex(entryIndex);const entry=beyondBooks[index].entries[entryIndex];sound.current?.play('select');setPreview({collection:index,entry:entryIndex,src:entry.artwork?.['2000']||entry.artwork?.['640']||entry.poster||coverFor(entry),anchor:node.getBoundingClientRect().toJSON(),trigger:node});};
  return <section id="beyond-cv" ref={root} className={`space-cv${visible?' is-visible':''}`} aria-labelledby="beyond-cv-title">
   <div className="space-grid" aria-hidden="true"/>
   <div className="space-workspace" ref={workspace}>
    <WorkspaceArrows workspace={workspace} notes={noteRefs}/>
-   <div className="space-tools" aria-label="Collection shortcuts">{beyondBooks.map((book,index)=><button key={book.id} type="button" aria-label={`Explore ${book.title}`} onClick={()=>openCollection(index)}><CategoryIcon index={index}/></button>)}</div>
+   <div className="space-tools" aria-label="Collection shortcuts">{beyondBooks.map((book,index)=><button key={book.id} type="button" aria-label={`Explore ${book.title}`} aria-haspopup="dialog" aria-pressed={collection===index} onClick={()=>openCollection(index)}><CategoryIcon index={index}/><span className="space-tool-label" aria-hidden="true">{book.title}</span></button>)}</div>
    <div className="space-center-stage"><p className="space-overline"><span aria-hidden="true">↘</span> THE THINGS THAT NEVER FIT ON A CV</p><WrittenTitle/><p className="space-deck">A little look beyond the work: the places, music, stories and moments that stay with me.</p><button className="space-primary" type="button" onClick={()=>openCollection(0)}>EXPLORE MY WORLD <span aria-hidden="true">↗</span></button><span className="space-stage-caption">FIVE COLLECTIONS · COUNTLESS SMALL STORIES</span></div>
    {beyondBooks.map((book,index)=><button className={`space-note space-note-${index+1}`} ref={node=>{noteRefs.current[index]=node}} type="button" key={book.id} onClick={()=>openCollection(index)} style={{'--note-color':book.color}} aria-label={`Open ${book.title} collection`}><span className="space-note-pin" aria-hidden="true"/><span className="space-note-content"><span className="space-note-glyph"><CategoryIcon index={index}/></span><span><strong>{book.title}</strong><small>{notes[index]}</small></span></span></button>)}
    <div className="space-bottomline"><span>BASIT BASHIR / BEYOND THE CV</span><span>CLICK A NOTE TO EXPLORE <b aria-hidden="true">↗</b></span></div>
   </div>
-  {collection!==null&&<CollectionOverlay key={collection} book={beyondBooks[collection]} index={collection} onClose={()=>setCollection(null)} onEntry={openEntry}/>}
+  {collection===0?<TrekkingCarousel book={beyondBooks[0]} index={0} initialIndex={trailIndex} onIndexChange={setTrailIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[0]}/>:collection===1?<MusicFan book={beyondBooks[1]} initialIndex={musicIndex} onIndexChange={setMusicIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[1]}/>:collection===2?<MovieSphere book={beyondBooks[2]} initialIndex={movieIndex} onIndexChange={setMovieIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[2]}/>:collection===3?<TrekkingCarousel variant='gaming' book={beyondBooks[3]} index={3} initialIndex={gameIndex??0} initialExpanded={gameIndex!==null} onIndexChange={setGameIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[3]}/>:collection===4?<SocialStackCard book={beyondBooks[4]} onClose={()=>setCollection(null)} trigger={noteRefs.current[4]}/>:collection!==null&&<CollectionOverlay key={collection} book={beyondBooks[collection]} index={collection} onClose={()=>setCollection(null)} onEntry={openEntry}/>}
   {preview&&<MoodCardPreview key={`${preview.collection}-${preview.entry}`} book={beyondBooks[preview.collection]} entry={beyondBooks[preview.collection].entries[preview.entry]} src={preview.src} anchor={preview.anchor} trigger={preview.trigger} onClosed={()=>{setCollection(preview.collection);setPreview(null)}}/>}
  </section>;
 });

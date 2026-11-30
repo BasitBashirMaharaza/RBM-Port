@@ -74,11 +74,17 @@ export default function HeroProfileTransition({ compact = false, direction = 'fo
     const footer = document.getElementById('contact');
     const element = root.current;
     if (!footer || !element) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      element.classList.toggle('is-at-footer', entry.isIntersecting);
-    }, { rootMargin: '0px 0px -80px 0px', threshold: 0 });
-    observer.observe(footer);
-    return () => { observer.disconnect(); element.classList.remove('is-at-footer'); };
+    let frame=0,lastY=window.scrollY;
+    const update=()=>{
+      frame=0;const y=window.scrollY,up=y<lastY-0.5,top=footer.getBoundingClientRect().top;
+      const show=top>=window.innerHeight*.5;
+      element.classList.toggle('is-at-footer',!show);
+      element.classList.toggle('is-returning',show&&up);
+      lastY=y;
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+    window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});update();
+    return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);element.classList.remove('is-at-footer','is-returning');};
   }, [topic]);
 
   useLayoutEffect(() => {

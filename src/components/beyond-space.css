@@ -122,3 +122,41 @@
 @media(max-width:700px){.space-cv{height:auto;min-height:100dvh;overflow:visible}.space-workspace{min-height:max(660px,100dvh)}}
 .mood-stage-preview video:fullscreen{display:block;width:100vw;height:100vh;max-height:none;object-fit:contain;border-radius:0}
 .mood-stage-preview video:-webkit-full-screen{display:block;width:100vw;height:100vh;max-height:none;object-fit:contain;border-radius:0}
+/* The title leads; notes are dealt into place, then the connecting ink draws. */
+.space-cv .space-letter,.space-cv.is-visible .space-letter{animation:none;opacity:1;transform:none}
+.space-cv .space-title-word{opacity:0;translate:0 14px;rotate:-2deg;transform-origin:50% 80%}
+.space-cv.is-visible .space-title-word{animation:space-title-reveal 420ms cubic-bezier(.23,1,.32,1) both}
+.space-cv.is-visible .space-title-word:nth-child(2){animation-delay:35ms}.space-cv.is-visible .space-title-word:nth-child(3){animation-delay:70ms}
+@keyframes space-title-reveal{to{opacity:1;translate:0 0;rotate:0deg}}
+.space-cv .space-overline,.space-cv .space-deck,.space-cv .space-primary,.space-cv .space-stage-caption{opacity:0;translate:0 6px;transition:opacity 280ms cubic-bezier(.23,1,.32,1),translate 280ms cubic-bezier(.23,1,.32,1)}
+.space-cv.is-visible .space-overline,.space-cv.is-visible .space-deck,.space-cv.is-visible .space-primary,.space-cv.is-visible .space-stage-caption{opacity:1;translate:0 0}
+.space-cv.is-visible .space-overline{transition-delay:500ms}.space-cv.is-visible .space-deck{transition-delay:540ms}.space-cv.is-visible .space-primary{transition-delay:580ms}.space-cv.is-visible .space-stage-caption{transition-delay:620ms}
+.space-cv .space-note{opacity:0;translate:var(--note-arrive-x,0px) var(--note-arrive-y,16px);rotate:var(--note-arrive-angle,0deg);scale:.97;transition:opacity 340ms cubic-bezier(.23,1,.32,1),translate 520ms cubic-bezier(.23,1,.32,1),rotate 520ms cubic-bezier(.23,1,.32,1),scale 520ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1),background-color 180ms ease,box-shadow 180ms ease}
+.space-cv.is-visible .space-note{opacity:1;translate:0 0;rotate:0deg;scale:1;transition-delay:var(--note-reveal-delay),var(--note-reveal-delay),var(--note-reveal-delay),var(--note-reveal-delay),0ms,0ms,0ms}
+.space-note-1{--note-reveal-delay:900ms;--note-arrive-x:20px;--note-arrive-y:16px;--note-arrive-angle:-3deg}
+.space-note-2{--note-reveal-delay:960ms;--note-arrive-x:-18px;--note-arrive-y:14px;--note-arrive-angle:2.5deg}
+.space-note-4{--note-reveal-delay:1010ms;--note-arrive-x:-16px;--note-arrive-y:8px;--note-arrive-angle:-2deg}
+.space-note-3{--note-reveal-delay:1060ms;--note-arrive-x:18px;--note-arrive-y:-12px;--note-arrive-angle:2deg}
+.space-note-5{--note-reveal-delay:1100ms;--note-arrive-x:-12px;--note-arrive-y:-14px;--note-arrive-angle:-2deg}
+.space-cv .space-tools,.space-cv .space-bottomline{opacity:0;transition:opacity 260ms ease}.space-cv.is-visible .space-tools{opacity:1;transition-delay:1980ms}.space-cv.is-visible .space-bottomline{opacity:1;transition-delay:2020ms}
+.space-workspace-arrows g path:first-child{stroke-dasharray:1;stroke-dashoffset:1}.space-workspace-arrows g path:last-child{opacity:0}
+.space-cv.is-visible .space-workspace-arrows g path:first-child{animation:space-connection-draw 360ms var(--arrow-delay) cubic-bezier(.23,1,.32,1) both}
+.space-cv.is-visible .space-workspace-arrows g path:last-child{animation:space-connection-tip 160ms calc(var(--arrow-delay) + 240ms) ease both}
+@keyframes space-connection-draw{to{stroke-dashoffset:0}}@keyframes space-connection-tip{to{opacity:1}}
+/* Focus skips decorative buildup; entry transforms never delay hover feedback. */
+.space-cv:has(:focus-visible) .space-title-word,.space-cv:has(:focus-visible) .space-note,.space-cv:has(:focus-visible) .space-overline,.space-cv:has(:focus-visible) .space-deck,.space-cv:has(:focus-visible) .space-primary,.space-cv:has(:focus-visible) .space-stage-caption,.space-cv:has(:focus-visible) .space-tools,.space-cv:has(:focus-visible) .space-bottomline{opacity:1;translate:0 0;rotate:0deg;scale:1;animation:none;transition-delay:0ms}
+.space-cv:has(:focus-visible) .space-workspace-arrows path{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}
+@media(max-width:700px){.space-note-1,.space-note-2,.space-note-3,.space-note-4,.space-note-5{--note-arrive-x:0px;--note-arrive-y:12px;--note-arrive-angle:0deg}.space-note-3{--note-reveal-delay:1010ms}.space-note-4{--note-reveal-delay:1060ms}}
+@media(prefers-reduced-motion:reduce){.space-cv .space-title-word,.space-cv .space-note,.space-cv .space-overline,.space-cv .space-deck,.space-cv .space-primary,.space-cv .space-stage-caption,.space-cv .space-tools,.space-cv .space-bottomline{animation:none!important;opacity:1;translate:0 0;rotate:0deg;scale:1;transition:none!important}.space-cv .space-workspace-arrows path{animation:none!important;stroke-dashoffset:0;opacity:1}}
+/* Taskbar-style shortcut feedback without resizing the vertical dock. */
+.space-tools{overflow:visible}
+.space-tools button{position:relative;overflow:visible;border:1px solid transparent;border-radius:10px;transition:color 180ms ease,background-color 180ms ease,border-color 180ms ease,transform 180ms cubic-bezier(.23,1,.32,1)}
+.space-tool-label{position:absolute;left:calc(100% + 13px);top:50%;display:block;padding:9px 12px;white-space:nowrap;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);color:var(--text);box-shadow:0 6px 18px #0002;font:600 10px/1 Manrope,sans-serif;opacity:0;transform:translate(-5px,-50%);pointer-events:none;transition:opacity 150ms ease,transform 220ms cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){.space-tools button:hover{color:var(--text);background:var(--surface-2);border-color:var(--line);transform:translateY(-1px)}.space-tools button:hover .space-tool-label{opacity:1;transform:translate(0,-50%)}}
+.space-tools button:focus-visible{color:var(--text);background:var(--surface-2);border-color:var(--line)}.space-tools button:focus-visible .space-tool-label{opacity:1;transform:translate(0,-50%);transition:none}
+.space-tools button[aria-pressed='true']{color:var(--accent);background:var(--surface-2)}.space-tools button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.space-tools button,.space-tool-label{transition:none}.space-tools button:hover{transform:none}}
+/* Lift the workspace signatures and align both ends to the same inset. */
+.space-bottomline{left:clamp(28px,3.5vw,56px);right:clamp(28px,3.5vw,56px);bottom:42px}
+.space-bottomline>span:first-child{text-align:left}.space-bottomline>span:last-child{text-align:right}
+@media(max-width:700px){.space-bottomline{left:auto;right:auto;bottom:auto;padding-inline:5px;transform:translateY(-8px)}}

@@ -35,6 +35,7 @@ export const cinemaCollection = [
     "credit": "Vince Gilligan",
     "description": "A chemistry teacher’s choices draw him and a former student into Albuquerque’s criminal world.",
     "cover": "/beyond-cv/cinema/breaking-bad.jpg",
+    "poster": "/beyond-cv/cinema/artwork/breaking-bad.jpg",
     "url": "https://www.tvmaze.com/shows/169/breaking-bad",
     "artSource": "https://www.tvmaze.com/shows/169/breaking-bad",
     "artAlt": "Breaking Bad promotional poster"
@@ -48,6 +49,7 @@ export const cinemaCollection = [
     "credit": "Vince Gilligan & Peter Gould",
     "description": "Jimmy McGill’s struggle for a place in the legal world becomes the story of Saul Goodman.",
     "cover": "/beyond-cv/cinema/better-call-saul.jpg",
+    "poster": "/beyond-cv/cinema/artwork/better-call-saul.jpg",
     "url": "https://www.tvmaze.com/shows/618/better-call-saul",
     "artSource": "https://www.tvmaze.com/shows/618/better-call-saul",
     "artAlt": "Better Call Saul promotional poster"
@@ -61,6 +63,7 @@ export const cinemaCollection = [
     "credit": "Netflix · Based on Eiichiro Oda’s manga",
     "description": "Luffy and his Straw Hat crew set sail in search of freedom, friendship and the legendary One Piece.",
     "cover": "/beyond-cv/cinema/one-piece.jpg",
+    "poster": "/beyond-cv/cinema/artwork/one-piece.jpg",
     "url": "https://www.tvmaze.com/shows/46065/one-piece",
     "artSource": "https://www.tvmaze.com/shows/46065/one-piece",
     "artAlt": "One Piece promotional poster"
@@ -74,6 +77,7 @@ export const cinemaCollection = [
     "credit": "MBC · Directed by Hatem Ali",
     "description": "A historical drama tracing the life of Umar ibn al-Khattab and the early Muslim community.",
     "cover": "/beyond-cv/cinema/omar.jpg",
+    "poster": "/beyond-cv/cinema/artwork/omar.jpg",
     "url": "https://shahid.mbc.net/en/series/عمر/series-114708",
     "artSource": "https://www.tvmaze.com/shows/5868/farouk-omar",
     "artAlt": "Omar promotional poster"
@@ -126,6 +130,7 @@ export const cinemaCollection = [
     "credit": "Prime Video · Excel Entertainment",
     "description": "Ambition, family loyalties and power collide in a city ruled by the Tripathi crime family.",
     "cover": "/beyond-cv/cinema/mirzapur.jpg",
+    "poster": "/beyond-cv/cinema/artwork/mirzapur.jpg",
     "url": "https://www.tvmaze.com/shows/39868/mirzapur",
     "artSource": "https://www.tvmaze.com/shows/39868/mirzapur",
     "artAlt": "Mirzapur promotional poster"
@@ -139,6 +144,7 @@ export const cinemaCollection = [
     "credit": "Steve Lightfoot · Marvel Television",
     "description": "Frank Castle’s search for justice exposes a conspiracy far beyond his personal loss.",
     "cover": "/beyond-cv/cinema/the-punisher.jpg",
+    "poster": "/beyond-cv/cinema/artwork/the-punisher.jpg",
     "url": "https://www.tvmaze.com/shows/16544/marvels-the-punisher",
     "artSource": "https://www.tvmaze.com/shows/16544/marvels-the-punisher",
     "artAlt": "The Punisher promotional poster"
@@ -165,6 +171,7 @@ export const cinemaCollection = [
     "credit": "Eric Kripke · Prime Video",
     "description": "A group of vigilantes takes on celebrity superheroes and the powerful corporation behind them.",
     "cover": "/beyond-cv/cinema/the-boys.jpg",
+    "poster": "/beyond-cv/cinema/artwork/the-boys.jpg",
     "url": "https://www.tvmaze.com/shows/15299/the-boys",
     "artSource": "https://www.tvmaze.com/shows/15299/the-boys",
     "artAlt": "The Boys promotional poster"
@@ -178,6 +185,7 @@ export const cinemaCollection = [
     "credit": "Hwang Dong-hyuk · Netflix",
     "description": "Players in financial distress enter a competition whose familiar childhood games carry deadly stakes.",
     "cover": "/beyond-cv/cinema/squid-game.jpg",
+    "poster": "/beyond-cv/cinema/artwork/squid-game.jpg",
     "url": "https://www.tvmaze.com/shows/43687/squid-game",
     "artSource": "https://www.tvmaze.com/shows/43687/squid-game",
     "artAlt": "Squid Game promotional poster"
@@ -191,6 +199,7 @@ export const cinemaCollection = [
     "credit": "David Chase · HBO",
     "description": "Tony Soprano balances family life, therapy and his responsibilities in the New Jersey mob.",
     "cover": "/beyond-cv/cinema/the-sopranos.jpg",
+    "poster": "/beyond-cv/cinema/artwork/the-sopranos.jpg",
     "url": "https://www.tvmaze.com/shows/527/the-sopranos",
     "artSource": "https://www.tvmaze.com/shows/527/the-sopranos",
     "artAlt": "The Sopranos promotional poster"
@@ -204,6 +213,7 @@ export const cinemaCollection = [
     "credit": "Baran bo Odar & Jantje Friese",
     "description": "A disappearance in Winden reveals intertwined families, hidden histories and a mystery across time.",
     "cover": "/beyond-cv/cinema/dark.jpg",
+    "poster": "/beyond-cv/cinema/artwork/dark.jpg",
     "url": "https://www.tvmaze.com/shows/17861/dark",
     "artSource": "https://www.tvmaze.com/shows/17861/dark",
     "artAlt": "Dark promotional poster"

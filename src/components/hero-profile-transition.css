@@ -90,3 +90,12 @@
 .hero-profile-transition[data-topic='contact'].is-at-footer .hero-profile-band{opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s}
 .hero-profile-transition[data-topic='contact']+.contact{margin-top:-1px;width:100%;border-top:0}
 @media(prefers-reduced-motion:reduce){.hero-profile-transition[data-topic='contact'] .hero-profile-band{transition:none}}
+
+/* Contact owns one full viewport; its chapter ribbons overlay the incoming edge. */
+.contact-studio>.hero-profile-transition[data-topic='contact']{position:absolute;z-index:2;top:0;left:0;width:100%;margin:0;background:transparent}
+.hero-profile-transition[data-topic='contact'].is-returning .hero-profile-band{opacity:1;visibility:visible;transition:none}
+
+.hero-profile-transition[data-topic='contact'] .hero-profile-band{transition:opacity 280ms cubic-bezier(.23,1,.32,1),visibility 0s}
+.hero-profile-transition[data-topic='contact'].is-at-footer .hero-profile-band{transition:opacity 440ms cubic-bezier(.23,1,.32,1),visibility 0s 440ms}
+.hero-profile-transition[data-topic='contact'].is-returning .hero-profile-band{transition:opacity 220ms cubic-bezier(.23,1,.32,1),visibility 0s}
+@media(prefers-reduced-motion:reduce){.hero-profile-transition[data-topic='contact'] .hero-profile-band{transition:none}}

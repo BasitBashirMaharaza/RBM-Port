@@ -17,18 +17,18 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
   const origin=rect=>`translate(${rect.left+rect.width/2-left-width/2}px,${rect.top+rect.height/2-top-height/2}px) scale(${rect.width/width},${rect.height/height})`;
   const image=node.querySelector('.mood-preview-flight-art');
   if(!reduce){
-   motion=node.animate([{transform:origin(anchor)},{transform:'none'}],{duration:480,easing:'cubic-bezier(.23,1,.32,1)',fill:'both'});
-   fades.push(image.animate([{opacity:1},{opacity:0}],{duration:240,delay:130,fill:'both'}));
-   for(const child of node.children)if(child!==image&&child.tagName!=='AUDIO')fades.push(child.animate([{opacity:0},{opacity:1}],{duration:220,delay:160,fill:'both'}));
+   motion=node.animate([{transform:origin(anchor)},{transform:'none'}],{duration:360,easing:'cubic-bezier(.23,1,.32,1)',fill:'both'});
+   fades.push(image.animate([{opacity:1},{opacity:0}],{duration:180,delay:80,fill:'both'}));
+   for(const child of node.children)if(child!==image&&child.tagName!=='AUDIO')fades.push(child.animate([{opacity:0},{opacity:1}],{duration:200,delay:100,fill:'both'}));
   }
   const close=(immediate=false)=>{
-   if(closing||disposed)return;closing=true;audio.current?.pause();video.current?.pause();
+   if(closing||disposed)return;closing=true;node.dataset.closing='true';audio.current?.pause();video.current?.pause();
    if(immediate||reduce){onClosed();return;}
-   const current=getComputedStyle(node).transform;motion?.cancel();fades.forEach(a=>a.cancel());
+   const current=getComputedStyle(node).transform;const imageOpacity=getComputedStyle(image).opacity;const childOpacity=new Map([...node.children].map(c=>[c,getComputedStyle(c).opacity]));motion?.cancel();fades.forEach(a=>a.cancel());
    const destination=trigger?.isConnected?trigger.getBoundingClientRect():anchor;
-   image.style.opacity='1';
-   for(const child of node.children)if(child!==image&&child.tagName!=='AUDIO')child.style.opacity='0';
-   motion=node.animate([{transform:current,opacity:1},{transform:origin(destination),opacity:1}],{duration:320,easing:'cubic-bezier(.77,0,.175,1)',fill:'both'});
+   image.style.opacity=imageOpacity;fades.push(image.animate([{opacity:imageOpacity},{opacity:1}],{duration:100,fill:'both'}));
+   for(const child of node.children)if(child!==image&&child.tagName!=='AUDIO')fades.push(child.animate([{opacity:childOpacity.get(child)},{opacity:0}],{duration:100,fill:'both'}));
+   motion=node.animate([{transform:current,opacity:1},{transform:origin(destination),opacity:1}],{duration:280,easing:'cubic-bezier(.23,1,.32,1)',fill:'both'});
    motion.finished.then(()=>{if(!disposed)onClosed()}).catch(()=>{});
   };
   closeRef.current=close;
