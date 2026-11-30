@@ -214,16 +214,16 @@ function WelcomeScreen({ onComplete, leaving }) {
 
   useEffect(() => {
     if (leaving) return undefined;
-    const exit = window.setTimeout(() => setPhase('exiting'), 720);
+    const exit = window.setTimeout(() => setPhase('exiting'), 350);
     const advance = window.setTimeout(() => {
       setCompleted(greeting + 1);
       if (greeting < greetings.length - 1) {
         setGreeting(greeting + 1);
         setPhase('entering');
       }
-    }, 940);
+    }, 480);
     const finish = greeting === greetings.length - 1
-      ? window.setTimeout(() => completeRef.current(), 1220)
+      ? window.setTimeout(() => completeRef.current(), 690)
       : 0;
     return () => {window.clearTimeout(exit);window.clearTimeout(advance);window.clearTimeout(finish)};
   }, [greeting, leaving]);
@@ -238,7 +238,7 @@ function WelcomeScreen({ onComplete, leaving }) {
     <div className={`welcome-screen ${leaving ? 'is-leaving' : ''}`} ref={screen} onPointerMove={parallax}>
       <InkRidges />
       <div className="welcome-grid" aria-hidden="true" />
-      <div className="welcome-top"><span>BASIT BASHIR</span><span>WELCOME · 0{greeting + 1}/0{greetings.length}</span></div>
+      <div className="welcome-top"><span>BASIT BASHIR</span><span>WELCOME · {String(greeting + 1).padStart(2,'0')}/{String(greetings.length).padStart(2,'0')}</span></div>
       <WelcomeGreetings greeting={greeting} phase={phase} />
       <div className="welcome-progress" aria-hidden="true"><div className="welcome-progress-label"><span>OPENING THE PORTFOLIO</span><span>{String(completed).padStart(2,'0')} / {String(greetings.length).padStart(2,'0')}</span></div><div className="welcome-progress-track"><span style={{'--welcome-progress':completed/greetings.length}} /></div></div>
       <span className="sr-only" aria-live="polite">{greetings[greeting].word}</span>
