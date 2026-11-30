@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import './hero-profile-transition.css';
 
 const bands = [
@@ -68,6 +68,18 @@ function BandIcon({ index, icon }) {
 export default function HeroProfileTransition({ compact = false, direction = 'forward', topic }) {
   const content = topics[topic];
   const root = useRef(null);
+
+  useEffect(() => {
+    if (topic !== 'contact') return undefined;
+    const footer = document.getElementById('contact');
+    const element = root.current;
+    if (!footer || !element) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      element.classList.toggle('is-at-footer', entry.isIntersecting);
+    }, { rootMargin: '0px 0px -80px 0px', threshold: 0 });
+    observer.observe(footer);
+    return () => { observer.disconnect(); element.classList.remove('is-at-footer'); };
+  }, [topic]);
 
   useLayoutEffect(() => {
     const element = root.current;

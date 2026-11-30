@@ -86,5 +86,7 @@
 
 /* Fill the exposed underside of the angled bands with the Contact surface. */
 .hero-profile-transition.is-compact[data-topic='contact']{width:100%;background:linear-gradient(180deg,transparent 0 30%,var(--accent) 100%)}
-.hero-profile-transition.is-compact[data-topic='contact']::after{content:'';position:absolute;inset:30% 0 0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,var(--accent) 82%)}
+.hero-profile-transition[data-topic='contact'] .hero-profile-band{transition:opacity .38s ease-out,visibility 0s}
+.hero-profile-transition[data-topic='contact'].is-at-footer .hero-profile-band{opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s}
 .hero-profile-transition[data-topic='contact']+.contact{margin-top:-1px;width:100%;border-top:0}
+@media(prefers-reduced-motion:reduce){.hero-profile-transition[data-topic='contact'] .hero-profile-band{transition:none}}
