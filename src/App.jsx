@@ -1,7 +1,4 @@
-import ContactGlassLink from './components/ContactGlassLink.jsx';
-import ContactMailbox from './components/ContactMailbox.jsx';
-import FooterRibbons from './components/FooterRibbons.jsx';
-import ContactHeading from './components/ContactHeading.jsx';
+import FooterWordmark from './components/FooterWordmark.jsx';
 import './contact-polish.css';
 import { memo, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -28,6 +25,7 @@ import EmailContactOverlay from './EmailContactOverlay.jsx';
 import { prepareContactVideo } from './contactVideo.js';
 import { playEmailSound, stopEmailSound } from './emailContactSound.js';
 import './email-contact.css';
+import './footer-finale.css';
 import MichiganCertificateOverlay from './MichiganCertificateOverlay.jsx';
 import { playVoiceNoteRevealSound } from './voiceNoteRevealSound.js';
 
@@ -901,22 +899,28 @@ function App() {
 
         <HeroProfileTransition compact direction="reverse" topic="contact" />
 
-        <section ref={contactSection} className="contact" id="contact" onPointerEnter={(event) => { if (event.pointerType === 'mouse') revealEmail(); }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') hideEmail(); }} onTouchStart={revealEmail} onFocusCapture={revealEmail}>
-          <div className="contact-orb" aria-hidden="true" />
-          <div className="container contact-grid">
-            <div className="contact-copy"><p className="section-label">Contact</p><ContactHeading/><p>If you’re working on retrieval systems, healthcare AI, predictive models, or a role where practical domain thinking matters, I’d like to hear about <span className="contact-signature-anchor">it.<svg className="contact-signature" viewBox="0 0 150 62" role="button" tabIndex={0} aria-label="Replay Basit signature" onClick={replaySignature} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); replaySignature(event); } }}><path d="M12 51 C18 35 25 17 31 8 C35 2 47 3 49 10 C52 18 41 23 29 27 C41 22 56 24 54 34 C52 43 37 49 17 49 C32 50 47 46 57 40" /><path d="M57 40 C61 35 66 32 69 35 C72 38 68 45 62 46 C57 46 58 40 62 36 M69 36 C66 43 68 47 75 42 C79 38 83 34 87 35 C91 37 85 41 79 43 C76 46 83 47 90 41" /><path d="M90 41 C93 37 96 33 98 32 C96 37 93 43 97 44 C101 44 104 40 107 37 C111 32 115 20 118 14 C120 10 121 15 118 22 C115 31 109 40 111 43 C114 47 121 41 129 35 C133 32 137 33 140 35" /><path d="M107 29 C115 27 122 26 128 27" /><path d="M100 26 L100.5 25" /><path d="M29 55 C63 56 100 53 137 52" /></svg></span></p></div>
-            <div className="contact-links reveal">
-              <div className={`contact-email-dock mailbox-dock${emailVisible ? ' is-visible' : ''}`}><button ref={emailTrigger} className="contact-email-trigger mailbox-trigger" type="button" aria-label="Email me" onClick={openEmailContact} data-sound="silent" aria-haspopup="dialog" tabIndex={0}><ContactMailbox/></button></div>
-              <ContactGlassLink kind="linkedin" href={profileLinks.linkedin}><Arrow/></ContactGlassLink>
-              <ContactGlassLink kind="github" href={profileLinks.github}><Arrow/></ContactGlassLink>
-              <div className="contact-availability"><i /><span><strong>Open to opportunities</strong><small>Onsite & remote · Anantnag, India</small></span></div>
-            </div>
-          </div>
-
-        </section>
       </main>
 
-      <footer className="footer-light-bar"><FooterRibbons/><div className="container"><span>© {new Date().getFullYear()} Basit Bashir</span><span>Computer Science Engineer · AI, Data & Healthcare</span><a className="footer-return" href="#home" aria-label="Back to top"><span>Back to top</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></i></a></div></footer>
+      <footer ref={contactSection} className="contact-studio" id="contact" aria-label="Contact and portfolio footer">
+        <div className="contact-studio-panel">
+          <div className="contact-studio-topline"><span>Basit Bashir</span><span>Let’s build something useful.</span><a href="#home">Back to top <span aria-hidden="true">↗</span></a></div>
+          <div className="contact-studio-columns">
+            <div className="contact-studio-column"><span className="contact-studio-tag">What I do</span><h2>AI & data science<br />for real-world care.</h2><p>Thoughtful systems shaped by data, engineering, and frontline healthcare experience.</p></div>
+            <div className="contact-studio-column"><span className="contact-studio-tag">Based in</span><address>Anantnag,<br />Jammu & Kashmir</address><p>India · Onsite & remote<br />Open to opportunities</p></div>
+            <div className="contact-studio-column"><span className="contact-studio-tag">Contact</span><div className="studio-email-dock mailbox-dock"><button ref={emailTrigger} className="contact-studio-email contact-email-trigger" type="button" onClick={openEmailContact} aria-haspopup="dialog"><span className="studio-email-nest" aria-hidden="true"><svg viewBox="0 0 74 24" fill="none"><path d="M5 9c15 14 45 14 64 0M10 7c11 14 41 17 54 0M2 13c24-6 48 13 68-2M12 14c16-10 35 8 48 1M15 18c10-6 30-4 41 0M8 7l10 6m39-9-6 11M20 4l9 7m23-5-13 7"/></svg><span data-bird-perch="" /></span>Email me <span aria-hidden="true">↗</span></button></div><p>Have an idea or a role in mind? I’d like to hear about it.</p><div className="contact-studio-socials"><a href={profileLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-5.3c0-1.25-.02-2.85-1.74-2.85-1.74 0-2.01 1.36-2.01 2.76V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56C18.05 8.81 19 10.8 19 13.39V19Z"/></svg></a><a href={profileLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15A10.8 10.8 0 0 1 12 6.16c.96 0 1.92.13 2.82.38 2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a></div></div>
+          </div>
+          <div className="contact-studio-stage">
+            <FooterWordmark />
+            <a className="studio-sticker studio-sticker-wow" href="#work" aria-label="Explore selected work"><span>wow!</span></a>
+            <a className="studio-sticker studio-sticker-smile" href="#about" aria-label="Meet Basit"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M22 25v4m20-4v4M21 39c7 10 17 10 24 0"/></svg></a>
+            <a className="studio-sticker studio-sticker-heart" href="#contact" onClick={(event) => { event.preventDefault(); openEmailContact(); }} aria-label="Send a message"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 54S7 40 7 23a13 13 0 0 1 25-5 13 13 0 0 1 25 5C57 40 32 54 32 54Z"/></svg></a>
+            <a className="studio-sticker studio-sticker-hello" href="#contact" onClick={(event) => { event.preventDefault(); openEmailContact(); }} aria-label="Say hello"><span>hi!</span></a>
+            <span className="studio-sticker studio-sticker-flower" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><path d="M40 20c-4-18-18-14-17-4-13-7-21 6-13 15-17 3-14 19-3 21-7 13 6 22 15 14 4 17 19 14 22 3 13 7 22-6 14-15 17-4 14-19 3-22 7-13-6-21-15-14-4-17-18-14-22-3Z"/><circle cx="40" cy="40" r="13"/><path d="M35 38v2m10-2v2m-10 6c3 3 7 3 10 0"/></svg></span>
+            <a className="studio-sticker studio-sticker-camera" href="#beyond-cv" aria-label="Explore moments beyond the CV"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 18h11l5-6h12l5 6h11a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5Z"/><circle cx="32" cy="36" r="12"/><path d="M48 25h3"/></svg></a>
+          </div>
+          <div className="contact-studio-bottom"><span>© {new Date().getFullYear()} Basit Bashir</span><span>Computer Science Engineer · AI, Data & Healthcare</span><a href="#home" aria-label="Back to top">Back to top ↑</a></div>
+        </div>
+      </footer>
       <ContactJourney onRevealEmail={revealEmail}/>
       {voiceOpen && <VoiceNoteOverlay origin={voiceOrigin} onClosed={() => { setVoiceOpen(false); requestAnimationFrame(() => voiceTrigger.current?.focus({ preventScroll: true })); }} />}
       {michiganCertificateOpen && <MichiganCertificateOverlay triggerRef={michiganLogo} onClosed={() => setMichiganCertificateOpen(false)} />}

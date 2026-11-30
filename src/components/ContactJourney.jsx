@@ -60,7 +60,7 @@ export default function ContactJourney({onRevealEmail}){
    html.style.scrollBehavior=job.behavior;delete html.dataset.contactJourney;
    node.dataset.phase='landed';node.style.opacity='1';node.tabIndex=0;node.removeAttribute('aria-hidden');character.style.transform='';
    job.button.classList.add('contact-journey-arrived');
-   notice.current.textContent='The bird has landed on the mailbox. Choose Email me to leave a message.';
+   notice.current.textContent='The bird has landed by Email me. Choose it to leave a message.';
    job.observer=new IntersectionObserver(([entry])=>{job.visible=entry.isIntersecting;syncPerch(job);});job.observer.observe(job.button);
    if(root){job.modalObserver=new MutationObserver(()=>syncPerch(job));job.modalObserver.observe(root,{attributes:true,attributeFilter:['inert']});}
    syncPerch(job);gesture('look',true);
