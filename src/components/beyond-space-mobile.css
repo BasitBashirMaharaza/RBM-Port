@@ -1,0 +1,142 @@
+.space-mobile-ink,.space-mobile-rays,.space-mobile-note-arrow{display:none}
+/* Phone-only moodboard. Desktop composition and entrance timing are inherited unchanged. */
+@media(max-width:700px){
+ .space-cv{height:auto;min-height:100svh;overflow:clip}
+ .space-cv .space-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:clamp(110px,16svh,140px) auto clamp(110px,16svh,140px) 76px 14px;align-content:center;gap:24px 25px;height:auto;min-height:max(660px,100svh);padding:66px 26px 24px}
+ .space-cv .space-center-stage{position:relative;grid-column:1/-1;grid-row:2;top:auto;left:auto;width:100%;padding:0;transform:none;align-self:center}
+ .space-cv .space-primary,.space-cv .space-stage-caption{display:none}
+ .space-cv .space-overline{gap:0;margin:0 0 14px;font-size:clamp(6px,1.65vw,8px);line-height:1.4;letter-spacing:.045em;white-space:nowrap}
+ .space-cv .space-overline>span{display:none}
+ .space-cv .space-title{position:relative;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:.12em;font:700 clamp(62px,18vw,82px)/.95 Caveat,'Segoe Print',cursive;letter-spacing:-.035em;padding-bottom:18px;isolation:isolate}
+ .space-cv .space-title-word:first-child{grid-column:1/-1}
+ .space-cv .space-title-word:nth-child(2){font-size:1em;line-height:1}
+ .space-cv .space-word-space{display:none}
+ .space-mobile-ink{display:block;position:absolute;bottom:0;left:6%;width:88%;height:20px;overflow:visible;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+ .space-mobile-ink path{stroke-dasharray:1;stroke-dashoffset:1}
+ .space-cv.is-visible .space-mobile-ink path{animation:space-mobile-underline 340ms 420ms cubic-bezier(.23,1,.32,1) both}
+ .space-mobile-rays{display:block;position:absolute;right:-30px;top:8px;width:23px;height:23px;stroke:var(--accent);stroke-width:4;stroke-linecap:round;opacity:0;pointer-events:none}
+ .space-cv.is-visible .space-mobile-rays{animation:space-mobile-rays-in 220ms 480ms ease-out both}
+ .space-cv .space-deck{max-width:290px;margin:10px 0 0;font:400 clamp(14px,3.8vw,17px)/1.2 'Patrick Hand',cursive;text-wrap:balance}
+ .space-cv .space-note{position:relative;inset:auto;grid-column:auto;width:100%;height:100%;min-height:0;max-width:none;padding:12px 13px 18px;align-self:center;border-radius:4px;transform:rotate(var(--mobile-tilt));box-shadow:2px 5px 9px #00000020;background:color-mix(in srgb,var(--note-color) 48%,var(--surface))}
+ .space-cv .space-note-1{grid-column:1;grid-row:1;--mobile-tilt:-3deg}
+ .space-cv .space-note-2{grid-column:2;grid-row:1;--mobile-tilt:3deg}
+ .space-cv .space-note-3{grid-column:1;grid-row:3;--mobile-tilt:-3deg}
+ .space-cv .space-note-4{grid-column:2;grid-row:3;--mobile-tilt:2deg}
+ .space-cv .space-note-5{grid-column:1/-1;grid-row:4;justify-self:center;width:72%;--mobile-tilt:-1deg}
+ .space-cv .space-note-content{display:flex;flex-direction:column;align-items:flex-start;gap:5px;height:100%;justify-content:center}
+ .space-cv .space-note-glyph{width:25px;height:25px}
+ .space-cv .space-note strong{max-width:none;font:400 clamp(19px,5.3vw,24px)/.98 'Patrick Hand',cursive;letter-spacing:0}
+ .space-cv .space-note small{display:block;margin-top:6px;font:400 clamp(10px,2.7vw,12px)/1.1 'Patrick Hand',cursive}
+ .space-cv .space-note-5 .space-note-content{flex-direction:row;align-items:center;gap:12px}
+ .space-cv .space-note-5{padding:10px 20px}
+ .space-cv .space-note-pin{top:-5px;left:34%;width:38%;height:11px;background:color-mix(in srgb,var(--text) 21%,transparent);border-inline:1px solid color-mix(in srgb,var(--text) 12%,transparent);transform:rotate(-3deg)}
+ .space-mobile-note-arrow{display:block;position:absolute;right:9px;bottom:7px;width:15px;height:15px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .space-cv .space-bottomline{position:relative;grid-column:1/-1;grid-row:5;inset:auto;transform:none;padding:0;align-self:center;font-size:5px;gap:12px}
+ .space-cv .space-note:active{transform:rotate(0deg) scale(.98)}
+ .space-cv:has(:focus-visible) .space-mobile-ink path{animation:none;stroke-dashoffset:0}
+ .space-cv:has(:focus-visible) .space-mobile-rays{animation:none;opacity:1}
+ @media(max-height:700px){
+  .space-cv .space-workspace{min-height:max(600px,100svh);padding:48px 24px 20px;gap:18px 22px;grid-template-rows:104px auto 104px 66px 12px}
+  .space-cv .space-title{font-size:clamp(56px,17vw,68px)}
+  .space-cv .space-overline{margin-bottom:9px}
+  .space-cv .space-note strong{font-size:19px}
+  .space-cv .space-note small{font-size:10px;margin-top:4px}
+  .space-cv .space-note-glyph{width:21px;height:21px}
+ }
+ @media(prefers-reduced-motion:reduce){.space-cv .space-mobile-ink path{animation:none;stroke-dashoffset:0}.space-cv .space-mobile-rays{animation:none;opacity:1}}
+}
+@keyframes space-mobile-underline{to{stroke-dashoffset:0}}
+@keyframes space-mobile-rays-in{to{opacity:1}}
+
+/* Compact phone trail and music dossiers with square artwork. */
+@media(max-width:700px){
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video)[open]{display:flex;flex-direction:column;overflow-y:auto}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video)>header{flex:none;min-height:36px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-summary{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:15px;padding:14px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-art{width:100%;height:auto;max-height:none;aspect-ratio:1;min-height:0;transform:none;border-radius:6px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-art>img{width:100%;height:100%;object-fit:cover}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-summary h3{font-size:23px;line-height:1.1;margin-bottom:5px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-preview-facts{display:grid;grid-template-columns:1fr;gap:5px;margin-top:7px;padding-top:7px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-preview-facts dt{font-size:6px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-preview-facts dd{font-size:10px;line-height:1.3}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-body{flex:none;margin:0 14px;padding:10px 0;justify-content:flex-start}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-body>p{font-size:14px;line-height:1.3;margin:7px 0}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video) .mood-card-preview-body nav{margin-top:5px}
+ :is(.mood-preview-trails,.mood-preview-music,.mood-preview-cinema):not(.has-trail-video)>footer{flex:none;margin:0 14px 10px;padding-top:6px}
+}
+@media(max-width:700px){
+ .mood-preview-trails:not(.has-trail-video) .mood-card-preview-body nav{margin-top:15px}
+}
+
+.mobile-vinyl-arm,.mobile-vinyl-speed,.mobile-vinyl-led{display:none}
+@media(max-width:700px){
+ /* A square, restrained turntable; only the record label moves during playback. */
+ .mood-preview-music .mood-card-preview-art{isolation:isolate;overflow:hidden!important;margin:0!important;border:1px solid var(--line-strong);border-radius:10px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--surface-2) 80%,#a49372),var(--surface));box-shadow:inset 0 1px 0 #ffffff20,0 3px 8px #0002!important}
+ .mood-preview-music .mood-card-preview-art:before{inset:8% auto auto 7%;width:72%;height:72%;border:3px solid #141716;border-radius:50%;background:repeating-radial-gradient(circle at center,#141615 0 2px,#2a2d2b 2.5px 3px,#111312 3.5px 5px);z-index:0;animation:none!important;box-shadow:0 2px 3px #0005}
+ .mood-preview-music .mood-card-preview-art:after{content:'';position:absolute;left:41.6%;top:42.6%;width:3%;height:3%;border-radius:50%;background:#d0d4cc;border:1px solid #737a70;z-index:3;pointer-events:none}
+ .mood-preview-music .mood-card-preview-art>img{position:absolute;left:28%;top:29%;width:30%;height:30%;border-radius:50%!important;object-fit:cover;animation:mobile-vinyl-spin 5s linear infinite;animation-play-state:paused}
+ .mood-preview-music.is-playing .mood-card-preview-art>img{animation-play-state:running}
+ .mobile-vinyl-arm{display:block;position:absolute;inset:0;width:100%;height:100%;stroke:var(--text);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;z-index:4;pointer-events:none;transform-origin:84% 17%;transform:rotate(-17deg);transition:transform 220ms cubic-bezier(.23,1,.32,1)}
+ .mobile-vinyl-arm circle{fill:var(--surface-2);stroke-width:1.5}
+ .mood-preview-music.is-playing .mobile-vinyl-arm{transform:rotate(0deg)}
+ .mobile-vinyl-speed{display:block;position:absolute;right:8%;bottom:9%;font:500 8px/1 'DM Mono',monospace;color:var(--muted)}
+ .mobile-vinyl-led{display:block;position:absolute;left:35%;bottom:12%;width:4px;height:4px;background:var(--muted);border-radius:50%}
+ .mood-preview-music.is-playing .mobile-vinyl-led{background:var(--accent)}
+ .mood-preview-music .mood-card-preview-art>button{left:8%;bottom:6%;width:27px;height:27px;background:var(--text);color:var(--bg);border:1px solid var(--line-strong);font-size:17px;z-index:5}
+ /* Avoid blurred album layers and idle rendering beneath an open preview. */
+ .music-album.is-receded .music-album-frame{filter:none}
+ body:has(.mood-card-preview[open]) .music-fan-aurora i{animation-play-state:paused}
+ body:has(.mood-card-preview[open]) .music-fan-dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .mood-stage-preview::backdrop{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+ .space-cv .space-note{transition-property:opacity,translate,rotate,scale,transform}
+ @media(prefers-reduced-motion:reduce){.mood-preview-music .mood-card-preview-art>img{animation:none}.mobile-vinyl-arm{transition:none}}
+}
+@keyframes mobile-vinyl-spin{to{transform:rotate(360deg)}}
+
+.music-mobile-neighbours{display:none}
+@media(max-width:700px){
+ .mood-preview-music[open] .mood-card-preview-art>img{left:28%;top:29%;width:30%;height:30%}
+ .music-fan-dialog .music-fan-note--1,.music-fan-dialog .music-fan-note-1{display:none}
+ .music-mobile-neighbours{display:flex;justify-content:space-between;position:absolute;left:18px;right:18px;top:89px;z-index:205;pointer-events:none;gap:32px}
+ .music-mobile-neighbours>span{display:flex;flex-direction:column;align-items:flex-start;max-width:44%;font:500 17px/1.05 Caveat,'Segoe Print',cursive;color:var(--text);text-wrap:balance;animation:music-note-appear 180ms ease-out both}
+ .music-mobile-neighbours>span:last-child{text-align:right;align-items:flex-end}
+ .music-mobile-neighbours svg{width:36px;height:23px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+ @media(max-height:480px){.music-mobile-neighbours{top:75px}.music-mobile-neighbours>span{font-size:15px}}
+ @media(prefers-reduced-motion:reduce){.music-mobile-neighbours>span{animation:none}}
+}
+
+.game-mobile-explore{display:none}
+@media(max-width:700px){
+ .game-folder-collection .trek-fan-card>img:not(.game-card-atmosphere){inset:0 0 auto;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;object-position:center top;padding:0}
+ .game-folder-collection .trek-fan-card>.game-card-atmosphere{display:none}
+ .game-folder-collection .trek-card-caption{top:45%;bottom:auto;left:9px;right:7px}
+ .game-folder-collection .trek-card-caption strong{font-size:15px;line-height:1.1}
+ .game-folder-collection .trek-card-caption em{font-size:8px;margin-top:4px}
+ .game-mobile-explore{display:flex;align-items:center;gap:5px;position:absolute;right:7px;bottom:52px;z-index:5;min-height:27px;padding:5px 7px;border:1px solid #dce7ca65;border-radius:5px;background:#253323;color:#f0f4e7;font:500 8px/1 Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+ .game-mobile-explore:active{transform:scale(.97)}
+ .game-mobile-explore:focus-visible{outline:2px solid #e2ebce;outline-offset:2px}
+}
+
+/* Phone album sleeves are square artwork, without an inset mat. */
+@media(max-width:700px){
+ .music-fan-dialog .music-album-frame{padding:0;border:0;border-radius:12px;box-shadow:0 8px 18px #0003;background:none}
+ .music-fan-dialog .music-album-frame>img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;background:none}
+ .music-fan-dialog .music-album-sheen{border-radius:inherit}
+}
+/* Mobile movie notes open directly on the content, with a quiet corner close. */
+@media(max-width:700px){
+ .mood-preview-cinema[open]>header{position:absolute;top:4px;right:4px;z-index:6;min-height:0;padding:0;border:0;background:transparent;gap:0}
+ .mood-preview-cinema[open]>header>span{display:none}
+ .mood-preview-cinema[open]>header>button{width:30px;height:30px;font-size:19px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+ .mood-preview-cinema[open] .mood-card-preview-summary{padding:14px 14px 10px;gap:13px}
+ .mood-preview-cinema[open] .mood-card-preview-summary>div:last-child{padding-right:14px}
+ .mood-preview-cinema[open] .mood-card-preview-body{padding:8px 0 4px}
+ .mood-preview-cinema[open] .mood-card-preview-body>p{margin:6px 0;min-height:0}
+ .mood-preview-cinema[open]>footer{align-self:stretch;justify-content:flex-end;margin:0 14px 10px;padding:2px 0 0;border:0}
+}
+@media(max-width:700px){.music-mobile-neighbours{top:58px}}
+/* Fit the phone moodboard to its content rather than stretching to the viewport. */
+@media(max-width:700px){
+ .space-cv{height:auto;min-height:0}
+ .space-cv .space-workspace{height:auto;min-height:0;align-content:start;padding-top:28px;padding-bottom:22px}
+}

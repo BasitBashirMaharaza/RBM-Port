@@ -25,7 +25,7 @@ function LivingCover({ item, live }) {
 function CategoryDrawing({ id }) {
  if(id==='instagram'||id==='youtube') return <div className="bcv-polaroid"><span className="bcv-tape" /><img src="/portfolio_photo.webp" alt="" draggable="false" /><span>{id==='instagram'?'life, in frames.':'a little more of my world.'}</span>{id==='youtube'&&<i className="bcv-video-mark" aria-hidden="true">▶</i>}</div>;
  if(id==='music') return <div className="bcv-record"><div className="bcv-record-label"><span>SIDE A</span><b>bb.</b><small>ON REPEAT</small></div><span className="bcv-tonearm" /></div>;
- if(id==='threads') return <div className="bcv-thought"><span>“</span><p>A thought,<br /><em>then another.</em></p><i>keep the conversation going ↗</i></div>;
+ if(id==='threads') return <div className="bcv-thought"><span>“</span><p>A thought,<br /><em>then another.</em></p><i>keep the conversation going ↗︎</i></div>;
  return <svg className={'bcv-drawing drawing-'+id} viewBox="0 0 300 270" fill="none" aria-hidden="true">
   {id==='trails'?<><path className="bcv-mountain-far" d="M0 180 84 54l69 101 54-70 93 103v82H0Z"/><path className="bcv-mountain-near" d="m-10 225 88-105 59 75 51-40 122 99v32H-10Z"/><path className="bcv-snow" d="m56 96 28-42 30 44-25-10-12 13-8-11Z"/><path className="bcv-trail" d="M153 265c-60-41 61-54 9-87"/><path className="bcv-tent" d="m183 228 27-42 31 42Zm27-42v42m-16 0 16-27 20 27"/><circle cx="228" cy="55" r="17"/><path d="m32 59 6-8 7 8m-4-6 7-5 6 6"/></>
    :id==='cinema'?<><g transform="rotate(-9 150 135)"><rect className="bcv-film" x="36" y="29" width="228" height="210" rx="3"/>{[0,1,2,3,4,5,6].map(n=><g key={n}><rect x="43" y={38+n*28} width="8" height="13" rx="1"/><rect x="249" y={38+n*28} width="8" height="13" rx="1"/></g>)}<rect className="bcv-film-still still-one" x="62" y="43" width="176" height="84"/><rect className="bcv-film-still still-two" x="62" y="141" width="176" height="84"/><path d="m62 127 63-69 32 35 32-26 49 60m-176 98 47-53 43 30 36-39 50 62"/></g><path d="M101 25h113m-102-9h77"/></>
@@ -68,7 +68,7 @@ export function BeyondPage({ item, spread, side, onSongSelect, onMovieSelect, on
    <h3>{spread===0?item.title:'A little more of me.'}</h3>
    <p className="bcv-page-lead">{spread===0?item.caption:item.note}</p>
    {item.entries.length>0?<ul className="bcv-favourites">{item.entries.map(entry=><li key={typeof entry==='string'?entry:entry.title}>{typeof entry==='string'?entry:entry.title}</li>)}</ul>:<div className="bcv-personal-note"><span className="bcv-tape"/><p>{spread===0?item.note:'The things that never fit on a CV.'}</p></div>}
-   {item.url&&<a href={item.url} target="_blank" rel="noreferrer" data-sound="silent" onClick={event=>event.stopPropagation()}>Visit my {item.title} ↗</a>}
+   {item.url&&<a href={item.url} target="_blank" rel="noreferrer" data-sound="silent" onClick={event=>event.stopPropagation()}>Visit my {item.title} ↗︎</a>}
    <div className="bcv-page-miniature"><CategoryDrawing id={item.id}/></div>
    <span className="bcv-handwritten-foot">beyond work, beyond code.</span>
   </>}

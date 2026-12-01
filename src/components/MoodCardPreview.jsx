@@ -5,15 +5,22 @@ import {lockDialogScroll} from './dialogScrollLock.js';
 
 export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}){
  const root=useRef(null),audio=useRef(null),video=useRef(null),closeRef=useRef(()=>{}),wheel=useRef({delta:0,last:0,timer:0}),id=useId(),[playing,setPlaying]=useState(false),[error,setError]=useState(''),[page,setPage]=useState(0);
- const themes={trails:['FIELD JOURNAL','↟'],music:['RECORD SLEEVE','◎'],cinema:['SCREENING NOTES','▤'],games:['PLAYER FILE','✛'],social:['A SMALL CONNECTION','↗']};
+ const themes={trails:['FIELD JOURNAL','↟'],music:['RECORD SLEEVE','◎'],cinema:['SCREENING NOTES','▤'],games:['PLAYER FILE','✛'],social:['A SMALL CONNECTION','↗︎']};
  const [edition,symbol]=themes[book.id];
  useLayoutEffect(()=>{
   const node=root.current,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches||trigger?.matches(':focus-visible');
   let disposed=false,closing=false,motion=null;const fades=[];
-  const width=Math.min(760,innerWidth-24),height=Math.min(540,(window.visualViewport?.height||innerHeight)-24);
-  const left=(innerWidth-width)/2,top=(innerHeight-height)/2;
+  const width=Math.min(760,innerWidth-24);let height=Math.min(540,(window.visualViewport?.height||innerHeight)-24);
+  const left=(innerWidth-width)/2;let top=(innerHeight-height)/2;
   Object.assign(node.style,{left:left+'px',top:top+'px',width:width+'px',height:height+'px'});
   node.showModal();const releaseScroll=lockDialogScroll();
+  const fitCompactPreview=()=>{
+   if(!['trails','music','cinema'].includes(book.id)||entry.video||!matchMedia('(max-width:700px)').matches)return;
+   node.style.height='auto';
+   height=Math.min(node.offsetHeight,(window.visualViewport?.height||innerHeight)-24);top=(innerHeight-height)/2;
+   Object.assign(node.style,{height:height+'px',top:top+'px'});
+  };
+  fitCompactPreview();
   const origin=rect=>`translate(${rect.left+rect.width/2-left-width/2}px,${rect.top+rect.height/2-top-height/2}px) scale(${rect.width/width},${rect.height/height})`;
   const image=node.querySelector('.mood-preview-flight-art');
   if(!reduce){
@@ -40,6 +47,7 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
    if(document.fullscreenElement||video.current?.webkitDisplayingFullscreen)return;
    const nextWidth=Math.min(760,innerWidth-24),nextHeight=Math.min(540,(window.visualViewport?.height||innerHeight)-24);
    Object.assign(node.style,{left:(innerWidth-nextWidth)/2+'px',top:(innerHeight-nextHeight)/2+'px',width:nextWidth+'px',height:nextHeight+'px'});
+   fitCompactPreview();
   };
   node.addEventListener('pointerdown',outside);node.addEventListener('cancel',cancel);window.addEventListener('resize',resize);
   node.querySelector('button')?.focus({preventScroll:true});
@@ -53,7 +61,7 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
  const paragraphs=[entry.teaser||entry.description||entry.caption||musicDetail||book.note,entry.teaser?entry.description:null,entry.detail].filter(Boolean);
  const chunk=matchMedia('(max-height:650px)').matches?90:200;
  const pages=paragraphs.flatMap(text=>text.match(new RegExp('.{1,'+chunk+'}(?:\\s|$)','g'))||[text]);
- if(entry.route)pages.push(entry.route.join(' → '));
+ if(entry.route)pages.push(entry.route.join(' →︎ '));
  const turnWithWheel=(event)=>{
   if(pages.length<2)return;
   const state=wheel.current,now=performance.now();
@@ -66,9 +74,9 @@ export default function MoodCardPreview({book,entry,src,anchor,trigger,onClosed}
  return createPortal(<dialog ref={root} className={'mood-card-preview mood-stage-preview mood-preview-'+book.id+(playing?' is-playing':'')+(entry.video?' has-trail-video':'')} role='dialog' aria-modal='true' aria-labelledby={id} style={{'--preview-color':entry.accent||book.color}} onWheel={turnWithWheel}>
   <img className='mood-preview-flight-art' src={src} alt='' aria-hidden='true'/>
   <header><span><b aria-hidden='true'>{symbol}</b> {edition}</span><button type='button' aria-label='Close card preview' onClick={()=>closeRef.current()}>×</button></header>
-  <div className='mood-card-preview-summary'>{entry.video?<div className='mood-trail-video'><h3 id={id}>{entry.title}</h3><video ref={video} src={entry.video} poster={src} controls playsInline preload='metadata' aria-label={entry.title}/></div>:<><div className='mood-card-preview-art'><img src={src} alt={entry.alt||entry.artAlt||entry.title}/>{entry.preview&&<button type='button' aria-label={(playing?'Pause ':'Preview ')+entry.title} onClick={play}>{playing?'Ⅱ':'▷'}</button>}</div><div><span>{entry.tag||entry.label||entry.collection||'A PERSONAL PICK'}</span><h3 id={id}>{entry.title}</h3>{entry.subtitle&&<small>{entry.subtitle}</small>}<dl className='mood-preview-facts'>{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></>}</div>
+  <div className='mood-card-preview-summary'>{entry.video?<div className='mood-trail-video'><h3 id={id}>{entry.title}</h3><video ref={video} src={entry.video} poster={src} controls playsInline preload='metadata' aria-label={entry.title}/></div>:<><div className='mood-card-preview-art'>{book.id==='music'&&<><svg className='mobile-vinyl-arm' viewBox='0 0 100 100' fill='none' aria-hidden='true'><circle cx='84' cy='17' r='6'/><path d='M84 17v31L69 69'/><path d='m66 66 8 6-5 7-8-6Z'/></svg><span className='mobile-vinyl-speed' aria-hidden='true'>33⅓</span><span className='mobile-vinyl-led' aria-hidden='true'/></>}<img src={src} alt={entry.alt||entry.artAlt||entry.title}/>{entry.preview&&<button type='button' aria-label={(playing?'Pause ':'Preview ')+entry.title} onClick={play}>{playing?'Ⅱ':'▷'}</button>}</div><div><span>{entry.tag||entry.label||entry.collection||'A PERSONAL PICK'}</span><h3 id={id}>{entry.title}</h3>{entry.subtitle&&<small>{entry.subtitle}</small>}<dl className='mood-preview-facts'>{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div></>}</div>
   <div className='mood-card-preview-body'><span className='mood-preview-detail-label'>{labels[book.id]}</span><p key={page}>{pages[page]}</p>{pages.length>1&&<nav aria-label='Preview details'><ScrollWheel page={page} total={pages.length} label='Detail page wheel' onTurn={direction=>setPage(value=>Math.max(0,Math.min(pages.length-1,value+direction)))}/><span aria-live='polite'>{String(page+1).padStart(2,'0')} / {String(pages.length).padStart(2,'0')}</span></nav>}</div>
-  <footer>{entry.url&&<a href={entry.url} target='_blank' rel='noreferrer'>{book.id==='music'?'Spotify':book.id==='games'?'Explore game':book.id==='social'?'Visit '+entry.title:'Explore title'} <span aria-hidden='true'>↗</span></a>}{entry.youtubeMusic&&<a href={entry.youtubeMusic} target='_blank' rel='noreferrer'>YouTube Music <span aria-hidden='true'>↗</span></a>}{entry.source&&<a href={entry.source} target='_blank' rel='noreferrer'>{entry.sourceName||'Route information'} <span aria-hidden='true'>↗</span></a>}</footer>
+  <footer>{entry.url&&<a href={entry.url} target='_blank' rel='noreferrer'>{book.id==='music'?'Spotify':book.id==='games'?'Explore game':book.id==='social'?'Visit '+entry.title:'Explore title'} <span aria-hidden='true'>↗︎</span></a>}{entry.youtubeMusic&&<a href={entry.youtubeMusic} target='_blank' rel='noreferrer'>YouTube Music <span aria-hidden='true'>↗︎</span></a>}{entry.source&&<a href={entry.source} target='_blank' rel='noreferrer'>{entry.sourceName||'Route information'} <span aria-hidden='true'>↗︎</span></a>}</footer>
   {error&&<p className='mood-preview-error' role='alert'>{error}</p>}
   {entry.preview&&<audio ref={audio} src={entry.preview} preload='none' onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError('Preview unavailable. Try the streaming links.')}}/>}
  </dialog>,document.body);

@@ -2011,3 +2011,9 @@ html[data-theme='dark'] .journal-book.is-turning .journal-front-art:after,html[d
 .journal-front-art .journal-note-list{top:61%;right:8%;width:66%;padding:23px 18px;gap:12px}
 .journal-front-art .journal-cover-stamp{top:67%;left:7%}
 @media(max-width:700px){.journal-front-art .journal-note-main{top:26%;padding:28px 18px 34px}.journal-front-art .journal-note-small{top:13%;padding:17px 10px}.journal-front-art .journal-note-list{top:61%;padding:22px 15px;gap:10px}.journal-front-art .journal-cover-stamp{top:70%;left:6%}}
+
+/* Trim only the laptop journal's outer whitespace; preserve the phone book. */
+@media(min-width:701px){
+ #experience:has(.experience-journal){padding-block:64px 56px}
+ #experience:has(.experience-journal) .section-heading{margin-bottom:32px}
+}

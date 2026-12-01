@@ -31,9 +31,9 @@ export default function SocialDetails({ entry, index, anchor, onSound, onClosed 
     <article className="bcv-social-preview-card" style={{'--social-accent':entry.accent}}>
       <div className="bcv-social-preview-banner"><SocialMark id={entry.id}/><span>BEYOND THE FEED</span></div>
       <button type="button" className="bcv-social-preview-close" aria-label="Close social profile" autoFocus onClick={close} data-sound="silent">×</button>
-      <div className="bcv-social-preview-identity"><SocialMark id={entry.id}/><span aria-hidden="true">↗</span></div>
+      <div className="bcv-social-preview-identity"><SocialMark id={entry.id}/><span aria-hidden="true">↗︎</span></div>
       <div className="bcv-social-preview-copy"><span className="bcv-social-preview-platform">{entry.title}</span><h3 id="bcv-social-preview-title">{entry.handle}</h3><p>{entry.description}</p></div>
-      <a className="bcv-social-visit" href={entry.url} target="_blank" rel="noopener noreferrer" data-sound="silent">Open {entry.title}<span>↗</span></a>
+      <a className="bcv-social-visit" href={entry.url} target="_blank" rel="noopener noreferrer" data-sound="silent">Open {entry.title}<span>↗︎</span></a>
     </article>
   </dialog>;
 }

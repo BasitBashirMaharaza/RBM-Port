@@ -206,7 +206,7 @@ export const CircularGallery = forwardRef<CircularGalleryHandle, CircularGallery
           <span className="circular-gallery-front">
             <img src={item.photo.url} alt={item.photo.text} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: item.photo.pos || 'center', objectFit: item.photo.fit || 'cover', backgroundColor: item.photo.fit === 'contain' ? '#24262b' : undefined }}/>
             {item.photo.video && <video ref={node => { videos.current[index] = node; }} data-src={item.photo.video} poster={item.photo.url} muted loop playsInline preload="none" style={{ objectFit: item.photo.fit || 'cover', backgroundColor: item.photo.fit === 'contain' ? '#24262b' : undefined }} tabIndex={-1} aria-hidden="true"/>}
-            {item.photo.caption !== false && <span className="circular-gallery-caption"><em>{item.binomial}</em><small>{item.photo.by}</small><span aria-hidden="true">↗</span></span>}
+            {item.photo.caption !== false && <span className="circular-gallery-caption"><em>{item.binomial}</em><small>{item.photo.by}</small><span aria-hidden="true">↗︎</span></span>}
           </span>
         </button>)}
       </div>

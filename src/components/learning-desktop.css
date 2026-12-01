@@ -301,8 +301,8 @@ html[data-theme='light'] .ld-wallpaper-landscape{background:url('/education/wall
 @media(hover:hover) and (pointer:fine){.ld-academic-topic>summary:hover{background:#71836b0a}}
 /* Extra breathing room for the PC education page; phone layout stays separate. */
 @media(min-width:601px){
- .learning-desktop-section{height:120svh;min-height:840px}
- .learning-desktop-section .ld-hardware-scene{bottom:20svh}
+ .learning-desktop-section{height:108svh;min-height:756px}
+ .learning-desktop-section .ld-hardware-scene{bottom:8svh}
 }
 /* Larger PC desktop files; mobile keeps its independent icon sizing. */
 @media(min-width:601px){
@@ -330,3 +330,18 @@ html[data-theme='light'] .ld-wallpaper-landscape{background:url('/education/wall
   .is-physical .ld-desktop-file .ld-folder-icon{width:43px;height:39px}
  }
 }
+/* Return control belongs in the lower corner of the PC keyboard view. */
+@media(min-width:601px){
+ .learning-desktop-section>.ld-keyboard-return{top:auto;bottom:max(24px,calc(100% - 100svh + 24px));right:max(26px,5vw)}
+}
+/* Plain desktop labels over the wallpaper, including selected and hovered files. */
+.learning-desktop-section .ld-desktop .ld-desktop-file>span:last-of-type{background:transparent;border-color:transparent;box-shadow:none;text-shadow:0 1px 2px #0b1a11e6,0 0 5px #0b1a1180}
+/* Open files inside the monitor inherit its current theme; no layout changes. */
+.learning-desktop-section .ld-file-window .ld-file-document{background:linear-gradient(120deg,var(--ld-surface),var(--ld-panel));color:var(--ld-ink);border-color:var(--ld-line);border-top-color:color-mix(in srgb,var(--accent) 45%,var(--ld-line))}
+.learning-desktop-section .ld-file-window .ld-document-heading h3,.learning-desktop-section .ld-file-window .ld-document-facts dd,.learning-desktop-section .ld-file-window .ld-academic-topic>summary>strong{color:var(--ld-ink)}
+.learning-desktop-section .ld-file-window .ld-document-heading span,.learning-desktop-section .ld-file-window .ld-document-heading .ld-document-edition,.learning-desktop-section .ld-file-window .ld-document-heading p,.learning-desktop-section .ld-file-window .ld-document-description,.learning-desktop-section .ld-file-window .ld-document-facts dt,.learning-desktop-section .ld-file-window .ld-file-document h4,.learning-desktop-section .ld-file-window .ld-academic-topic>summary>span:first-child,.learning-desktop-section .ld-file-window .ld-academic-topic>p{color:var(--ld-muted)}
+.learning-desktop-section .ld-file-window .ld-document-facts,.learning-desktop-section .ld-file-window .ld-study-topics>div{border-color:var(--ld-line)}
+.learning-desktop-section .ld-file-window .ld-study-topics>div{background:color-mix(in srgb,var(--ld-ink) 3%,transparent)}
+.learning-desktop-section .ld-file-window .ld-file-document.is-certificate{background:transparent}
+.learning-desktop-section .ld-file-window .ld-certificate-sheet{background:var(--ld-panel);border-color:var(--ld-line)}
+@media(hover:hover) and (pointer:fine){.learning-desktop-section .ld-file-window .ld-academic-topic>summary:hover{background:color-mix(in srgb,var(--ld-ink) 5%,transparent)}}

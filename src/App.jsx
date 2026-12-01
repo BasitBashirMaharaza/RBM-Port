@@ -193,7 +193,6 @@ const WelcomeGreetings = memo(function WelcomeGreetings({greeting,phase}) {
 function WelcomeScreen({ onComplete, leaving }) {
   const [greeting, setGreeting] = useState(0);
   const [phase, setPhase] = useState('entering');
-  const [completed, setCompleted] = useState(0);
   const screen = useRef(null);
   const completeRef = useRef(onComplete);
   completeRef.current = onComplete;
@@ -215,7 +214,6 @@ function WelcomeScreen({ onComplete, leaving }) {
     if (leaving) return undefined;
     const exit = window.setTimeout(() => setPhase('exiting'), 235);
     const advance = window.setTimeout(() => {
-      setCompleted(greeting + 1);
       if (greeting < greetings.length - 1) {
         setGreeting(greeting + 1);
         setPhase('entering');
@@ -239,7 +237,6 @@ function WelcomeScreen({ onComplete, leaving }) {
       <div className="welcome-grid" aria-hidden="true" />
       <div className="welcome-top"><span>BASIT BASHIR</span><span>WELCOME · {String(greeting + 1).padStart(2,'0')}/{String(greetings.length).padStart(2,'0')}</span></div>
       <WelcomeGreetings greeting={greeting} phase={phase} />
-      <div className="welcome-progress" aria-hidden="true"><div className="welcome-progress-label"><span>OPENING THE PORTFOLIO</span><span>{String(completed).padStart(2,'0')} / {String(greetings.length).padStart(2,'0')}</span></div><div className="welcome-progress-track"><span style={{'--welcome-progress':completed/greetings.length}} /></div></div>
       <span className="sr-only" aria-live="polite">{greetings[greeting].word}</span>
     </div>
   );
@@ -904,11 +901,11 @@ function App() {
       <footer ref={contactSection} className="contact-studio" id="contact" aria-label="Contact and portfolio footer">
         <HeroProfileTransition compact direction="reverse" topic="contact" />
         <div className="contact-studio-panel">
-          <div className="contact-studio-topline"><span>Let’s build something useful.</span><a href="#home" aria-label="Back to top"><span aria-hidden="true">↗</span></a></div>
+          <div className="contact-studio-topline"><span>Let’s build something useful.</span><a href="#home" aria-label="Back to top"><span aria-hidden="true">↗︎</span></a></div>
           <div className="contact-studio-columns">
             <div className="contact-studio-column"><span className="contact-studio-tag">What I do</span><h2>AI & data science<br /><em>for real-world care.</em></h2><p>Thoughtful systems shaped by data, engineering, and frontline healthcare experience.</p></div>
             <div className="contact-studio-column"><span className="contact-studio-tag">Based in</span><address>Anantnag,<br /><em>Jammu & Kashmir</em></address><p>India · Onsite & remote<br />Open to opportunities</p></div>
-            <div className="contact-studio-column"><span className="contact-studio-tag">Contact</span><div className="studio-email-dock mailbox-dock"><button ref={emailTrigger} className="contact-studio-email contact-email-trigger" type="button" onClick={openEmailContact} aria-haspopup="dialog"><span className="studio-email-nest" aria-hidden="true"><svg viewBox="0 0 74 24" fill="none"><path d="M5 9c15 14 45 14 64 0M10 7c11 14 41 17 54 0M2 13c24-6 48 13 68-2M12 14c16-10 35 8 48 1M15 18c10-6 30-4 41 0M8 7l10 6m39-9-6 11M20 4l9 7m23-5-13 7"/></svg><span data-bird-perch="" /></span>Email me <span aria-hidden="true">↗</span></button></div><p>Have an idea or a role in mind? I’d like to hear about it.</p><div className="contact-studio-socials"><a href={profileLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-5.3c0-1.25-.02-2.85-1.74-2.85-1.74 0-2.01 1.36-2.01 2.76V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56C18.05 8.81 19 10.8 19 13.39V19Z"/></svg></a><a href={profileLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FooterGithubIcon /></a></div></div>
+            <div className="contact-studio-column"><span className="contact-studio-tag">Contact</span><div className="studio-email-dock mailbox-dock"><button ref={emailTrigger} className="contact-studio-email contact-email-trigger" type="button" onClick={openEmailContact} aria-haspopup="dialog"><span className="studio-email-nest" aria-hidden="true"><svg viewBox="0 0 74 24" fill="none"><path d="M5 9c15 14 45 14 64 0M10 7c11 14 41 17 54 0M2 13c24-6 48 13 68-2M12 14c16-10 35 8 48 1M15 18c10-6 30-4 41 0M8 7l10 6m39-9-6 11M20 4l9 7m23-5-13 7"/></svg><span data-bird-perch="" /></span>Email me <span aria-hidden="true">↗︎</span></button></div><p>Have an idea or a role in mind? I’d like to hear about it.</p><div className="contact-studio-socials"><a href={profileLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9h3v10ZM6.5 7.7a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-5.3c0-1.25-.02-2.85-1.74-2.85-1.74 0-2.01 1.36-2.01 2.76V19h-3V9h2.88v1.37h.04c.4-.76 1.38-1.56 2.84-1.56C18.05 8.81 19 10.8 19 13.39V19Z"/></svg></a><a href={profileLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FooterGithubIcon /></a></div></div>
           </div>
           <div className="contact-studio-stage">
             <FooterWordmark />
@@ -919,7 +916,7 @@ function App() {
             <a className="studio-sticker studio-sticker-flower" href="#education" aria-label="Explore education and learning"><svg viewBox="0 0 80 80" fill="none"><path d="M40 20c-4-18-18-14-17-4-13-7-21 6-13 15-17 3-14 19-3 21-7 13 6 22 15 14 4 17 19 14 22 3 13 7 22-6 14-15 17-4 14-19 3-22 7-13-6-21-15-14-4-17-18-14-22-3Z"/><circle cx="40" cy="40" r="13"/><path d="M35 38v2m10-2v2m-10 6c3 3 7 3 10 0"/></svg></a>
             <a className="studio-sticker studio-sticker-camera" href="#beyond-cv" aria-label="Explore moments beyond the CV"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 18h11l5-6h12l5 6h11a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5Z"/><circle cx="32" cy="36" r="12"/><path d="M48 25h3"/></svg></a>
           </div>
-          <div className="contact-studio-bottom"><span>© {new Date().getFullYear()} Basit Bashir</span><a href="#home" aria-label="Back to top">Back to top ↑</a></div>
+          <div className="contact-studio-bottom"><span>© {new Date().getFullYear()} Basit Bashir</span><a href="#home" aria-label="Back to top">Back to top ↑︎</a></div>
         </div>
       </footer>
       <ContactJourney onRevealEmail={revealEmail}/>

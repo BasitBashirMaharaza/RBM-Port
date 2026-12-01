@@ -15,7 +15,7 @@ function cardTexture(project,index,light,selected,palette){
  ctx.strokeStyle=ink+'65';ctx.lineWidth=1;ctx.strokeRect(18,18,1164,804);if(light){ctx.fillStyle=ink;ctx.fillRect(18,18,5,804);}
  const textInk=light?palette.text:selected?archiveColors[index]:'#a5c562';
  ctx.fillStyle=textInk;ctx.font=selected?'500 28px monospace':'500 22px monospace';ctx.fillText(project.number,56,63);ctx.font=selected?'500 32px sans-serif':'500 25px sans-serif';
- let line='',textY=63;for(const word of project.title.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>850){ctx.fillText(line,115,textY);line=word;textY+=selected?43:34;}else line=next;}ctx.fillText(line,115,textY);ctx.fillText('↗',1125,63);
+ let line='',textY=63;for(const word of project.title.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>850){ctx.fillText(line,115,textY);line=word;textY+=selected?43:34;}else line=next;}ctx.fillText(line,115,textY);ctx.fillText('↗︎',1125,63);
  // Keep the mark placement independent of the restored, smaller lettering.
  ctx.font='650 90px sans-serif';let markLine='',markY=196;for(const word of project.title.split(' ')){const next=markLine?markLine+' '+word:word;if(ctx.measureText(next).width>1040){markLine=word;markY+=104;}else markLine=next;}
  ctx.save();ctx.translate(72,Math.max(256,markY-19));ctx.scale(4.6,4.6);ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.lineJoin='round';archiveMarks[index].forEach(path=>ctx.stroke(new Path2D(path)));ctx.restore();
@@ -57,7 +57,7 @@ export function createArchiveScene(host,projects,{onHover,onOpen,onReady,onError
   c.font='400 23px monospace';c.fillStyle=muted;c.textAlign='right';c.fillText(contributions.total+' PUBLIC CONTRIBUTIONS',1436,120);c.textAlign='left';
   if(contributionChart)c.drawImage(contributionChart,0,0,contributionChart.width,contributionChart.height,64,178,1372,442);
   c.strokeStyle=light?'#71855d44':'#a5c56233';c.beginPath();c.moveTo(64,640);c.lineTo(1436,640);c.stroke();
-  c.font='400 20px monospace';c.fillStyle=muted;c.fillText('SNAPSHOT / '+contributions.updated,64,686);c.textAlign='right';c.fillStyle=ink;c.fillText('EXPLORE THE SKYLINE  ↗',1436,686);c.textAlign='left';
+  c.font='400 20px monospace';c.fillStyle=muted;c.fillText('SNAPSHOT / '+contributions.updated,64,686);c.textAlign='right';c.fillStyle=ink;c.fillText('EXPLORE THE SKYLINE  ↗︎',1436,686);c.textAlign='left';
   contributionTexture.needsUpdate=true;
  };
  for(const x of [-2.9,2.9]){const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.55,16),trim);hinge.rotation.z=Math.PI/2;hinge.position.set(x,1.65,-2.24);world.add(hinge);}

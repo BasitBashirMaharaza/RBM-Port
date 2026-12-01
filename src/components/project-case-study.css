@@ -81,3 +81,19 @@
 @keyframes wa-surround-light{from{transform:translate3d(-3%,-2%,0) scale(1);opacity:.5}to{transform:translate3d(3%,2%,0) scale(1.05);opacity:1}}
 @media(max-width:700px){.wa-dialog .wa-dialog-backdrop{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.wa-dialog-backdrop:after{display:none}}
 @media(prefers-reduced-motion:reduce){.wa-dialog-backdrop:before,.wa-dialog-backdrop:after{animation:none!important}}
+
+/* Phone inspector: intrinsic artwork and content-sized paper, with one scroll surface. */
+@media(max-width:700px){
+ .wa-dialog .wa-detail{height:auto;max-height:calc(100svh - 24px);width:calc(100% - 24px);grid-template-rows:auto auto;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:12px;border-radius:20px}
+ .wa-dialog .wa-detail-top{min-height:48px;padding:2px 14px;gap:8px}
+ .wa-dialog .wa-compact-case{display:flex;flex-direction:column;gap:14px;padding:16px 14px 0;min-height:0}
+ .wa-dialog .wa-compact-body{display:flex;flex-direction:column;gap:14px;min-height:auto}
+ .wa-dialog .wa-live-visual{display:block;flex:none;min-height:0;border-radius:12px}
+ .wa-dialog .wa-live-visual>img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:contain}
+ .wa-dialog .wa-inspector{display:flex;flex-direction:column;gap:14px;min-height:auto}
+ .wa-dialog .wa-inspector-panel{overflow:visible;padding-right:0;min-height:0}
+ .wa-dialog .wa-inspector-tabs{min-height:42px;flex-shrink:0}
+ .wa-dialog .wa-compact-case .wa-case-nav{flex:none;min-height:48px;margin-top:2px;gap:6px}
+ .wa-dialog .wa-case-nav>span{font-size:9px;white-space:nowrap}
+ .wa-dialog .wa-compact-case .wa-case-nav button{font-size:9px;min-height:44px}
+}

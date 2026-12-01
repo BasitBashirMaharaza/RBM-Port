@@ -6,6 +6,7 @@ import { projectCaseNotes } from './projectCaseNotes.js';
 import './project-case-study.css';
 
 const FACE_WIDTH=1200,FACE_HEIGHT=840;
+const phoneArchive=()=>matchMedia('(max-width:700px)').matches;
 const flows=[
  ['Symptom input','Clarifying dialogue','Urgency stratification','Care discovery'],
  ['Source documents','Semantic chunks','Context retrieval','Grounded answers'],
@@ -40,10 +41,10 @@ export default function ProjectArchiveDialog({projects,initial,scene,githubUrl,o
   const modal=dialog.current,body=document.body,oldOverflow=body.style.overflow,oldPadding=body.style.paddingRight;
   const gap=CSS.supports('scrollbar-gutter: stable')?0:innerWidth-document.documentElement.clientWidth;body.style.overflow='hidden';if(gap)body.style.paddingRight=`${gap}px`;
   modal.showModal();scene.current?.hideCard(initial,true);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:960,target=centeredFace();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:phoneArchive()?420:960,target=centeredFace();
   const from=projection(scene.current?.getCorners(initial));
   animate(backdrop.current,[{opacity:0},{opacity:1}],{duration,easing:'ease-out'});
-  animate(detail.current,[{opacity:0},{opacity:1}],{duration:reduced?160:300,delay:reduced?0:660,easing:'ease-out'});
+  animate(detail.current,[{opacity:0},{opacity:1}],{duration:reduced?160:phoneArchive()?240:300,delay:reduced?0:phoneArchive()?180:660,easing:'ease-out'});
   const flightAnimation=animate(flight.current,reduced?[{opacity:0},{opacity:0}]:[{transform:from},{transform:target}],{duration,easing:'cubic-bezier(.23,1,.32,1)'});
   if(!reduced)animate(flight.current,[{opacity:1,offset:0},{opacity:1,offset:.6875},{opacity:0,offset:1}],{duration,easing:'linear'});
   flightAnimation.finished.then(()=>{
@@ -79,7 +80,7 @@ export default function ProjectArchiveDialog({projects,initial,scene,githubUrl,o
   if(closing.current)return;closing.current=true;onSound?.('return',current.current);
   const visibleFlight=getComputedStyle(flight.current),from=visibleFlight.transform,flightOpacity=Number(visibleFlight.opacity),detailOpacity=getComputedStyle(detail.current).opacity,backdropOpacity=getComputedStyle(backdrop.current).opacity;
   animations.current.forEach(a=>a.cancel());animations.current=[];setPhase('closing');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:820,to=projection(scene.current?.getCorners(current.current));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:phoneArchive()?340:820,to=projection(scene.current?.getCorners(current.current));
   animate(detail.current,[{opacity:detailOpacity},{opacity:0}],{duration:reduced?100:160,easing:'ease-out'});
   animate(backdrop.current,[{opacity:backdropOpacity},{opacity:0}],{duration,delay:reduced?0:80,easing:'ease-out'});
   const returning=animate(flight.current,reduced?[{opacity:0},{opacity:0}]:[{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.77,0,.175,1)'});
@@ -95,7 +96,7 @@ export default function ProjectArchiveDialog({projects,initial,scene,githubUrl,o
  const project=projects[index];
  const notes=projectCaseNotes[index];
  return createPortal(<dialog ref={dialog} className={`wa-dialog wa-${phase}`} aria-labelledby="wa-project-title" style={{'--wa-accent':archiveColors[index],'--wa-light-accent':archiveLightColors[index]}}>
-  <div ref={backdrop} className="wa-dialog-backdrop" onClick={close}/>
+  <div ref={backdrop} className="wa-dialog-backdrop" onClick={()=>{if(!phoneArchive()||phase==='open')close();}}/>
   <div ref={flight} className="wa-flight" aria-hidden="true"><ArchiveFace project={project} index={index}/></div>
   <div ref={detail} className="wa-detail" inert={phase!=='open'?true:undefined}>
    <div ref={ambient} className="wa-case-ambient" aria-hidden="true"><i className="wa-ambient-wash"/><i className="wa-ambient-trace"/><i ref={reflection} className="wa-ambient-reflection"/></div>
@@ -107,11 +108,11 @@ export default function ProjectArchiveDialog({projects,initial,scene,githubUrl,o
      <div className="wa-inspector">
       <div className="wa-inspector-tabs" role="tablist" aria-label="Project details">{['Overview','System','Details'].map(label=><button key={label} id={`wa-tab-${label}`} type="button" role="tab" aria-selected={tab===label} aria-controls="wa-inspector-panel" tabIndex={tab===label?0:-1} onClick={()=>setTab(label)} onKeyDown={event=>{const options=['Overview','System','Details'];let next;if(event.key==='ArrowRight')next=options[(options.indexOf(label)+1)%3];if(event.key==='ArrowLeft')next=options[(options.indexOf(label)+2)%3];if(event.key==='Home')next=options[0];if(event.key==='End')next=options[2];if(next){event.preventDefault();setTab(next);event.currentTarget.parentElement.querySelector(`#wa-tab-${next}`)?.focus();}}}>{label}</button>)}</div>
       <section id="wa-inspector-panel" className="wa-inspector-panel" role="tabpanel" aria-labelledby={`wa-tab-${tab}`} tabIndex={0} key={tab}>
-       {tab==='Overview'?<><span className="wa-case-label">THE IDEA</span><p className="wa-inspector-lead">{project.description}</p><p className="wa-inspector-copy wa-purpose">{notes.purpose}</p><div className="wa-case-tags" aria-label="Technologies">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div><a className="wa-github-link" href={githubUrl} target="_blank" rel="noreferrer">Browse my GitHub <span>↗</span></a></>:tab==='System'?<><span className="wa-case-label">HOW IT CONNECTS</span><ol className="wa-compact-flow">{flows[index].map((step,i)=><li key={step} style={{'--step':i}}><span>0{i+1}</span><strong>{step}</strong><i aria-hidden="true"/></li>)}</ol><p className="wa-inspector-copy">{project.detail}</p></>:<><div className="wa-feature-picker" aria-label="Capability details">{notes.features.map(([title],i)=><button type="button" key={title} aria-label={`Read about ${title}`} aria-pressed={feature===i} onClick={()=>setFeature(i)}>0{i+1}</button>)}</div><div className="wa-detail-features">{notes.features.map(([title,description],i)=><div key={title} className={feature===i?'is-selected':''}><span>0{i+1}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><p className="wa-compact-note">{notes.consideration}</p></>}
+       {tab==='Overview'?<><span className="wa-case-label">THE IDEA</span><p className="wa-inspector-lead">{project.description}</p><p className="wa-inspector-copy wa-purpose">{notes.purpose}</p><div className="wa-case-tags" aria-label="Technologies">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div><a className="wa-github-link" href={githubUrl} target="_blank" rel="noreferrer">Browse my GitHub <span>↗︎</span></a></>:tab==='System'?<><span className="wa-case-label">HOW IT CONNECTS</span><ol className="wa-compact-flow">{flows[index].map((step,i)=><li key={step} style={{'--step':i}}><span>0{i+1}</span><strong>{step}</strong><i aria-hidden="true"/></li>)}</ol><p className="wa-inspector-copy">{project.detail}</p></>:<><div className="wa-feature-picker" aria-label="Capability details">{notes.features.map(([title],i)=><button type="button" key={title} aria-label={`Read about ${title}`} aria-pressed={feature===i} onClick={()=>setFeature(i)}>0{i+1}</button>)}</div><div className="wa-detail-features">{notes.features.map(([title,description],i)=><div key={title} className={feature===i?'is-selected':''}><span>0{i+1}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><p className="wa-compact-note">{notes.consideration}</p></>}
       </section>
      </div>
     </div>
-    <nav className="wa-case-nav" aria-label="Project navigation"><button data-sound="silent" onClick={()=>change((index+projects.length-1)%projects.length)}>← Previous project</button><span>{project.number} / {String(projects.length).padStart(2,'0')}</span><button data-sound="silent" onClick={()=>change((index+1)%projects.length)}>Next project →</button></nav>
+    <nav className="wa-case-nav" aria-label="Project navigation"><button data-sound="silent" onClick={()=>change((index+projects.length-1)%projects.length)}>←︎ Previous project</button><span>{project.number} / {String(projects.length).padStart(2,'0')}</span><button data-sound="silent" onClick={()=>change((index+1)%projects.length)}>Next project →︎</button></nav>
    </article>
   </div>
  </dialog>,document.body);

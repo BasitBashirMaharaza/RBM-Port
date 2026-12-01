@@ -26,3 +26,18 @@ dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{width:
 .mood-card-preview[data-closing='true']::backdrop{opacity:0}
 @starting-style{.trek-collection::backdrop,.music-fan-dialog::backdrop,.movie-sphere-dialog::backdrop,.mood-card-preview::backdrop{opacity:0}}
 @media(prefers-reduced-motion:reduce){.trek-collection::backdrop,.music-fan-dialog::backdrop,.movie-sphere-dialog::backdrop,.mood-card-preview::backdrop{transition:none}}
+
+/* Collection chrome retains only the close action. */
+.trek-collection-head,.music-fan-head,.movie-sphere-head,.space-collection-head{justify-content:flex-end}
+/* Reclaim the former header row instead of leaving an empty band. */
+dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{height:min(420px,calc(100dvh - 32px))}
+.trek-collection-head,.music-fan-head,.movie-sphere-head{height:38px;padding:8px 12px 0}
+.trek-collection-intro,.music-fan-intro,.movie-sphere-intro{top:17px;left:18px;max-width:calc(100% - 70px)}
+.movie-sphere-stage{inset:37px 10px 23px}
+@media(max-width:700px){
+ dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{height:min(400px,calc(100dvh - 24px))}
+ .trek-collection-intro,.music-fan-intro,.movie-sphere-intro{top:17px;left:15px}
+ .movie-sphere-stage{inset:37px 6px 23px}
+ .compact-collection-counter{bottom:10px}
+}
+@media(max-height:480px){dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{height:calc(100dvh - 24px)}}

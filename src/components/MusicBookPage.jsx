@@ -29,7 +29,7 @@ export default function MusicBookPage({ item, spread, side, onSongSelect, player
     <span className="bcv-page-eyebrow">{trackPage ? `SIDE ${spread === 0 ? 'A' : 'B'} / ${offset + 1}—${offset + 5}` : 'THE PERSONAL SOUNDTRACK'}</span>
     <h3>{trackPage ? (spread === 0 ? 'On repeat.' : 'Keep it playing.') : (spread === 0 ? 'A little louder.' : 'One more listen.')}</h3>
     {trackPage ? <>
-      <p className="bcv-music-list-note">A small collection. Tap to explore ↗</p>
+      <p className="bcv-music-list-note">A small collection. Tap to explore ↗︎</p>
       <SongTiles entries={item.entries.slice(offset, offset + 5)} offset={offset} interactive={interactive} onSongSelect={onSongSelect} />
       <span className="bcv-music-page-footer">BASIT'S PERSONAL SOUNDTRACK · {offset ? '06—10' : '01—05'}</span>
     </> : <>

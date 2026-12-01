@@ -31,8 +31,8 @@ export default function SocialBookPage({item,spread,side,interactive=true,onSoci
  return <div ref={root} className={'bcv-paper-page bcv-social-page social-page-'+entry.id} style={{'--social-accent':entry.accent}}>
   <span className="bcv-page-folio">{String(index+1).padStart(2,'0')}</span>
   <header className="bcv-social-page-heading"><span className="bcv-page-eyebrow">{entry.label}</span><h3>{entry.title}</h3><p>{entry.caption}</p></header>
-  <button type="button" className="bcv-social-profile-tile" data-sound="silent" aria-haspopup="dialog" aria-label={'View '+entry.title+' profile'} disabled={!interactive} onClick={event=>{event.stopPropagation();onSocialSelect?.(entry,index,event.currentTarget);}}><SocialArtwork entry={entry}/><span className="bcv-social-profile-handle">{entry.handle}<i aria-hidden="true">↗</i></span><span className="bcv-social-tile-description">{entry.description}</span></button>
-  <div className="bcv-social-page-footer"><span>BEYOND THE FEED / {String(index+1).padStart(2,'0')}</span><span>VIEW PROFILE ↗</span></div>
+  <button type="button" className="bcv-social-profile-tile" data-sound="silent" aria-haspopup="dialog" aria-label={'View '+entry.title+' profile'} disabled={!interactive} onClick={event=>{event.stopPropagation();onSocialSelect?.(entry,index,event.currentTarget);}}><SocialArtwork entry={entry}/><span className="bcv-social-profile-handle">{entry.handle}<i aria-hidden="true">↗︎</i></span><span className="bcv-social-tile-description">{entry.description}</span></button>
+  <div className="bcv-social-page-footer"><span>BEYOND THE FEED / {String(index+1).padStart(2,'0')}</span><span>VIEW PROFILE ↗︎</span></div>
  </div>;
 }
 

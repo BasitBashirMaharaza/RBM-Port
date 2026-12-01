@@ -66,8 +66,8 @@ export function SongDetails({song,index,anchor,onPreview,onClosed}){
    </div>
    <div className="bcv-record-listen-label"><span>LISTEN ON</span><i aria-hidden="true"/></div>
    <div className="bcv-song-links">
-    <a href={song.url} target="_blank" rel="noopener noreferrer" data-sound="silent"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.3 9c3.8-1.2 7.6-.9 11.4 1M7.2 12.4c3.3-.9 6.2-.6 9.4.9m-8.6 2.3c2.7-.7 4.9-.4 7.4.6"/></svg>Spotify <span>↗</span></a>
-    <a href={song.youtubeMusic} target="_blank" rel="noopener noreferrer" data-sound="silent"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/><path d="m10 8 6 4-6 4Z"/></svg>YouTube Music <span>↗</span></a>
+    <a href={song.url} target="_blank" rel="noopener noreferrer" data-sound="silent"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.3 9c3.8-1.2 7.6-.9 11.4 1M7.2 12.4c3.3-.9 6.2-.6 9.4.9m-8.6 2.3c2.7-.7 4.9-.4 7.4.6"/></svg>Spotify <span>↗︎</span></a>
+    <a href={song.youtubeMusic} target="_blank" rel="noopener noreferrer" data-sound="silent"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/><path d="m10 8 6 4-6 4Z"/></svg>YouTube Music <span>↗︎</span></a>
    </div>
    <div className="bcv-record-preview-footer"><span>THE PERSONAL SOUNDTRACK</span><svg viewBox="0 0 62 14" fill="none" aria-hidden="true"><path d="M1 7h9l3-4 4 8 5-10 5 12 4-8 4 4 4-2h22"/></svg></div>
   </article>

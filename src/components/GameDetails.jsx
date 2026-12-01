@@ -32,7 +32,7 @@ export default function GameDetails({ entry, index, anchor, onSound, onClosed })
       <button type="button" className="bcv-game-preview-close" aria-label="Close game details" autoFocus onClick={close} data-sound="silent">×</button>
       <div className="bcv-game-preview-art"><img src={entry.cover} alt={entry.title+' official game artwork'} decoding="async"/><i aria-hidden="true"/><span>{entry.collection}</span></div>
       <div className="bcv-game-preview-copy"><span className="bcv-game-preview-publisher">{entry.publisher}</span><h3 id="bcv-game-preview-title">{entry.title}</h3><p className="bcv-game-preview-genre">{entry.genre}</p><p className="bcv-game-preview-description">{entry.description}</p></div>
-      <div className="bcv-game-preview-action"><span><i aria-hidden="true"/> COLLECTION ENTRY</span><a href={entry.url} target="_blank" rel="noopener noreferrer" data-sound="silent">View on Steam <b>↗</b></a></div>
+      <div className="bcv-game-preview-action"><span><i aria-hidden="true"/> COLLECTION ENTRY</span><a href={entry.url} target="_blank" rel="noopener noreferrer" data-sound="silent">View on Steam <b>↗︎</b></a></div>
     </article>
   </dialog>;
 }

@@ -51,11 +51,11 @@ export const smoothstep = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t)
 }
 
-/** UTC midnight → "YYYY-MM-DD". */
+/** UTC midnight →︎ "YYYY-MM-DD". */
 export const toKey = (ms: number): string => new Date(ms).toISOString().slice(0, 10)
 
 /**
- * Any date-ish value → UTC midnight of its calendar day. "YYYY-MM-DD" strings
+ * Any date-ish value →︎ UTC midnight of its calendar day. "YYYY-MM-DD" strings
  * are read literally (no timezone drift), Date objects by their local day,
  * numbers as UTC timestamps.
  */
@@ -197,10 +197,10 @@ export const monthLabels = (cells: Cell[], weeks: number, locale = "en-US") => {
 export const barHeight = (count: number, max: number, scale = 1): number =>
   count > 0 && max > 0 ? 0.4 + Math.pow(count / max, 0.85) * 7.2 * scale : 0.2
 
-/** Share of the morph each bar spends waiting — the wave sweeps oldest week → newest. */
+/** Share of the morph each bar spends waiting — the wave sweeps oldest week →︎ newest. */
 export const WAVE = 0.42
 
-/** 0 → 1 as a bar rises during the morph. Every bar is flat at t=0 and fully up at t=1. */
+/** 0 →︎ 1 as a bar rises during the morph. Every bar is flat at t=0 and fully up at t=1. */
 export const riseAt = (t: number, week: number, weeks: number, day: number): number => {
   const d = (weeks > 1 ? week / (weeks - 1) : 0) * 0.36 + (day / 6) * 0.06
   return easeOutCubic((t - d) / (1 - WAVE))
@@ -224,7 +224,7 @@ export const camera = (e: number, dYaw = 0, dElev = 0): Cam => {
   return { cs: Math.cos(yaw), sn: Math.sin(yaw), se: Math.sin(elev), ce: Math.cos(elev) }
 }
 
-/** World (x = week, y = weekday, z = up) → screen, before scale/offset. */
+/** World (x = week, y = weekday, z = up) →︎ screen, before scale/offset. */
 export const project = (c: Cam, x: number, y: number, z: number): [number, number] => [
   x * c.cs - y * c.sn,
   (x * c.sn + y * c.cs) * c.se - z * c.ce,
@@ -239,7 +239,7 @@ export const luminance = (c: RGB): number => (0.2126 * c[0] + 0.7152 * c[1] + 0.
 export type PaletteName = "github" | "halloween" | "ocean" | "ember" | "grape" | "mono"
 export type PaletteInput = PaletteName | string[] | { light: string[]; dark: string[] }
 
-/** Four colours per theme, lightest activity → heaviest. */
+/** Four colours per theme, lightest activity →︎ heaviest. */
 export const PALETTES: Record<PaletteName, { light: string[]; dark: string[] }> = {
   github: { light: ["#c6e48b", "#7bc96f", "#239a3b", "#196127"], dark: ["#0e4429", "#006d32", "#26a641", "#39d353"] },
   halloween: { light: ["#ffee4a", "#ffc501", "#fe9600", "#b33c00"], dark: ["#631c03", "#bd561d", "#fa7a18", "#fddf68"] },
@@ -305,7 +305,7 @@ export interface ContributionSkylineProps {
 const FG_FALLBACK: RGB = [23, 23, 23]
 const BG_FALLBACK: RGB = [255, 255, 255]
 
-// Any CSS colour → sRGB, by letting the browser paint it. Handles oklch, color-mix, names…
+// Any CSS colour →︎ sRGB, by letting the browser paint it. Handles oklch, color-mix, names…
 let probe: CanvasRenderingContext2D | null = null
 const toRGB = (color: string, fallback: RGB | null): RGB | null => {
   if (!probe) {
@@ -532,7 +532,7 @@ export default function ContributionSkyline({
     const darkMq = window.matchMedia("(prefers-color-scheme: dark)")
     let reduced = reduceMq.matches
 
-    // morph: t is linear time 0 (2D) → 1 (3D); the camera eases it, the bars wave it
+    // morph: t is linear time 0 (2D) →︎ 1 (3D); the camera eases it, the bars wave it
     let t = 0
     let target = 0
     let entered = false

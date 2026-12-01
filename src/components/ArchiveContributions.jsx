@@ -93,7 +93,7 @@ export default function ArchiveContributionOverlay({ trigger, onClosed }) {
           <button type="button" className="archive-contribution-close" aria-label="Close contributions" onClick={close}>×</button>
         </div>
         <ContributionSkyline data={contributions.days} endDate={contributions.updated} palette={archiveContributionPalette} compact compactCorners={compactLandscape} maxChartHeight={chartHeight} title={<span>{contributions.total} contributions</span>}/>
-        <div className="archive-contribution-foot"><span>Public activity snapshot · Updated {contributions.updated}</span><a href={contributions.source} target="_blank" rel="noreferrer">View GitHub profile <span aria-hidden="true">↗</span></a></div>
+        <div className="archive-contribution-foot"><span>Public activity snapshot · Updated {contributions.updated}</span><a href={contributions.source} target="_blank" rel="noreferrer">View GitHub profile <span aria-hidden="true">↗︎</span></a></div>
       </section>
     </div>,
     document.body,

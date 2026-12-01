@@ -4,6 +4,7 @@ import './experience-journal.css';
 import { createJournalSound } from './journalSound.js';
 import JournalAtmosphere from './JournalAtmosphere.jsx';
 import useJournalScrollFloat from './useJournalScrollFloat.js';
+import MobileExperienceJournal from './MobileExperienceJournal.jsx';
 
 function PerspectiveScene() {
   return (
@@ -335,7 +336,7 @@ function Arrow({ back = false }) {
   );
 }
 
-export default function ExperienceJournal({ items }) {
+function DesktopExperienceJournal({ items }) {
   const [page, setPage] = useState(-1);
   const [mobile,setMobile] = useState(()=>matchMedia('(max-width:700px)').matches);
   useEffect(()=>{const media=matchMedia('(max-width:700px)'),change=()=>setMobile(media.matches);media.addEventListener('change',change);return()=>media.removeEventListener('change',change);},[]);
@@ -654,4 +655,12 @@ export default function ExperienceJournal({ items }) {
       <span className="journal-status" role="status" aria-live="polite">{closed ? 'Experience journal cover' : backClosed ? 'Experience journal back cover' : page === lastPage ? 'Closing scene' : items[page]?.role}</span>
     </div>
   );
+}
+
+// Keep the existing laptop renderer intact. Phones use one compact physical leaf.
+const mobileJournalQuery='(max-width:700px), (max-width:1100px) and (hover:none) and (pointer:coarse)';
+export default function ExperienceJournal(props){
+ const [mobile,setMobile]=useState(()=>matchMedia(mobileJournalQuery).matches);
+ useEffect(()=>{const media=matchMedia(mobileJournalQuery),change=()=>setMobile(media.matches);media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[]);
+ return mobile?<MobileExperienceJournal {...props} BackCoverScene={BackCoverScene} EndingScene={PerspectiveScene} Signature={JournalSignature}/>:<DesktopExperienceJournal {...props}/>;
 }
