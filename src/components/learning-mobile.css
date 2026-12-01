@@ -1,0 +1,42 @@
+/* Phone framing: a close camera and no inherited desktop minimum. */
+@media(max-width:600px){
+ .learning-desktop-section{height:min(100svh,calc(118vw + 160px));min-height:0;padding:22px 18px 24px}
+ .learning-desktop-section>.ld-section-header{margin:0;width:100%;padding-left:32px;gap:8px;min-height:38px;font-size:8px;letter-spacing:.07em}
+ .ld-replay-intro{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%;font-size:18px;flex:none}
+ .ld-replay-intro>span{display:none}
+ .learning-desktop-section>.ld-section-hint,.learning-desktop-section:has(.is-physical)>.ld-section-hint{top:80px;bottom:auto;left:18px;right:18px;font-size:9px}
+ .learning-desktop-section .ld-hardware-scene{top:105px;bottom:24px}
+ .learning-desktop-section .lg-computer-intro{background:transparent}
+ .learning-desktop-section .lg-computer-skip{bottom:0;right:18px;padding:8px 12px}
+ .learning-desktop-section[data-keyboard-view] .ld-hardware-scene{top:100px}
+ .ld-keyboard-return{top:64px;right:18px}
+}
+@media(max-width:600px) and (max-height:650px){
+ .learning-desktop-section{padding-top:12px}
+ .learning-desktop-section>.ld-section-hint,.learning-desktop-section:has(.is-physical)>.ld-section-hint{top:63px}
+ .learning-desktop-section .ld-hardware-scene{top:82px;bottom:12px}
+}
+
+@media(max-width:600px){
+ .is-physical .ld-desktop-files{inset:24px 0 25px;padding:6px 8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px 4px}
+ .is-physical .ld-desktop-file{gap:3px;padding:1px 0;min-height:0}
+ .is-physical .ld-desktop-file>span:last-of-type{font-size:10px;line-height:1.2;padding:2px 3px;overflow-wrap:normal}
+ .is-physical .ld-desktop-file .ld-document-icon{width:29px;height:34px;padding:3px;flex:none}
+ .is-physical .ld-desktop-file .ld-document-icon>img{width:24px;height:24px}
+ .is-physical .ld-desktop-file .ld-folder-icon{width:39px;height:34px;flex:none}
+ .is-physical .ld-desktop-menubar{height:24px}
+ .is-physical .ld-desktop-menubar strong{font-size:9px}
+ .is-physical .ld-desktop-taskbar{height:25px}
+ .is-physical .ld-taskbar-idle{font-size:6px}
+}
+
+@media(max-width:600px){
+ @container(max-height:200px){
+  .is-physical .ld-desktop-files{padding:5px 4px;gap:5px 3px}
+  .is-physical .ld-desktop-file{gap:3px;padding:1px 0}
+  .is-physical .ld-desktop-file>span:last-of-type{font-size:8.5px;padding:2px 2px;line-height:1.15}
+  .is-physical .ld-desktop-file .ld-document-icon{width:21px;height:25px;padding:2px}
+  .is-physical .ld-desktop-file .ld-document-icon>img{width:17px;height:17px}
+  .is-physical .ld-desktop-file .ld-folder-icon{width:29px;height:25px}
+ }
+}

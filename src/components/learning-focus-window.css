@@ -97,3 +97,43 @@ dialog.ld-cinematic-window[open]{grid-template-rows:44px 30px minmax(0,1fr) 28px
 .ld-cinematic-window .ld-academic-topic>summary>strong{font-size:14px;color:var(--ld-ink)}
 .ld-cinematic-window .ld-academic-topic>p{padding:0 18px 18px;color:var(--ld-muted);font-size:13px;line-height:1.75}
 @media(max-width:600px){.ld-cinematic-window .ld-academic-topic>summary{min-height:52px;padding:13px;gap:10px}.ld-cinematic-window .ld-academic-topic>summary>strong{font-size:12px}.ld-cinematic-window .ld-academic-topic>p{font-size:12px;padding:0 13px 15px}}
+
+.ld-focus-controls{display:none}
+@media(max-width:600px){
+ .ld-cinematic-window>.ld-window-titlebar,.ld-cinematic-window>.ld-focus-context,.ld-cinematic-window>.ld-window-status{display:none}
+/* The document owns the whole focus canvas; controls float without chrome bands. */
+dialog.ld-cinematic-window[open]{grid-template-rows:minmax(0,1fr)}
+.ld-focus-controls{position:absolute;z-index:3;top:8px;right:8px;display:flex;align-items:center;gap:4px}
+.ld-focus-controls button{display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;border:1px solid var(--ld-line);border-radius:50%;background:color-mix(in srgb,var(--ld-surface) 94%,transparent);color:var(--ld-ink);font:20px/1 Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+.ld-cinematic-window .ld-focus-content{grid-area:1/1;min-width:0}
+.ld-cinematic-window .ld-focus-original{padding:52px 12px 12px;box-sizing:border-box}
+@media(hover:hover) and (pointer:fine){.ld-focus-controls button:hover{background:var(--ld-panel);border-color:var(--line-strong)}}
+/* Compact phone documents, with readable type and full-sized tap targets. */
+@media(max-width:600px){
+ .ld-cinematic-window .ld-file-document,.ld-cinematic-window .ld-file-document.is-certificate,.ld-cinematic-window .ld-capability-content{padding:16px 14px}
+ .ld-cinematic-window .ld-document-heading{gap:10px;margin-bottom:16px;padding-right:0}
+ .ld-cinematic-window .ld-document-heading .ld-document-edition{margin-bottom:8px}
+ .ld-cinematic-window .ld-document-facts{padding:11px 0;gap:20px}
+ .ld-cinematic-window .ld-document-description{margin:14px 0;line-height:1.65}
+ .ld-cinematic-window .ld-study-topics{gap:6px}
+ .ld-cinematic-window .ld-file-document h4{margin-bottom:10px}
+ .ld-cinematic-window .ld-academic-topic>summary{min-height:46px;padding:10px;gap:8px}
+ .ld-cinematic-window .ld-academic-topic>p{padding:0 10px 12px;line-height:1.65}
+ .ld-cinematic-window .ld-capability-disclosure>.ld-folder-heading{padding:12px;gap:10px}
+ .ld-cinematic-window .ld-note-disclosure>summary{padding:12px;min-height:44px}
+ .ld-cinematic-window .ld-capability-notes{margin-top:12px}
+}
+/* Short mobile files end at their last row rather than filling a tall empty panel. */
+@media(max-width:600px){
+ dialog.ld-cinematic-window{inset:0 14px;margin:auto 0;height:fit-content;max-height:84dvh}
+ .ld-cinematic-window .ld-focus-content{max-height:calc(84dvh - 2px)}
+ .ld-cinematic-window .ld-file-document,.ld-cinematic-window .ld-file-document.is-certificate,.ld-cinematic-window .ld-capability-content{min-height:0}
+ .ld-cinematic-window .ld-focus-original{height:auto;min-height:0}
+ .ld-cinematic-window .ld-focus-original img{height:auto;max-height:calc(84dvh - 66px)}
+}
+
+.ld-focus-controls .ld-focus-close{width:44px;height:44px;min-height:44px;border:0;background:transparent;font-size:16px}
+.ld-focus-close>span{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--ld-line);border-radius:50%;background:var(--ld-surface)}
+@media(hover:hover) and (pointer:fine){.ld-focus-controls .ld-focus-close:hover{background:transparent}.ld-focus-close:hover>span{background:var(--ld-panel);border-color:var(--line-strong)}}
+
+}

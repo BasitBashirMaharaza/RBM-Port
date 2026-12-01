@@ -299,3 +299,34 @@ html[data-theme='light'] .ld-wallpaper-landscape{background:url('/education/wall
 .ld-academic-topic[open]>summary>.ld-disclosure-chevron{transform:rotate(180deg)}
 .ld-academic-topic>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
 @media(hover:hover) and (pointer:fine){.ld-academic-topic>summary:hover{background:#71836b0a}}
+/* Extra breathing room for the PC education page; phone layout stays separate. */
+@media(min-width:601px){
+ .learning-desktop-section{height:120svh;min-height:840px}
+ .learning-desktop-section .ld-hardware-scene{bottom:20svh}
+}
+/* Larger PC desktop files; mobile keeps its independent icon sizing. */
+@media(min-width:601px){
+ .is-physical .ld-desktop-files{position:absolute;inset:28px 0 30px;padding:16px 12px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:14px 10px}
+ .is-physical .ld-desktop-file{min-height:0;padding:5px 2px;gap:7px;justify-content:flex-start}
+ .is-physical .ld-desktop-file>span:last-of-type{font-size:12px;line-height:1.25;padding:4px 6px;overflow-wrap:normal}
+ .is-physical .ld-desktop-file .ld-document-icon{flex:none;width:44px;height:55px;padding:6px 5px;gap:3px}
+ .is-physical .ld-desktop-file .ld-document-icon>img{width:31px;height:31px}
+ .is-physical .ld-desktop-file .ld-document-icon>b{font-size:4px}
+ .is-physical .ld-desktop-file .ld-folder-icon{flex:none;width:60px;height:55px}
+ @container(max-height:360px){
+  .is-physical .ld-desktop-files{padding:12px;gap:10px 8px}
+  .is-physical .ld-desktop-file{gap:5px;padding:3px 0}
+  .is-physical .ld-desktop-file>span:last-of-type{font-size:11px;padding:3px 4px}
+  .is-physical .ld-desktop-file .ld-document-icon{width:40px;height:49px;padding:5px}
+  .is-physical .ld-desktop-file .ld-document-icon>img{width:28px;height:28px}
+  .is-physical .ld-desktop-file .ld-folder-icon{width:54px;height:49px}
+ }
+ @container(max-height:280px){
+  .is-physical .ld-desktop-files{padding:8px;gap:8px 6px}
+  .is-physical .ld-desktop-file{gap:4px;padding:2px 0}
+  .is-physical .ld-desktop-file>span:last-of-type{font-size:10px;padding:2px 3px}
+  .is-physical .ld-desktop-file .ld-document-icon{width:32px;height:39px;padding:4px}
+  .is-physical .ld-desktop-file .ld-document-icon>img{width:23px;height:23px}
+  .is-physical .ld-desktop-file .ld-folder-icon{width:43px;height:39px}
+ }
+}

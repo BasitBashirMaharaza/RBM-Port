@@ -8,3 +8,4 @@
 @keyframes lg-computer-exit{to{opacity:0}}
 @media(max-width:600px){.lg-computer-skip{bottom:20px;right:20px}}
 @media(prefers-reduced-motion:reduce){.lg-computer-intro{display:none}}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.lg-computer-intro{display:block}.lg-computer-canvas{transition:none}}
