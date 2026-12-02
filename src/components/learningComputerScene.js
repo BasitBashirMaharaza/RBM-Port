@@ -136,17 +136,17 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  document.fonts.ready.then(()=>{if(!screenDisposed)drawScreen();});drawScreen();
  let keyboardActive=false,keyboardBlend=0,cameraFrame=0,cameraMotion=null;
  let width=1,height=1,frame=0,elapsed=instant?7.82:0,last=0,disposed=false,visible=false,completed=false,previousPhase='load';
- const resize=()=>{width=host.clientWidth;height=host.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;keyboard.scale.x=width<=600?.77:1;mouse.scale.set(width<=600?.67:1,1,1);toys.forEach(toy=>{toy.bounds=null});camera.updateProjectionMatrix();drawScreen();if(completed){pose(1);applyKeyboardCamera();renderer.render(scene,camera);if(!keyboardActive)publishScreen();}};const ro=new ResizeObserver(resize);ro.observe(host);resize();
+ const resize=()=>{width=host.clientWidth;height=host.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;keyboard.scale.x=width<=600?.77:1;mouse.scale.set(width<=600?.67:1,1,1);if(completed){keyboard.position.x=width<=600?-.16:0;mouse.position.x=width<=600?.10:0;}toys.forEach(toy=>{toy.bounds=null});camera.updateProjectionMatrix();drawScreen();if(completed){pose(1);applyKeyboardCamera();renderer.render(scene,camera);if(!keyboardActive)publishScreen();}};const ro=new ResizeObserver(resize);ro.observe(host);resize();
  const syncFraming=()=>{const nextVisible=isLearningFramed(host.closest('#education'));if(nextVisible!==visible){visible=nextVisible;last=0;}if(!visible){stopLearningSound();cancelAnimationFrame(frame);frame=0;}else wake();};
  let framingFrame=0;
  const scheduleFraming=()=>{if(!framingFrame)framingFrame=requestAnimationFrame(()=>{framingFrame=0;syncFraming();});};
  const io=new IntersectionObserver(scheduleFraming,{threshold:[0,.25,.5,.75,1]});io.observe(host);window.addEventListener('scroll',scheduleFraming,{passive:true});window.addEventListener('resize',scheduleFraming);syncFraming();
  const visibility=syncFraming;document.addEventListener('visibilitychange',visibility);
  function wake(){if(!disposed&&!completed&&!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick);}
- function frontDistance(){const distance=Math.max(12.3,2.5+(width<=600?2.1:3.65)/(Math.tan(Math.PI/12)*camera.aspect));return width<=600?distance:distance*1.14;}
+ function frontDistance(){const distance=Math.max(12.3,2.5+(width<=600?2.1:3.65)/(Math.tan(Math.PI/12)*camera.aspect));return width<=600?distance*1.08:distance*1.14;}
  function pose(zoom){
   const az=(.57*(1-smooth(clamp(elapsed/3.9)))+.12)*(1-zoom),elevation=(.42+.1*Math.sin(clamp(elapsed/3.9)*Math.PI))*(1-zoom);
-  const target=new THREE.Vector3(0,2.2+zoom*(width<=600?-.25:.2),1.1+zoom*.2);
+  const target=new THREE.Vector3(width<=600?.12:0,2.2+zoom*(width<=600?-.25:.2),1.1+zoom*.2);
   const desktopDistance=frontDistance();
   const distance=Math.max(21,15/camera.aspect)*(1-zoom)+desktopDistance*zoom;
   camera.position.set(target.x+Math.sin(az)*Math.cos(elevation)*distance,target.y+Math.sin(elevation)*distance,target.z+Math.cos(az)*Math.cos(elevation)*distance);camera.lookAt(target);camera.updateMatrixWorld();
@@ -154,7 +154,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  // Move the existing camera, never replace the computer with a second keyboard UI.
  function applyKeyboardCamera(){
   if(keyboardBlend===0)return;
-  const t=keyboardBlend,target=new THREE.Vector3(0,width<=600?1.95:2.4,1.3).lerp(new THREE.Vector3(.42,.25,2.12),t);
+  const t=keyboardBlend,target=new THREE.Vector3(width<=600?.12:0,width<=600?1.95:2.4,1.3).lerp(new THREE.Vector3(width<=600?.54:.42,.25,2.12),t);
   const distanceFromComputer=frontDistance();
   const overheadDistance=Math.max(8.5,3.35/(Math.tan(Math.PI/12)*camera.aspect));
   const distance=THREE.MathUtils.lerp(distanceFromComputer,overheadDistance,t),elevation=t*(Math.PI/2-.001);
@@ -218,7 +218,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
   elapsed+=last?Math.min((now-last)/1000,width<=600?.08:.05)*2:0;last=now;
   const load=clamp(elapsed/3.9),power=clamp((elapsed-4.5)/.62),boot=smooth((elapsed-5.12)/.45),zoom=quart(clamp((elapsed-5.87)/1.5));
   const phase=elapsed<3.9?'load':elapsed<4.5?'hold':elapsed<5.12?'power':elapsed<5.87?'boot':elapsed<7.37?'zoom':'desktop';host.dataset.phase=phase;if(phase!==previousPhase){computerSound(phase);previousPhase=phase;}
-  parts.forEach(({group,start,from})=>{const t=clamp((load-start)/.22),e=1-(1-t)**3;group.position.copy(from).multiplyScalar(1-e);group.visible=t>0;});
+  parts.forEach(({group,start,from})=>{const t=clamp((load-start)/.22),e=1-(1-t)**3;group.position.copy(from).multiplyScalar(1-e);if(width<=600){if(group===keyboard)group.position.x-=.16*e;if(group===mouse)group.position.x+=.10*e;}group.visible=t>0;});
   pose(zoom);
   beam.visible=phase==='power';beamMat.opacity=power>0?1:0;beam.scale.set(Math.min(1,power/.22),.008+.992*smooth((power-.22)/.7),1);
   screenMaterial.opacity=boot;shadowMat.opacity=1-zoom*.65;

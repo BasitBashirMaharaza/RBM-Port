@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import MorphOrb from './MorphOrb.jsx';
+import MobileEmailComposer from './components/MobileEmailComposer.jsx';
 import { playEmailSound, stopEmailSound } from './emailContactSound.js';
 import { prepareContactVideo } from './contactVideo.js';
 import './email-contact-launchpad.css';
@@ -9,6 +10,7 @@ const topics = ['Opportunity', 'Project collaboration', 'Customer support / AI',
 const empty = { name: '', email: '', subject: topics[0], message: '', website: '' };
 
 export default function EmailContactOverlay({ triggerRef, onClosed }) {
+  const [mobile] = useState(()=>matchMedia('(max-width:720px)').matches);
   const [closing, setClosing] = useState(false);
   const [fields, setFields] = useState(empty);
   const [error, setError] = useState('');
@@ -31,11 +33,11 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
   useEffect(() => {
     const root = document.getElementById('root'); const wasInert = root?.inert; const bodyOverflow = document.body.style.overflow; const documentOverflow = document.documentElement.style.overflow;
     if (root) root.inert = true; document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';
-    const focusTimer = window.setTimeout(() => firstFieldRef.current?.focus({ preventScroll: true }), 30);
+    const focusTimer = window.setTimeout(() => (mobile?dialogRef.current:firstFieldRef.current)?.focus({ preventScroll: true }), 30);
     const onKey = (event) => {
       if (event.key === 'Escape') { event.preventDefault(); close(); return; }
       if (event.key !== 'Tab') return;
-      const controls = [...(dialogRef.current?.parentElement?.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled)') || [])].filter(node=>node.getClientRects().length);
+      const controls = [...((dialogRef.current?.closest('.mobile-email-composer')||dialogRef.current?.parentElement)?.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled)') || [])].filter(node=>node.getClientRects().length);
       const first=controls[0],last=controls[controls.length-1];
       if(!first){event.preventDefault();dialogRef.current?.focus();return;}
       if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialogRef.current)){event.preventDefault();last.focus();}
@@ -52,21 +54,21 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
     }
     setError(''); return true;
   };
-  const deliver = async (message) => {
+  const deliver = async (message, silent=false) => {
     setSending(true); setError(''); abortRef.current = new AbortController();
     const timer = window.setTimeout(() => abortRef.current?.abort(), 12000);
     try {
       const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: abortRef.current.signal, body: JSON.stringify({ ...fields, name: fields.name.trim(), email: fields.email.trim(), subject: fields.subject.trim(), message: message.trim(), startedAt: startedAt.current }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.ok) throw new Error(data.error || 'Message could not be sent. Please try again.');
-      playEmailSound('success'); return 'Message Sent Successfully';
+      if(!silent)playEmailSound('success'); return 'Message Sent Successfully';
     } finally { window.clearTimeout(timer); setSending(false); }
   };
   const failed = (cause) => setError(cause?.name === 'AbortError' ? 'The request timed out. Your message was not confirmed; please try again.' : cause?.message || 'Connection unavailable. Please try again.');
 
   const immersive = morphPhase !== 'idle';
   useLayoutEffect(() => {
-    if (immersive || !videoSlotRef.current) return undefined;
+    if (mobile || immersive || !videoSlotRef.current) return undefined;
     const video = prepareContactVideo();
     video.className = 'contact-launch-video';
     videoSlotRef.current.appendChild(video);
@@ -74,6 +76,7 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
     video.play().catch(() => {});
     return () => { video.pause(); video.currentTime = 0; video.remove(); };
   }, [immersive]);
+  if(mobile)return createPortal(<MobileEmailComposer fields={fields} setFields={setFields} topics={topics} error={error} validate={validate} deliver={deliver} failed={failed} close={close} closing={closing} dialogRef={dialogRef} firstFieldRef={firstFieldRef}/>,document.body);
   return createPortal(<div className={`email-contact-overlay email-contact-orb-overlay email-contact-launchpad${closing ? ' is-closing' : ''}${immersive ? ' is-morphing' : ''}`} onPointerDown={(event) => { if (event.target === event.currentTarget && !sending) close(); }}>
     <div className="contact-launch-frame">
     {!immersive && <button className="email-contact-close" type="button" onClick={close} data-sound="silent" aria-label="Close message form"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>}

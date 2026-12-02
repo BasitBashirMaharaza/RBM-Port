@@ -60,7 +60,7 @@ export default function ContactJourney({onRevealEmail}){
    html.style.scrollBehavior=job.behavior;delete html.dataset.contactJourney;
    node.dataset.phase='landed';node.style.opacity='1';node.tabIndex=0;node.removeAttribute('aria-hidden');character.style.transform='';
    job.button.classList.add('contact-journey-arrived');
-   notice.current.textContent='The bird has landed by Email me. Choose it to leave a message.';
+   notice.current.textContent='The bird has landed by Email. Double-click or double-tap the bird to fly back to the top, or press Enter.';
    job.observer=new IntersectionObserver(([entry])=>{job.visible=entry.isIntersecting;syncPerch(job);});job.observer.observe(job.button);
    if(root){job.modalObserver=new MutationObserver(()=>syncPerch(job));job.modalObserver.observe(root,{attributes:true,attributeFilter:['inert']});}
    syncPerch(job);gesture('look',true);
@@ -124,20 +124,65 @@ export default function ContactJourney({onRevealEmail}){
    if(!await tween(job,450,()=>{const perch=landingPoint();position(perch.x,perch.y);}))return;
    perch(job,landingPoint);
   };
+  const returnHome=async(direct=false)=>{
+   if(current?.phase!=='perched'||root?.inert)return;
+   const box=node.getBoundingClientRect(),origin={x:box.left+box.width/2,y:box.top+box.height/2},startScroll=scrollY;
+   stop();sound.unlock();
+   const targetButton=()=>document.querySelector('[data-contact-flight-target]');
+   if(direct||motion.matches){window.scrollTo({top:0,behavior:'instant'});targetButton()?.focus({preventScroll:true});return}
+   const job={phase:'returning',frame:0,timer:0,resolve:null,behavior:html.style.scrollBehavior,width:innerWidth,reduced:false};current=job;
+   html.style.scrollBehavior='auto';html.dataset.contactJourney='running';
+   node.hidden=false;node.tabIndex=-1;node.setAttribute('aria-hidden','true');node.dataset.phase='returning';node.style.opacity='1';
+   notice.current.textContent='The bird is flying back to the top. Scroll or press Escape to stop.';
+   position(origin.x,origin.y);
+   const duration=clamp(startScroll*.34,3000,6500);
+   let bank=0,lastTime=0;
+   const pointAt=(u,target)=>{
+    const lift=Math.sin(Math.PI*u),drift=Math.sin(2*Math.PI*u)*lift;
+    return{x:origin.x+(target.x-origin.x)*u+drift*innerWidth*.16,y:origin.y+(target.y-origin.y)*u-lift*Math.min(65,innerHeight*.1)};
+   };
+   if(!await tween(job,duration,(u,t)=>{
+    const destination=targetButton()?.querySelector('svg')?.getBoundingClientRect();
+    const target=destination&&destination.width&&destination.height?{x:destination.left+destination.width/2,y:destination.top+destination.height/2}:{x:innerWidth*.72,y:65};
+    const point=pointAt(u,target),before=pointAt(Math.max(0,u-.0005),target),after=pointAt(Math.min(1,u+.0005),target),dx=after.x-before.x,dy=after.y-before.y,facing=dx<0?-1:1;
+    const pitch=clamp(Math.atan2(dy,Math.abs(dx))*180/Math.PI,-22,22),flare=ease(clamp((u-.9)/.1,0,1)),elapsed=(t-lastTime)*duration;lastTime=t;
+    bank+=((pitch+20*facing)*(1-flare)-bank)*(1-Math.exp(-elapsed/130));
+    character.style.transform=`rotateY(${Math.acos(facing)*180/Math.PI}deg)`;
+    position(clamp(point.x,16,innerWidth-16),clamp(point.y,16,innerHeight-16),bank);
+    node.style.opacity=String(1-clamp((u-.96)/.04,0,1));
+    window.scrollTo({top:startScroll*(1-u),behavior:'instant'});
+   }))return;
+   window.scrollTo({top:0,behavior:'instant'});stop();character.style.transform='';targetButton()?.focus({preventScroll:true});
+  };
   const start=()=>{launch().catch(stop);};
   const interrupt=()=>{if(current?.phase!=='perched')stop();};
   const key=event=>{if(current?.phase==='perched'){if(event.key==='Escape'&&!root?.inert)stop();return;}if(current&&['Escape','Tab',' ','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(event.key))stop();};
   const visibility=()=>{if(current?.phase==='perched')syncPerch(current);else if(document.hidden)stop();};
   const resize=()=>{if(current?.phase==='perched')syncPerch(current);else if(current&&Math.abs(innerWidth-current.width)>2)stop();};
   const preference=()=>{if(current?.phase==='perched'){current.reduced=motion.matches;pausePerch(current);syncPerch(current);}else if(current&&current.reduced!==motion.matches)stop();};
-  const greet=()=>{sound.unlock();gesture('stretch',true);};
+  let lastBirdPress=0,lastPointerType='mouse';
+  const rememberPointer=event=>{lastPointerType=event.pointerType||'mouse';};
+  const greet=event=>{
+   if(current?.phase!=='perched')return;
+   const now=performance.now();
+   if(event.detail===0||(lastPointerType==='mouse'&&event.detail>=2)||(lastBirdPress&&now-lastBirdPress<600)){
+    event.preventDefault();event.stopPropagation();lastBirdPress=0;
+    returnHome(event.detail===0).catch(stop);return;
+   }
+   lastBirdPress=now;sound.unlock();gesture('stretch',true);
+  };
+  const doubleGreet=event=>{
+   if(lastPointerType!=='mouse'||current?.phase!=='perched')return;
+   event.preventDefault();event.stopPropagation();lastBirdPress=0;
+   returnHome(false).catch(stop);
+  };
   const noticeCursor=event=>{if(event.pointerType==='mouse')gesture('look',true);};
   const soundPreference=new MutationObserver(()=>{if(html.dataset.sound==='off')sound.stop();});soundPreference.observe(html,{attributes:true,attributeFilter:['data-sound']});
-  node.addEventListener('click',greet);node.addEventListener('pointerenter',noticeCursor);
+  node.addEventListener('pointerdown',rememberPointer);node.addEventListener('click',greet);node.addEventListener('dblclick',doubleGreet);node.addEventListener('pointerenter',noticeCursor);
   window.addEventListener(CONTACT_JOURNEY,start);window.addEventListener('wheel',interrupt,{passive:true});window.addEventListener('touchstart',interrupt,{passive:true});window.addEventListener('pointerdown',interrupt,{passive:true});window.addEventListener('keydown',key);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',visibility);motion.addEventListener('change',preference);
-  return()=>{stop();sound.dispose();soundPreference.disconnect();node.removeEventListener('click',greet);node.removeEventListener('pointerenter',noticeCursor);window.removeEventListener(CONTACT_JOURNEY,start);window.removeEventListener('wheel',interrupt);window.removeEventListener('touchstart',interrupt);window.removeEventListener('pointerdown',interrupt);window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);motion.removeEventListener('change',preference);};
+  return()=>{stop();sound.dispose();soundPreference.disconnect();node.removeEventListener('pointerdown',rememberPointer);node.removeEventListener('click',greet);node.removeEventListener('dblclick',doubleGreet);node.removeEventListener('pointerenter',noticeCursor);window.removeEventListener(CONTACT_JOURNEY,start);window.removeEventListener('wheel',interrupt);window.removeEventListener('touchstart',interrupt);window.removeEventListener('pointerdown',interrupt);window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);motion.removeEventListener('change',preference);};
  },[portalHost]);
- return createPortal(<><button ref={bird} type="button" className="contact-journey-bird" hidden aria-label="Say hello to the bird" data-sound="silent" tabIndex={-1}>
+ return createPortal(<><button ref={bird} type="button" className="contact-journey-bird" hidden aria-label="Bird by Email. Double-click or double-tap to fly back to top, or press Enter." title="Double-click or double-tap to fly back to top" data-sound="silent" tabIndex={-1}>
   <svg viewBox="0 0 24 24" aria-hidden="true"><g className="contact-journey-idle">
    <ContactBirdMark bodyClass="contact-journey-character" wingClass="contact-journey-wing" eyeClass="contact-journey-eye"/>
   </g></svg>

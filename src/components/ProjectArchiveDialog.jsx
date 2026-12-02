@@ -41,15 +41,18 @@ export default function ProjectArchiveDialog({projects,initial,scene,githubUrl,o
   const modal=dialog.current,body=document.body,oldOverflow=body.style.overflow,oldPadding=body.style.paddingRight;
   const gap=CSS.supports('scrollbar-gutter: stable')?0:innerWidth-document.documentElement.clientWidth;body.style.overflow='hidden';if(gap)body.style.paddingRight=`${gap}px`;
   modal.showModal();scene.current?.hideCard(initial,true);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:phoneArchive()?420:960,target=centeredFace();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:phoneArchive()?1060:960,target=centeredFace();
   const from=projection(scene.current?.getCorners(initial));
+  const box=detail.current.getBoundingClientRect();
+  const expanded=projection([{x:box.left,y:box.top},{x:box.right,y:box.top},{x:box.right,y:box.bottom},{x:box.left,y:box.bottom}]);
+  const frames=phoneArchive()?[{transform:from,offset:0},{transform:target,offset:.44},{transform:target,offset:.65},{transform:expanded,offset:1}]:[{transform:from},{transform:target}];
   animate(backdrop.current,[{opacity:0},{opacity:1}],{duration,easing:'ease-out'});
-  animate(detail.current,[{opacity:0},{opacity:1}],{duration:reduced?160:phoneArchive()?240:300,delay:reduced?0:phoneArchive()?180:660,easing:'ease-out'});
-  const flightAnimation=animate(flight.current,reduced?[{opacity:0},{opacity:0}]:[{transform:from},{transform:target}],{duration,easing:'cubic-bezier(.23,1,.32,1)'});
-  if(!reduced)animate(flight.current,[{opacity:1,offset:0},{opacity:1,offset:.6875},{opacity:0,offset:1}],{duration,easing:'linear'});
+  animate(detail.current,[{opacity:0},{opacity:1}],{duration:reduced?160:phoneArchive()?260:300,delay:reduced?0:phoneArchive()?800:660,easing:'ease-out'});
+  const flightAnimation=animate(flight.current,reduced?[{opacity:0},{opacity:0}]:frames,{duration,easing:phoneArchive()?'cubic-bezier(.77,0,.175,1)':'cubic-bezier(.23,1,.32,1)'});
+  if(!reduced)animate(flight.current,[{opacity:1,offset:0},{opacity:1,offset:phoneArchive()?.78:.6875},{opacity:0,offset:1}],{duration,easing:'linear'});
   flightAnimation.finished.then(()=>{
    if(!alive.current||closing.current)return;
-   flight.current.style.transform=target;flight.current.style.opacity='0';detail.current.style.opacity='1';backdrop.current.style.opacity='1';
+   flight.current.style.transform=phoneArchive()?expanded:target;flight.current.style.opacity='0';detail.current.style.opacity='1';backdrop.current.style.opacity='1';
    animations.current.forEach(a=>a.cancel());animations.current=[];
    setPhase('open');requestAnimationFrame(()=>detail.current?.querySelector('button')?.focus({preventScroll:true}));
   }).catch(()=>{});
@@ -80,9 +83,9 @@ export default function ProjectArchiveDialog({projects,initial,scene,githubUrl,o
   if(closing.current)return;closing.current=true;onSound?.('return',current.current);
   const visibleFlight=getComputedStyle(flight.current),from=visibleFlight.transform,flightOpacity=Number(visibleFlight.opacity),detailOpacity=getComputedStyle(detail.current).opacity,backdropOpacity=getComputedStyle(backdrop.current).opacity;
   animations.current.forEach(a=>a.cancel());animations.current=[];setPhase('closing');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:phoneArchive()?340:820,to=projection(scene.current?.getCorners(current.current));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduced?160:phoneArchive()?580:820,to=projection(scene.current?.getCorners(current.current));
   animate(detail.current,[{opacity:detailOpacity},{opacity:0}],{duration:reduced?100:160,easing:'ease-out'});
-  animate(backdrop.current,[{opacity:backdropOpacity},{opacity:0}],{duration,delay:reduced?0:80,easing:'ease-out'});
+  animate(backdrop.current,[{opacity:backdropOpacity},{opacity:0}],{duration,delay:reduced||phoneArchive()?0:80,easing:'ease-out'});
   const returning=animate(flight.current,reduced?[{opacity:0},{opacity:0}]:[{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.77,0,.175,1)'});
   if(!reduced)animate(flight.current,[{opacity:flightOpacity},{opacity:1}],{duration:140,easing:'ease-out'});
   await returning.finished.catch(()=>{});if(alive.current)onClosed();

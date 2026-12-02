@@ -1,0 +1,119 @@
+/* A separate mobile composer leaves the desktop launchpad untouched. */
+.mobile-email-composer{--mec-ink:var(--text);--mec-paper:color-mix(in srgb,var(--bg) 76%,transparent);--mec-line:color-mix(in srgb,var(--text) 23%,transparent);position:fixed;inset:0;z-index:100000;isolation:isolate;color:var(--mec-ink);overflow:hidden;animation:mec-in 240ms ease-out both}
+.mec-video-slot,.mec-shade{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.mec-video{display:block;width:100%;height:100%;object-fit:cover}
+.mec-shade{z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 12%,transparent),color-mix(in srgb,var(--bg) 27%,transparent))}
+.mec-brand{position:absolute;left:24px;top:max(25px,env(safe-area-inset-top));font:600 9px/1.4 'DM Mono',monospace;letter-spacing:.18em;color:#fff;text-shadow:0 1px 4px #0008;z-index:5}
+.mec-close{position:absolute;right:16px;top:max(14px,env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--mec-line);border-radius:50%;background:var(--mec-paper);color:var(--mec-ink);z-index:10;touch-action:manipulation}
+.mec-close svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.mec-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:flex;align-items:flex-end;padding:clamp(90px,18svh,180px) 16px max(20px,env(safe-area-inset-bottom));transition:opacity 240ms ease;}
+.mec-glass{position:relative;width:100%;max-width:480px;margin:auto auto 0;padding:24px 22px;border:1px solid var(--mec-line);border-radius:23px;background:var(--mec-paper);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff30,0 12px 40px #00000018;outline:none}
+.mec-form{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.mec-form h2{margin:0 0 2px;font:400 35px/1.05 Newsreader,Georgia,serif;letter-spacing:-.04em}
+.mec-field{display:grid;gap:7px;min-width:0;font:500 10px/1.4 Manrope,sans-serif}
+.mec-field>span{letter-spacing:.09em;text-transform:uppercase}
+.mec-field input,.mec-field textarea{display:block;width:100%;min-width:0;border:1px solid var(--mec-line);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 52%,transparent);color:var(--mec-ink);font:400 16px/1.4 Manrope,sans-serif;outline:none;transition:border-color 140ms ease;}
+.mec-field input{height:44px}
+.mec-field textarea{resize:none;height:115px;min-height:85px}
+.mec-field input::placeholder,.mec-field textarea::placeholder{color:color-mix(in srgb,var(--mec-ink) 53%,transparent)}
+.mec-field input:focus,.mec-field textarea:focus{border-color:var(--accent)}
+.mec-purpose{padding:0;border:0;margin:0;min-width:0}
+.mec-purpose legend{padding:0;margin-bottom:8px;font:400 14px/1.25 Newsreader,Georgia,serif}
+.mec-purpose>div{display:grid;grid-template-columns:1.2fr .9fr 1fr .7fr;border:1px solid var(--mec-line);border-radius:9px;overflow:hidden}
+.mec-purpose button{min-width:0;min-height:44px;padding:6px 4px;border:0;border-right:1px solid var(--mec-line);background:transparent;color:var(--mec-ink);font:500 10px/1.2 Manrope,sans-serif;touch-action:manipulation;transition:background-color 160ms ease,color 160ms ease}
+.mec-purpose button:last-child{border-right:0}
+.mec-purpose button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.mec-note{position:relative}
+.mec-note textarea{padding-bottom:25px}
+.mec-note small{position:absolute;right:10px;bottom:8px;pointer-events:none;color:var(--muted);font:9px/1 'DM Mono',monospace}
+.mec-send{display:flex;align-items:center;justify-content:center;justify-self:end;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:600 12px/1 Manrope,sans-serif;touch-action:manipulation;transition:transform 140ms cubic-bezier(.23,1,.32,1),opacity 180ms ease}
+.mec-send svg,.mec-plane svg{display:block;width:24px;height:24px;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.mec-send:active{transform:scale(.96)}
+.mec-send svg path{stroke-dasharray:100;animation:mec-icon-ink 700ms ease-out both}
+.mec-error{margin:0;color:var(--mec-ink);font:500 11px/1.5 Manrope,sans-serif}
+.mobile-email-composer :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mec-cinema{position:absolute;inset:0;z-index:6;pointer-events:none;color:#fff4d8;visibility:hidden}
+.mobile-email-composer:not([data-phase=idle]) .mec-cinema{visibility:visible}
+.mobile-email-composer:not([data-phase=idle]) .mec-scroll{filter:blur(5px);opacity:.45;pointer-events:none}
+.mobile-email-composer:not([data-phase=idle]) .mec-shade{background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.mobile-email-composer:not([data-phase=idle]) .mec-send{opacity:0}
+.mec-mailbox{position:absolute;width:126px;height:130px;left:calc(50% - 63px);top:clamp(70px,15svh,145px);perspective:600px;opacity:0;transform:translateY(-12px) scale(.94);filter:drop-shadow(0 8px 20px #0004)}
+.mobile-email-composer:not([data-phase=idle]) .mec-mailbox{animation:mec-mail-appear 360ms cubic-bezier(.23,1,.32,1) both}
+.mec-mail-shell{position:absolute;top:0;left:4px;width:99px;height:98px;border-radius:48px 48px 5px 5px;border:2px solid #d4ceb1;background:linear-gradient(130deg,#e1dac0,#a7ac91);box-shadow:inset 3px 2px 4px #fff6,0 0 20px #f3d58c13;transform-style:preserve-3d}
+.mec-mail-slot{position:absolute;inset:7px;border-radius:40px 40px 3px 3px;background:linear-gradient(#26291b,#3e3a27);box-shadow:inset 0 0 10px #000a}
+.mec-mail-side{position:absolute;top:4px;left:57px;width:65px;height:94px;border-radius:35px 27px 5px 3px;background:linear-gradient(90deg,#a4a58c,#d3ceb2);transform:skewY(-5deg);border:1px solid #d9d2b7}
+.mec-mail-door{position:absolute;inset:0;border-radius:47px 47px 3px 3px;border:1px solid #d7c5ad;background:linear-gradient(145deg,#d2afa0,#bc8f85);transform-origin:center bottom;transform:rotateX(0);transition:transform 480ms cubic-bezier(.77,0,.175,1);backface-visibility:visible;box-shadow:inset 2px 1px 2px #fffc}
+.mec-mail-door>span{position:absolute;left:36px;top:22px;width:23px;height:4px;border-radius:2px;background:#847766;box-shadow:0 1px 1px #fff6}
+.mobile-email-composer[data-phase=arriving] .mec-mail-door{transform:rotateX(-108deg)}
+.mobile-email-composer[data-phase=sent] .mec-mail-door{transform:rotateX(0)}
+.mec-mail-flag{position:absolute;right:8px;top:-6px;width:3px;height:66px;background:#7b8066;border-radius:2px}
+.mec-mail-flag:before{content:'';position:absolute;right:0;top:0;width:23px;height:17px;border-radius:3px 3px 0 0;background:#ce9e92;box-shadow:inset 0 1px 2px #fff8}
+.mec-post{position:absolute;width:10px;height:46px;background:linear-gradient(90deg,#92937b,#d1c8a8);left:50px;top:95px;border-radius:0 0 2px 2px}
+.mec-sprig{position:absolute;width:98px;height:65px;left:46px;top:-20px;stroke:#9ca17b;stroke-width:1.2}
+.mec-sprig path:not(:first-child){fill:#919b72;stroke:none}
+.mec-plane{position:fixed;top:0;left:0;width:36px;height:36px;opacity:0;color:#fff5d6;filter:drop-shadow(0 0 5px #ffdc9b88)}
+.mec-plane svg{width:100%;height:100%}
+.mec-trail{position:fixed;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff1ca;stroke-width:1;opacity:.6}
+.mec-trail path{stroke-dasharray:1;stroke-dashoffset:1;animation:mec-trail-ink 1500ms cubic-bezier(.77,0,.175,1) both}
+.mobile-email-composer[data-phase=sent] .mec-trail{opacity:0;transition:opacity 220ms ease}
+.mec-success{position:absolute;top:calc(clamp(70px,15svh,145px) + 150px);left:0;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;opacity:0;font:400 21px/1.2 Newsreader,Georgia,serif}
+.mec-success svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mobile-email-composer[data-phase=sent] .mec-success{animation:mec-in 240ms ease-out both}
+.mobile-email-composer.is-closing{opacity:0;transition:opacity 300ms ease}
+@keyframes mec-in{from{opacity:0}to{opacity:1}}
+@keyframes mec-icon-ink{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes mec-trail-ink{to{stroke-dashoffset:0}}
+@keyframes mec-mail-appear{to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-height:700px){.mec-scroll{padding:70px 12px 12px}.mec-glass{padding:17px 16px;border-radius:18px}.mec-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mec-form h2,.mec-purpose,.mec-note,.mec-error{grid-column:1/-1}.mec-form h2{font-size:29px;margin-bottom:2px}.mec-field{font-size:9px;gap:5px}.mec-field input{padding:8px;font-size:16px}.mec-purpose button{font-size:9px}.mec-field textarea{height:98px;font-size:16px}.mec-purpose legend{font-size:13px;margin-bottom:6px}.mec-send{grid-column:2}.mec-mailbox{top:65px}.mec-success{top:210px}}
+@media(prefers-reduced-motion:reduce){.mobile-email-composer,.mobile-email-composer *{animation:none!important;transition:none!important}.mobile-email-composer:not([data-phase=idle]) .mec-mailbox{opacity:1;transform:none}.mec-trail,.mec-plane{display:none}.mobile-email-composer:not([data-phase=idle]) .mec-scroll{filter:none}}
+
+/* Transparent, centered compose state; only the fields carry a material. */
+.mec-scroll{align-items:center;padding:72px 24px}
+.mec-glass{margin:auto;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.mec-form{gap:13px}
+.mec-form h2,.mec-field>span,.mec-purpose legend{text-shadow:0 1px 3px var(--bg)}
+.mec-field input,.mec-field textarea{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.mec-purpose>div{background:color-mix(in srgb,var(--bg) 85%,transparent)}
+/* A static blur keeps the film out of the foreground during the flight. */
+.mobile-email-composer:not([data-phase=idle]) .mec-video-slot{filter:blur(15px);transform:scale(1.08);opacity:.3}
+.mobile-email-composer:not([data-phase=idle]) .mec-scroll{filter:blur(9px);opacity:.3}
+.mobile-email-composer:not([data-phase=idle]) .mec-shade{background:color-mix(in srgb,var(--bg) 68%,transparent)}
+.mobile-email-composer:not([data-phase=idle]) .mec-brand,.mobile-email-composer:not([data-phase=idle]) .mec-close{filter:blur(4px);opacity:.25}
+@media(max-height:700px){.mec-scroll{padding:64px 20px}.mec-glass{padding:0;border-radius:0}.mec-form{gap:10px}}
+
+/* Keep the underlying portfolio out of the transparent video composition. */
+.mobile-email-composer{background:var(--bg)}
+
+
+.mec-video{object-position:center top}
+
+/* A dark flight stage keeps the ivory plane readable in either page theme. */
+.mobile-email-composer:not([data-phase=idle]) .mec-shade{background:rgba(12,23,20,.91)}
+.mobile-email-composer:not([data-phase=idle]) .mec-video-slot{opacity:.14}
+.mobile-email-composer:not([data-phase=idle]) .mec-scroll{opacity:.12}
+.mec-plane{color:#fff7df;filter:drop-shadow(0 2px 2px #0009) drop-shadow(0 0 7px #ffdb9480)}
+.mec-plane svg{stroke-width:1.8}
+.mec-plane svg path{fill:#fff2cf30}
+.mec-trail{stroke:#ffe8b2;stroke-width:1.2;opacity:.8}
+
+/* Full-bleed film: no translated crop or lower fade. */
+.mec-video-slot{overflow:hidden;background:var(--bg)}
+.mec-video{width:100%;height:100%;object-fit:cover;object-position:center top;transform:none;mask-image:none;-webkit-mask-image:none}
+/* Match the dark portfolio with layered charcoal rather than black boxes on pale film. */
+html:not([data-theme=light]) .mobile-email-composer{--mec-ink:#edf1ed;--mec-line:#bfcec330;background:#10161b}
+html:not([data-theme=light]) .mec-video{filter:brightness(.78) saturate(.65)}
+html:not([data-theme=light]) .mobile-email-composer[data-phase=idle] .mec-shade{background:linear-gradient(180deg,rgba(12,18,24,.72),rgba(13,22,24,.64) 45%,rgba(10,16,22,.82))}
+html:not([data-theme=light]) .mec-field input,html:not([data-theme=light]) .mec-field textarea{background:rgba(24,33,38,.88);border-color:#b3c3b52e;box-shadow:inset 0 1px 0 #ffffff08;color:#f0f3ee;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+html:not([data-theme=light]) .mec-purpose>div{background:rgba(24,33,38,.9);border-color:#b3c3b533}
+html:not([data-theme=light]) .mec-field input::placeholder,html:not([data-theme=light]) .mec-field textarea::placeholder{color:#aeb9b4}
+html:not([data-theme=light]) .mec-field>span{color:#cad4cd}
+html:not([data-theme=light]) .mec-form h2,html:not([data-theme=light]) .mec-field>span,html:not([data-theme=light]) .mec-purpose legend{text-shadow:none}
+html:not([data-theme=light]) .mec-note small{color:#aab8af}
+html:not([data-theme=light]) .mec-close{background:rgba(24,33,38,.76);border-color:#b3c3b533}
+/* A little overscan fills the phone while keeping the film's motion visible. */
+.mec-video{transform:scale(1.12);transform-origin:center center}
+html:not([data-theme=light]) .mec-video{filter:brightness(.85) saturate(1.05) contrast(1.08)}
+html:not([data-theme=light]) .mobile-email-composer[data-phase=idle] .mec-shade{background:linear-gradient(180deg,rgba(12,18,24,.55),rgba(13,22,24,.4) 45%,rgba(10,16,22,.68))}
+/* Lift the film's mailbox into the fields while blending the empty lower film edge. */
+.mec-video-slot{background:#e2e8e6}
+.mec-video{transform:translateY(-28%) scale(1.12);mask-image:linear-gradient(#000 0 94%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0 94%,transparent 100%)}

@@ -97,3 +97,39 @@
  .wa-dialog .wa-case-nav>span{font-size:9px;white-space:nowrap}
  .wa-dialog .wa-compact-case .wa-case-nav button{font-size:9px;min-height:44px}
 }
+
+/* Phone project notes: one viewport, one close action, navigation inside the frame. */
+@media(max-width:700px){
+ .wa-dialog .wa-detail{height:min(740px,calc(100svh - 24px));max-height:calc(100dvh - 24px);display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden}
+ .wa-dialog .wa-detail-top{position:absolute;z-index:5;inset:7px 7px auto auto;width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent;gap:0}
+ .wa-detail-top .wa-monogram,.wa-detail-top .wa-detail-position{display:none}
+ .wa-dialog .wa-compact-case{display:grid;grid-template-rows:auto minmax(0,1fr) 44px;gap:10px;padding:16px 14px 10px;overflow:hidden}
+ .wa-dialog .wa-compact-heading{padding-right:37px;gap:10px}
+ .wa-dialog .wa-compact-heading>svg{width:24px;height:24px}
+ .wa-dialog .wa-compact-heading h2{font-size:24px;line-height:1.08;margin-top:5px}
+ .wa-dialog .wa-compact-heading[data-long-title=true] h2{font-size:20px}
+ .wa-dialog .wa-compact-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(88px,calc(100svh - 470px),220px) minmax(0,1fr);gap:12px;min-height:0}
+ .wa-dialog .wa-live-visual{display:grid;min-height:0;grid-template-rows:minmax(0,1fr);background:var(--bg-soft)}
+ .wa-dialog .wa-live-visual>img{width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:contain}
+ .wa-dialog .wa-inspector{display:grid;grid-template-rows:36px minmax(0,1fr);gap:10px;min-height:0}
+ .wa-dialog .wa-inspector-tabs{min-height:36px}
+ .wa-dialog .wa-inspector-tabs button{padding:7px 10px}
+ .wa-dialog .wa-inspector-panel{min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:1px}
+ .wa-dialog .wa-inspector-lead{font-size:14px;line-height:1.5;margin:8px 0}
+ .wa-dialog .wa-inspector .wa-case-tags{margin:10px 0;gap:4px}
+ .wa-dialog .wa-inspector .wa-case-tags span{padding:4px 7px;font-size:8px}
+ .wa-dialog .wa-inspector .wa-github-link{min-height:34px;padding:7px 12px}
+ .wa-dialog .wa-compact-case .wa-case-nav{align-self:stretch;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:0;padding:0;border-top:1px solid var(--line)}
+ .wa-dialog .wa-compact-case .wa-case-nav button{min-height:40px;padding:0;font-size:9px}
+ @media(max-height:650px){
+  .wa-dialog .wa-compact-case{padding-top:13px;gap:8px}
+  .wa-dialog .wa-compact-heading h2{font-size:22px}
+  .wa-dialog .wa-compact-heading[data-long-title=true] h2{font-size:18px}
+  .wa-dialog .wa-compact-body{gap:9px}
+  .wa-dialog .wa-inspector{gap:8px}
+  .wa-dialog .wa-inspector-lead{font-size:13px;line-height:1.45;margin:6px 0}
+  .wa-dialog .wa-inspector .wa-case-tags{margin:8px 0}
+  .wa-dialog .wa-inspector .wa-github-link{min-height:32px}
+ }
+}
+@media(max-width:700px) and (max-height:650px){.wa-dialog .wa-compact-note{margin-top:10px;padding:8px 10px;line-height:1.6}}

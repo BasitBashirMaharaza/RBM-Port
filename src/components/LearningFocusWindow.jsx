@@ -29,9 +29,9 @@ export default function LearningFocusWindow({file,source,trigger,direct,onClosed
  useLayoutEffect(()=>{root.current?.querySelector('.ld-focus-content')?.scrollTo({top:0,behavior:'instant'})},[original]);
  return createPortal(<dialog ref={root} className='ld-cinematic-window' aria-label={file.title+' expanded preview'} style={{'--file-color':file.color}}>
   <div className='ld-window-titlebar'><span>▤ {file.filename}</span><div><button type='button' className='ld-focus-return' aria-label='Return preview to computer' onClick={()=>closeRef.current()}><svg viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M8 3v5H3m18 0h-5V3M3 16h5v5m8 0v-5h5' stroke='currentColor' strokeWidth='1.5'/></svg><span>Back to monitor</span></button><button type='button' aria-label='Close expanded preview' onClick={()=>closeRef.current()}>×</button></div></div>
-  <div className='ld-focus-context'><span>{original?'ORIGINAL CERTIFICATE':file.kind==='folder'?'CAPABILITY NOTES':file.record.certificate?'VERIFIED CERTIFICATE':'ACADEMIC RECORD'}</span><span>{file.kind==='folder'?file.title:file.record.institution}</span>{original&&<button type='button' onClick={()=>setOriginal(false)}>← Document details</button>}</div>
+  <div className='ld-focus-context'><span>{original?'ORIGINAL CERTIFICATE':file.kind==='folder'?'CAPABILITY NOTES':file.record.certificate?'VERIFIED CERTIFICATE':'ACADEMIC RECORD'}</span><span>{file.kind==='folder'?file.title:file.record.institution}</span>{original&&<button type='button' onClick={()=>setOriginal(false)}>←︎ Document details</button>}</div>
   <div className='ld-focus-controls'>
-   {original&&<button type='button' aria-label='Return to document details' onClick={()=>setOriginal(false)}>←</button>}
+   {original&&<button type='button' aria-label='Return to document details' onClick={()=>setOriginal(false)}>←︎</button>}
    <button type='button' className='ld-focus-close' aria-label='Close expanded preview' onClick={()=>closeRef.current()}><span aria-hidden='true'>×</span></button>
   </div>
   <div className='ld-focus-content'>{original?<div className='ld-focus-original'><img src={file.record.certificate} alt={file.title+' original certificate'}/></div>:children({openOriginal:()=>setOriginal(true)})}</div>

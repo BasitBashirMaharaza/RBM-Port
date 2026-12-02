@@ -15,7 +15,7 @@ const shortCompany=(item,index)=>index===1?'NIELIT Srinagar':item.company;
 const notesFor=(item,index)=>chapterTitles[index].map((title,n)=>({title,caption:captions[index][n],text:index===0?item.points[[1,2,0][n]]:item.points[n]||workflowNotes[index].text,steps:n===2?workflowNotes[index]?.steps:undefined,tone:n,tags:item.tags.slice(0,2)})).concat({title:['Community care','Mentored practice','Digital strategy'][index],caption:['Everyday care workflows','Project internship','Measured engagement'][index],text:item.summary,steps:item.tags,tone:3});
 
 function Brand({item,index,frozen=false,onOpen}){
- const contents=<><span className='mj-brand-logo'><img src={logoFor(item,index)} alt={shortCompany(item,index)+' logo'} draggable='false' decoding='async'/><span className='mj-brand-sheen' aria-hidden='true'/></span><span className='mj-brand-copy'><strong>{shortCompany(item,index)}</strong><small>{item.location}</small></span></>;
+ const contents=<><span className='mj-brand-logo'><img src={logoFor(item,index)} alt={shortCompany(item,index)+' logo'} draggable='false' loading='eager' fetchPriority='high' decoding='async'/><span className='mj-brand-sheen' aria-hidden='true'/></span><span className='mj-brand-copy'><strong>{shortCompany(item,index)}</strong><small>{item.location}</small></span></>;
  return frozen?<div className='mj-brand' data-brand={index}>{contents}</div>:<button type='button' className='mj-brand' data-brand={index} onClick={event=>onOpen({item,index,note:{title:item.role,text:item.summary,steps:item.tags,overview:true},trigger:event.currentTarget,direct:event.detail===0})} aria-label={'Read about '+item.company}>{contents}</button>;
 }
 
@@ -40,7 +40,7 @@ function Paper({item,index,frozen,onOpen,reveal='enter'}){
    <svg className='mj-note-links' viewBox='0 0 300 300' preserveAspectRatio='none' fill='none' aria-hidden='true'><path d='M124 135C94 133 81 114 72 91M176 135c30-2 43-21 52-44M122 176c-30 3-44 24-50 44M178 176c30 3 44 24 50 44'/><circle cx='72' cy='91' r='2'/><circle cx='228' cy='91' r='2'/><circle cx='72' cy='220' r='2'/><circle cx='228' cy='220' r='2'/></svg>
    <Brand item={item} index={index} frozen={frozen} onOpen={onOpen}/>
    {notes.map((note,n)=>{
-    const content=<><i className={n===0?'mj-pin':n===2?'mj-paperclip':'mj-tape'} aria-hidden='true'/><strong>{note.title}</strong><small>{note.caption}</small><span className='mj-note-arrow' aria-hidden='true'>↗</span></>;
+    const content=<><i className={n===0?'mj-pin':n===2?'mj-paperclip':'mj-tape'} aria-hidden='true'/><strong>{note.title}</strong><small>{note.caption}</small><span className='mj-note-arrow' aria-hidden='true'><JournalArrow/></span></>;
     return <div key={note.title} className={'mj-note-seat mj-seat-'+n}>{frozen?<div className={'mj-note mj-tone-'+n}>{content}</div>:<button type='button' className={'mj-note mj-tone-'+n} onClick={event=>onOpen({item,index,note,trigger:event.currentTarget,direct:event.detail===0})} aria-label={'Read note: '+note.title} aria-haspopup='dialog'>{content}</button>}</div>;
    })}
   </div>
@@ -48,6 +48,7 @@ function Paper({item,index,frozen,onOpen,reveal='enter'}){
  </article>;
 }
 
+function JournalArrow(){return <svg className='mj-arrow-icon' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M5 19 19 5M6 5h13v13' stroke='currentColor' strokeWidth='1.65' strokeLinecap='round' strokeLinejoin='round'/></svg>}
 function EndingPage({Scene,Signature}){return <article className='mj-paper-content mj-laptop-finale'><span className='mj-small-heading'>A moment of perspective</span><h3 className='mj-ending-title'>Care. <em>Curiosity.</em> Possibility.</h3><Scene/><div className='mj-ending-signature journal-mobile-signature'><Signature/></div><footer className='mj-page-foot'><span>04 / 04</span><span>Kashmir, India</span></footer><span className='mj-page-corner' aria-hidden='true'/></article>}
 
 function NotePreview({selection,onClosed}){
@@ -81,7 +82,12 @@ export default function MobileExperienceJournal({items,BackCoverScene,EndingScen
  const root=useRef(null),book=useRef(null),leaf=useRef(null),pageRef=useRef(0),transition=useRef(null),animation=useRef(null),gesture=useRef(null),release=useRef(null),scrubFrame=useRef(0),completionTimer=useRef(0),suppressUntil=useRef(0),sound=useRef(null),reduce=useRef(matchMedia('(prefers-reduced-motion:reduce)').matches);
  const last=items.length+2;
  const warmed=useRef(false);
- useEffect(()=>{if(!visible||warmed.current)return;warmed.current=true;[...items.map(logoFor),'/journal/architectural-reference.png'].forEach(src=>{const image=new Image();image.decoding='async';image.fetchPriority='low';image.src=src;image.decode?.().catch(()=>{})})},[visible,items]);
+ useEffect(()=>{
+  if(warmed.current)return;warmed.current=true;
+  // These local assets warm while the visitor reads the earlier sections.
+  [...items.map(logoFor),'/portfolio_photo.webp','/journal/architectural-reference.png'].forEach(src=>{const image=new Image();image.decoding='async';image.fetchPriority=src.includes('architectural')?'low':'high';image.src=src;image.decode?.().catch(()=>{})});
+  ['500 18px Caveat','400 20px Newsreader'].forEach(font=>document.fonts?.load(font).catch(()=>{}));
+ },[items]);
  const play=kind=>{sound.current||=createJournalSound();sound.current.play(kind)};
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.05});observer.observe(root.current);const preference=matchMedia('(prefers-reduced-motion:reduce)'),change=()=>{reduce.current=preference.matches;if(preference.matches&&transition.current)finish(true)};const hidden=()=>{setDocumentVisible(!document.hidden);root.current?.toggleAttribute('data-hidden',document.hidden);if(document.hidden&&transition.current)finish(true)};preference.addEventListener('change',change);document.addEventListener('visibilitychange',hidden);return()=>{observer.disconnect();preference.removeEventListener('change',change);document.removeEventListener('visibilitychange',hidden);clearTimeout(completionTimer.current);cancelAnimationFrame(scrubFrame.current);animation.current?.cancel();sound.current?.dispose()};},[]);
  function finish(complete){const current=transition.current;if(!current)return;transition.current=null;clearTimeout(completionTimer.current);release.current=null;if(suppressUntil.current===Infinity)suppressUntil.current=performance.now()+200;setReveal(complete&&!reduce.current);pageRef.current=complete?current.to:current.from;setPage(pageRef.current);setTurn(null);gesture.current=null;}
@@ -125,7 +131,7 @@ export default function MobileExperienceJournal({items,BackCoverScene,EndingScen
   </div></div>
   <nav className='mj-navigation' aria-label='Experience pages' aria-live='polite'><span key={page} className='mj-page-label' data-instant={!reveal?true:undefined}>{page===0?'Cover':page===last?'Back cover':page===last-1?'Reflection':labels[page-1]}</span><span className='mj-page-divider' aria-hidden='true'/><span className='mj-page-count' aria-label={'Page '+(page+1)+' of '+(last+1)}>{String(page+1).padStart(2,'0')} / {String(last+1).padStart(2,'0')}</span></nav>
   <span id='mj-turn-instructions' className='sr-only'>Swipe left or right to turn pages, or use the left and right arrow keys.</span>
-  <div className='mj-open-slot'>{page===0&&!turn&&<button type='button' className='mj-open-journal' onClick={event=>navigate(1,{direct:event.detail===0})}><span className='mj-open-label'>Open journal <i aria-hidden='true'>↗</i></span></button>}</div>
+  <div className='mj-open-slot'>{page===0&&!turn&&<button type='button' className='mj-open-journal' onClick={event=>navigate(1,{direct:event.detail===0})}><span className='mj-open-label'>Open journal <i aria-hidden='true'><JournalArrow/></i></span></button>}</div>
   {selection&&<NotePreview selection={selection} onClosed={()=>setSelection(null)}/>}
  </div>;
 }

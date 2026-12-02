@@ -41,3 +41,22 @@ dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{height
  .compact-collection-counter{bottom:10px}
 }
 @media(max-height:480px){dialog.trek-collection,dialog.music-fan-dialog,dialog.movie-sphere-dialog{height:calc(100dvh - 24px)}}
+/* Trekking cards float directly above the portfolio, like the controller folder. */
+dialog.trek-collection{background:transparent;border:0;box-shadow:none;isolation:isolate}
+.trek-collection .trek-fan-stage{background:none}
+.trek-collection .trek-collection-intro{display:none}
+.trek-collection::backdrop{background:color-mix(in srgb,var(--bg) 20%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+
+.music-mobile-current{display:none}
+@media(max-width:700px){
+ dialog.music-fan-dialog,dialog.movie-sphere-dialog{background:transparent;border:0;box-shadow:none}
+ .music-fan-dialog .music-fan-aurora{display:none}
+ .music-fan-dialog::backdrop,.movie-sphere-dialog::backdrop{background:color-mix(in srgb,var(--bg) 20%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+ .music-fan-dialog .music-fan-intro,.movie-sphere-dialog .movie-sphere-intro{display:none}
+ .music-fan-dialog .music-mobile-current{display:block;position:absolute;left:12px;right:12px;bottom:34px;height:73px;z-index:206;pointer-events:none}
+ .music-fan-dialog .music-album .music-fan-note-0{display:none}
+ .music-fan-dialog .music-mobile-current .music-fan-note-0{position:static;transform:none;width:100%;max-width:100%;font-size:20px;line-height:1.1;text-shadow:0 1px 4px var(--bg)}
+ .music-fan-dialog .music-mobile-current svg{height:22px;width:30px}
+ .music-fan-dialog .music-mobile-current small{font-size:9px;color:var(--text);opacity:.85;margin-top:4px}
+ .music-fan-dialog .music-mobile-neighbours>span{font-size:17px;white-space:normal;text-shadow:0 1px 4px var(--bg)}
+}

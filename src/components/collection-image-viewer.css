@@ -1,0 +1,13 @@
+.collection-image-viewer{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;border:0;background:color-mix(in srgb,var(--bg) 96%,transparent);color:var(--text);isolation:isolate;outline:none}
+.collection-image-viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.collection-image-viewer::backdrop{background:var(--bg)}
+.collection-image-viewer:before{content:'';position:absolute;inset:-15%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 55%),radial-gradient(ellipse at 90% 90%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 50%);animation:collection-image-glow 18s ease-in-out infinite alternate}
+.collection-image-stage{display:grid;place-items:center;min-height:0;padding:52px 24px 12px}
+.collection-image-stage>img{display:block;max-width:100%;max-height:calc(100dvh - 100px);width:auto;height:auto;object-fit:contain;box-shadow:0 10px 38px #0002;transform-origin:center;cursor:default}
+.collection-image-close{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:2;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);font:300 26px/1 Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+.collection-image-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.collection-image-close:active{transform:scale(.96)}
+.collection-image-caption{display:block;text-align:center;padding:10px 24px max(18px,env(safe-area-inset-bottom));font:400 11px/1.5 'DM Mono',monospace;color:var(--muted)}
+.collection-image-viewer[data-paused='true']:before{animation-play-state:paused}
+@media(max-width:700px){.collection-image-stage{padding-inline:10px}.collection-image-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.collection-image-viewer:before{animation:none}}
+@keyframes collection-image-glow{to{transform:translate3d(3%,2%,0)}}

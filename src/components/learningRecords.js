@@ -1,7 +1,7 @@
 export const educationRecords=[
  {id:'gcet',institution:'GCET Kashmir',title:'Bachelor of Technology',subtitle:'Computer Science & Engineering',period:'2019 — 2024',label:'Academic degree',logo:'/logos/gcet-kashmir.jpg',description:'Government College of Engineering and Technology (GCET), Safapora Ganderbal, Jammu & Kashmir, India.',location:'Safapora · Ganderbal',tags:['Algorithms & DSA','Machine learning','DBMS','Software engineering','Operating systems']},
- {id:'michigan',institution:'University of Michigan',title:'Applied Machine Learning in Python',period:'Jun 2024',logo:'/logos/michigan.svg',description:'Applied algorithms, Scikit-Learn model creation, NumPy and Pandas preprocessing, and evaluation metrics.',certificate:'/certificates/michigan-applied-ml.png'},
- {id:'google',institution:'Google Digital Garage',title:'The Fundamentals of Digital Marketing',period:'Nov 2022',logo:'/logos/google.svg',description:'SEO practices, digital strategy, web analytics and search-performance optimization.',credential:'Credential ID: U33 RXC S8T',certificate:'/certificates/google-digital-marketing.jpg'},
+ {id:'michigan',institution:'University of Michigan',title:'Applied Machine Learning in Python',period:'Jun 2024',logo:'/logos/michigan.svg',description:'Applied algorithms, Scikit-Learn model creation, NumPy and Pandas preprocessing, and evaluation metrics.',topics:['Applied machine-learning algorithms','Scikit-Learn model creation','NumPy & Pandas preprocessing','Model evaluation metrics'],certificate:'/certificates/michigan-applied-ml.png'},
+ {id:'google',institution:'Google Digital Garage',title:'The Fundamentals of Digital Marketing',period:'Nov 2022',logo:'/logos/google.svg',description:'SEO practices, digital strategy, web analytics and search-performance optimization.',credential:'Credential ID: U33 RXC S8T',topics:['Search engine optimization','Digital strategy','Web analytics','Search-performance optimization'],certificate:'/certificates/google-digital-marketing.jpg'},
 ];
 
 // Short explanations of the existing capabilities; no extra credentials or claims.
@@ -34,4 +34,15 @@ export const academicNotes={
  'DBMS':'Relational data modelling, SQL queries and database principles such as keys, normalisation and transactions.',
  'Software engineering':'A structured approach to requirements, design, implementation, testing and maintaining software.',
  'Operating systems':'Core system concepts including processes, scheduling, memory management, file systems and concurrency.'
+};
+
+export const certificateTopicNotes={
+ 'Applied machine-learning algorithms':'Using patterns in data to build models for prediction and classification.',
+ 'Scikit-Learn model creation':'Preparing, training and comparing models with Python’s Scikit-Learn toolkit.',
+ 'NumPy & Pandas preprocessing':'Cleaning, organising and transforming data before it enters a model.',
+ 'Model evaluation metrics':'Checking prediction quality with metrics suited to the learning task.',
+ 'Search engine optimization':'Structuring content so people and search engines can find and understand it.',
+ 'Digital strategy':'Connecting online content and channels with clear goals and useful measures.',
+ 'Web analytics':'Reading website metrics to understand visits, engagement and performance.',
+ 'Search-performance optimization':'Using search signals to identify and improve content visibility.'
 };

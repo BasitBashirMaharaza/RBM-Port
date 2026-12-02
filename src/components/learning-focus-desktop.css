@@ -61,3 +61,20 @@
  }
  @media(prefers-reduced-motion:reduce){.ld-cinematic-window *{transition:none!important}}
 }
+@media(min-width:601px){.ld-cinematic-window .is-certificate>.ld-certificate-learning{grid-area:certificate;margin-top:0}}
+
+/* Content-sized focus folios: keep the document close to the window edges. */
+@media(min-width:601px){
+ .ld-cinematic-window .ld-file-document,.ld-cinematic-window .ld-file-document.is-certificate,.ld-cinematic-window .ld-capability-content{padding:26px 28px}
+ .ld-cinematic-window .ld-document-heading{gap:15px;padding-right:26px}
+ .ld-cinematic-window .ld-document-description{margin-top:14px}
+ .ld-cinematic-window .ld-certificate-actions{margin-top:14px;padding-top:12px;gap:0}
+ .ld-cinematic-window .ld-certificate-learning{margin-bottom:0}
+}
+@media(max-width:600px){
+ .ld-cinematic-window .ld-file-document,.ld-cinematic-window .ld-file-document.is-certificate,.ld-cinematic-window .ld-capability-content{padding:12px}
+ .ld-cinematic-window .ld-document-heading{margin-bottom:12px;padding-right:28px}
+ .ld-cinematic-window .ld-document-description{margin:10px 0}
+ .ld-cinematic-window .ld-certificate-learning{margin:12px 0}
+ .ld-cinematic-window .ld-certificate-actions{margin-top:12px;padding-top:10px;gap:0}
+}

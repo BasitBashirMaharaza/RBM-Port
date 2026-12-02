@@ -1,6 +1,7 @@
 import {memo,useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {beyondBooks} from './beyondCvData.js';
+import {warmCollections,warmBook,warmEntry} from './beyondMediaCache.js';
 import {createBeyondBookSound} from './beyondBookSound.js';
 import MoodCardPreview from './MoodCardPreview.jsx';
 import ScrollWheel from './ScrollWheel.jsx';
@@ -13,6 +14,8 @@ import './beyond-mood-board.css';
 import './beyond-space.css';
 import './ui/collection-compact.css';
 import './beyond-space-mobile.css';
+import NoteScene from './NoteScene.jsx';
+import './beyond-stationery.css';
 
 const notes=['Out in the open','The songs I return to','Stories worth keeping','A different kind of play','A little more of my world'];
 const coverFor=(entry)=>entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`;
@@ -46,16 +49,26 @@ function WorkspaceArrows({workspace,notes}){
     const title=root.querySelector('.space-title')?.getBoundingClientRect();
     const origin=root.getBoundingClientRect();
     if(!title)return;
+    const phone=matchMedia('(max-width:700px)').matches;
     const routes=[
      {index:0,side:1,top:true},
      {index:1,side:-1,top:true},
      {index:2,side:1,top:false},
-     {index:4,side:-1,top:false},
+     {index:3,side:-1,top:false},
     ].map(({index,side,top})=>{
      const note=notes.current[index];
      if(!note)return null;
      const left=origin.left+note.offsetLeft,topEdge=origin.top+note.offsetTop;
      const card={left,top:topEdge,right:left+note.offsetWidth,bottom:topEdge+note.offsetHeight,width:note.offsetWidth,height:note.offsetHeight};
+     if(phone){
+      const startX=(side===1?card.left+card.width*.18:card.right-card.width*.18)-origin.left;
+      const startY=(top?card.bottom+9:card.top-10)-origin.top;
+      const endX=(top?(side===1?title.left-10:title.right+10):(side===1?card.left+card.width*.58:card.right-card.width*.58))-origin.left;
+      const endY=(top?title.top+12:card.top-27)-origin.top;
+      const controlY=top?startY+24:startY-14;
+      const c2x=endX-side*17,c2y=endY+(top?-15:5),angle=Math.atan2(endY-c2y,endX-c2x),length=7;
+      return {line:`M${startX} ${startY} C${startX-side*8} ${controlY} ${c2x} ${c2y} ${endX} ${endY}`,head:`M${endX-length*Math.cos(angle-.48)} ${endY-length*Math.sin(angle-.48)} L${endX} ${endY} L${endX-length*Math.cos(angle+.48)} ${endY-length*Math.sin(angle+.48)}`};
+     }
      const endX=(side===1?title.left-15:title.right+15)-origin.left;
      const endY=(top?title.top+title.height*.27:title.bottom-18)-origin.top;
      const cardEdge=(side===1?card.right:card.left)-origin.left;
@@ -71,6 +84,7 @@ function WorkspaceArrows({workspace,notes}){
      const headB=[endX-length*Math.cos(angle+spread),endY-length*Math.sin(angle+spread)];
      return {line:`M${startX} ${startY} C${c1x} ${c1y} ${c2x} ${c2y} ${endX} ${endY}`,head:`M${headA[0]} ${headA[1]} L${endX} ${endY} L${headB[0]} ${headB[1]}`};
     }).filter(Boolean);
+    if(phone){const note=notes.current[4],x=note.offsetLeft+note.offsetWidth*.5,y=note.offsetTop-9;routes.push({line:`M${x-5} ${y}q-7-15 7-25`,head:`M${x-5} ${y-23}l7-2-1 8`})}
     setPaths(routes);
    });
   };
@@ -82,7 +96,7 @@ function WorkspaceArrows({workspace,notes}){
   measure();
   return()=>{observer.disconnect();cancelAnimationFrame(frame)};
  },[workspace,notes]);
- return <svg className="space-workspace-arrows" viewBox={`0 0 ${workspace.current?.clientWidth||1} ${workspace.current?.clientHeight||1}`} preserveAspectRatio="none" aria-hidden="true">{paths.map((path,index)=><g key={index} style={{'--arrow-delay':[1410,1470,1570,1610][index]+'ms'}}><path pathLength="1" d={path.line}/><path d={path.head}/></g>)}</svg>;
+ return <svg className="space-workspace-arrows" viewBox={`0 0 ${workspace.current?.clientWidth||1} ${workspace.current?.clientHeight||1}`} preserveAspectRatio="none" aria-hidden="true">{paths.map((path,index)=><g key={index} style={{'--arrow-delay':[1410,1470,1570,1610,1670][index]+'ms'}}><path pathLength="1" d={path.line}/><path d={path.head}/></g>)}</svg>;
 }
 
 function CollectionOverlay({book,index,onClose,onEntry}){
@@ -119,7 +133,8 @@ function CollectionOverlay({book,index,onClose,onEntry}){
 }
 
 export default memo(function BeyondCvSection(){
- const root=useRef(null),workspace=useRef(null),noteRefs=useRef([]),sound=useRef(null),[visible,setVisible]=useState(false),[collection,setCollection]=useState(null),[preview,setPreview]=useState(null),[trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(null),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(0);
+ const root=useRef(null),workspace=useRef(null),noteRefs=useRef([]),sound=useRef(null),[visible,setVisible]=useState(false),[pageVisible,setPageVisible]=useState(()=>!document.hidden),[collection,setCollection]=useState(null),[preview,setPreview]=useState(null),[trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(null),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(0);
+ useEffect(()=>{const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){warmCollections(beyondBooks);observer.disconnect()}},{rootMargin:'2200px 0px'});observer.observe(root.current);return()=>observer.disconnect()},[]);
  useEffect(()=>{const effects=createBeyondBookSound();sound.current=effects;return()=>{effects.dispose();sound.current=null}},[]);
  useEffect(()=>{
   const node=root.current,title=node.querySelector('.space-title');
@@ -127,15 +142,16 @@ export default memo(function BeyondCvSection(){
   const leave=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)setVisible(false)},{threshold:0});
   enter.observe(title);leave.observe(node);return()=>{enter.disconnect();leave.disconnect()};
  },[]);
- const openCollection=(index)=>{if(index===3)setGameIndex(null);sound.current?.unlock();sound.current?.play('select');setCollection(index)};
- const openEntry=(index,entryIndex,node)=>{if(index===0)setTrailIndex(entryIndex);if(index===3)setGameIndex(entryIndex);if(index===1)setMusicIndex(entryIndex);if(index===2)setMovieIndex(entryIndex);const entry=beyondBooks[index].entries[entryIndex];sound.current?.play('select');setPreview({collection:index,entry:entryIndex,src:entry.artwork?.['2000']||entry.artwork?.['640']||entry.poster||coverFor(entry),anchor:node.getBoundingClientRect().toJSON(),trigger:node});};
- return <section id="beyond-cv" ref={root} className={`space-cv${visible?' is-visible':''}`} aria-labelledby="beyond-cv-title">
+ useEffect(()=>{const change=()=>setPageVisible(!document.hidden);document.addEventListener('visibilitychange',change);return()=>document.removeEventListener('visibilitychange',change)},[]);
+ const openCollection=(index)=>{warmBook(beyondBooks[index]);if(index===3)setGameIndex(null);sound.current?.unlock();sound.current?.play('select');setCollection(index)};
+ const openEntry=(index,entryIndex,node)=>{if(index===0)setTrailIndex(entryIndex);if(index===3)setGameIndex(entryIndex);if(index===1)setMusicIndex(entryIndex);if(index===2)setMovieIndex(entryIndex);const entry=beyondBooks[index].entries[entryIndex];warmEntry(entry);sound.current?.play('select');setPreview({collection:index,entry:entryIndex,src:(matchMedia('(max-width:700px)').matches?entry.artwork?.['640']:entry.artwork?.['2000'])||entry.poster||coverFor(entry),anchor:node.getBoundingClientRect().toJSON(),trigger:node});};
+ return <section id="beyond-cv" ref={root} className={`space-cv${visible?' is-visible':''}`} aria-labelledby="beyond-cv-title" data-motion-paused={!pageVisible||collection!==null||!!preview?true:undefined}>
   <div className="space-grid" aria-hidden="true"/>
   <div className="space-workspace" ref={workspace}>
    <WorkspaceArrows workspace={workspace} notes={noteRefs}/>
    <div className="space-tools" aria-label="Collection shortcuts">{beyondBooks.map((book,index)=><button key={book.id} type="button" aria-label={`Explore ${book.title}`} aria-haspopup="dialog" aria-pressed={collection===index} onClick={()=>openCollection(index)}><CategoryIcon index={index}/><span className="space-tool-label" aria-hidden="true">{book.title}</span></button>)}</div>
    <div className="space-center-stage"><p className="space-overline"><span aria-hidden="true">↘︎</span> THE THINGS THAT NEVER FIT ON A CV</p><WrittenTitle/><p className="space-deck">A little look beyond the work: the places, music, stories and moments that stay with me.</p><button className="space-primary" type="button" onClick={()=>openCollection(0)}>EXPLORE MY WORLD <span aria-hidden="true">↗︎</span></button><span className="space-stage-caption">FIVE COLLECTIONS · COUNTLESS SMALL STORIES</span></div>
-   {beyondBooks.map((book,index)=><button className={`space-note space-note-${index+1}`} ref={node=>{noteRefs.current[index]=node}} type="button" key={book.id} onClick={()=>openCollection(index)} style={{'--note-color':book.color}} aria-label={`Open ${book.title} collection`}><span className="space-note-pin" aria-hidden="true"/><span className="space-note-content"><span className="space-note-glyph"><CategoryIcon index={index}/></span><span><strong>{book.title}</strong><small>{notes[index]}</small></span></span><svg className="space-mobile-note-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>)}
+   {beyondBooks.map((book,index)=><button className={`space-note space-note-${index+1}`} ref={node=>{noteRefs.current[index]=node}} type="button" key={book.id} onPointerDown={()=>warmBook(book)} onFocus={()=>warmBook(book)} onClick={()=>openCollection(index)} style={{'--note-color':book.color}} aria-label={`Open ${book.title} collection`}><NoteScene index={index}/><span className="space-note-pin" aria-hidden="true"/><span className="space-note-content"><span className="space-note-glyph"><CategoryIcon index={index}/></span><span><strong>{book.title}</strong><small>{notes[index]}</small></span></span><svg className="space-mobile-note-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>)}
    <div className="space-bottomline"><span>BASIT BASHIR / BEYOND THE CV</span><span>CLICK A NOTE TO EXPLORE <b aria-hidden="true">↗︎</b></span></div>
   </div>
   {collection===0?<TrekkingCarousel book={beyondBooks[0]} index={0} initialIndex={trailIndex} onIndexChange={setTrailIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[0]}/>:collection===1?<MusicFan book={beyondBooks[1]} initialIndex={musicIndex} onIndexChange={setMusicIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[1]}/>:collection===2?<MovieSphere book={beyondBooks[2]} initialIndex={movieIndex} onIndexChange={setMovieIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[2]}/>:collection===3?<TrekkingCarousel variant='gaming' book={beyondBooks[3]} index={3} initialIndex={gameIndex??0} initialExpanded={gameIndex!==null} onIndexChange={setGameIndex} onClose={()=>setCollection(null)} onEntry={openEntry} trigger={noteRefs.current[3]}/>:collection===4?<SocialStackCard book={beyondBooks[4]} onClose={()=>setCollection(null)} trigger={noteRefs.current[4]}/>:collection!==null&&<CollectionOverlay key={collection} book={beyondBooks[collection]} index={collection} onClose={()=>setCollection(null)} onEntry={openEntry}/>}

@@ -140,3 +140,72 @@
  .space-cv{height:auto;min-height:0}
  .space-cv .space-workspace{height:auto;min-height:0;align-content:start;padding-top:28px;padding-bottom:22px}
 }
+
+/* A floating phone controller folder, with direct game links instead of a second preview. */
+@media(max-width:700px){
+ dialog.game-folder-collection{background:transparent;border:0;box-shadow:none;isolation:isolate}
+ .game-folder-collection .trek-fan-stage{background:none}
+ .game-folder-collection .trek-collection-intro{display:none}
+ .game-folder-collection::backdrop{background:color-mix(in srgb,var(--bg) 20%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+ .game-folder-collection .trek-fan-card{background:linear-gradient(150deg,#344b3d,#253b2d 75%);border-color:#c1d0ac66}
+ .game-folder-collection .trek-fan-card>img:not(.game-card-atmosphere){mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+ .game-folder-collection .trek-card-gradient{background:linear-gradient(to bottom,transparent 25%,#21352938 55%,#20332485)}
+ .game-folder-collection .game-mobile-explore{display:grid;place-items:center;right:4px;bottom:48px;width:36px;height:36px;min-height:36px;padding:9px;border:0;background:transparent;color:#edf3df;text-decoration:none}
+ .game-mobile-explore svg{display:block;width:18px;height:18px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;animation:game-mobile-arrow-drift 2.8s ease-in-out infinite}
+ .game-mobile-explore:focus-visible{outline:1px solid currentColor;outline-offset:-3px;border-radius:50%}
+ @media(prefers-reduced-motion:reduce){.game-mobile-explore svg{animation:none}}
+}
+@keyframes game-mobile-arrow-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+
+/* Every detail card begins on its content; only the close action floats above it. */
+.mood-stage-preview[open]{display:flex;flex-direction:column;overflow-y:auto}
+.mood-stage-preview>header{position:absolute;inset:4px 4px auto auto;z-index:8;min-height:0;padding:0;border:0;background:transparent}
+.mood-stage-preview>header>button{width:30px;height:30px;font-size:19px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.mood-stage-preview .mood-card-preview-summary{display:grid;flex:none;grid-template-columns:minmax(100px,32%) minmax(0,1fr);gap:22px;padding:22px 20px 12px;align-items:center}
+.mood-stage-preview .mood-card-preview-art{height:auto;min-height:0;max-height:200px;aspect-ratio:1}
+.mood-stage-preview .mood-card-preview-summary>div:last-child{padding-right:16px}
+.mood-stage-preview .mood-card-preview-body{flex:none;margin:0 20px;padding:10px 0 5px;justify-content:flex-start}
+.mood-stage-preview>footer{flex:none;align-self:stretch;justify-content:flex-end;margin:0 20px 12px;padding:2px 0 0;border:0}
+.mood-stage-preview .mood-card-preview-art>.mood-art-fullscreen{position:absolute;inset:0;left:0;bottom:0;width:100%;height:100%;min-height:0;padding:0;display:block;border:0;border-radius:inherit;background:transparent;color:var(--text);z-index:4;cursor:zoom-in;touch-action:manipulation}
+.mood-art-fullscreen>svg{position:absolute;right:5px;top:5px;width:22px;height:22px;padding:3px;border:1px solid #ffffff40;border-radius:5px;background:#10181375;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.mood-stage-preview .mood-card-preview-art>button:not(.mood-art-fullscreen){z-index:6}
+.mood-art-fullscreen:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(hover:hover) and (pointer:fine){.mood-art-fullscreen:hover>svg{opacity:1}}
+@media(max-width:700px){
+ .mood-stage-preview[open]>header{min-height:0}
+ .mood-stage-preview .mood-card-preview-summary{padding:14px 14px 10px;gap:13px}
+ .mood-stage-preview .mood-card-preview-body{margin-inline:14px;padding:8px 0 4px}
+ .mood-stage-preview>footer{margin:0 14px 10px}
+ .mood-preview-music[open] .mood-card-preview-art>.mood-art-fullscreen{inset:0;width:100%;height:100%;padding:0;min-height:0;background:transparent;border:0}
+}
+
+/* The floating game folder and direct store links now apply to every screen. */
+dialog.game-folder-collection{background:transparent;border:0;box-shadow:none;isolation:isolate}
+.game-folder-collection .trek-fan-stage{background:none}
+.game-folder-collection .trek-collection-intro{display:none}
+.game-folder-collection::backdrop{background:color-mix(in srgb,var(--bg) 20%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.game-folder-collection .trek-fan-card{background:linear-gradient(150deg,#344b3d,#253b2d 75%);border-color:#c1d0ac66}
+.game-folder-collection .trek-fan-card>.game-card-atmosphere{display:none}
+.game-folder-collection .trek-fan-card>img:not(.game-card-atmosphere){inset:0 0 auto;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;object-position:center top;padding:0;mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+.game-folder-collection .trek-card-gradient{background:linear-gradient(to bottom,transparent 25%,#21352938 55%,#20332485)}
+.game-folder-collection .game-mobile-explore{display:grid;place-items:center;position:absolute;right:6px;bottom:54px;z-index:5;width:40px;height:40px;min-height:40px;padding:9px;border:0;background:transparent;color:#edf3df;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.game-mobile-explore svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;animation:game-mobile-arrow-drift 2.8s ease-in-out infinite}
+.game-mobile-explore:focus-visible{outline:1px solid currentColor;outline-offset:-3px;border-radius:50%}
+@media(min-width:701px){.game-folder-collection .trek-card-caption{right:44px}.game-folder-collection .trek-card-caption strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.game-mobile-explore svg{animation:none}}
+@media(min-width:701px){
+ .game-folder-collection .game-mobile-explore{bottom:92px}
+ .game-folder-collection .trek-card-caption{top:49%;bottom:auto}
+}
+
+/* Desktop game copy ends above the flap, regardless of title length. */
+@media(min-width:701px){
+ .game-folder-collection .trek-card-caption{top:auto;bottom:106px;left:14px;right:44px}
+ .game-folder-collection .trek-card-caption strong{font-size:16px;line-height:1.17;letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:balance}
+ .game-folder-collection .trek-card-caption em{font-size:10px;line-height:1.3;margin-top:5px}
+ .game-folder-collection .game-mobile-explore{bottom:100px;right:5px}
+}
+
+/* Keep overflow accessible without a permanent scrollbar on the collection cards. */
+:is(.mood-card-preview,.trek-collection,.music-fan-dialog,.movie-sphere-dialog,.space-collection,.collection-image-viewer){scrollbar-width:none;-ms-overflow-style:none}
+:is(.mood-card-preview,.trek-collection,.music-fan-dialog,.movie-sphere-dialog,.space-collection,.collection-image-viewer)::-webkit-scrollbar{display:none;width:0;height:0}

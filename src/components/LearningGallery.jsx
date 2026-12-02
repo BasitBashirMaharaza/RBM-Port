@@ -20,6 +20,6 @@ export default function LearningGallery(props){
   </div>
   <div className='ld-section-header' inert={keyboardView||keyboardReturning}><span>EDUCATION & CAPABILITIES</span><div><span>A desktop of things learned.</span><button type='button' className='ld-replay-intro' onClick={()=>{setReady(false);setScreen(null);setCycle(value=>value+1)}} aria-label='Replay computer opening'>↺ <span>Replay opening</span></button></div></div>
   <p className='ld-section-hint'><span className='ld-mouse-hint'>Click a file · Click a key for the keyboard view</span><span className='ld-touch-hint'>Tap a file or a keyboard key</span></p>
-  {keyboardView&&<button type='button' className='ld-keyboard-return' onClick={()=>{root.current.querySelector('.lg-computer-canvas canvas')?.focus({preventScroll:true});setKeyboardReturning(true);setKeyboardView(false)}}>← Back to computer</button>}
+  {keyboardView&&<button type='button' className='ld-keyboard-return' onClick={()=>{root.current.querySelector('.lg-computer-canvas canvas')?.focus({preventScroll:true});setKeyboardReturning(true);setKeyboardView(false)}}>←︎ Back to computer</button>}
  </section>;
 }
