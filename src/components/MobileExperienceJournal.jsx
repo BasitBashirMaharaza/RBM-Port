@@ -4,15 +4,17 @@ import {createJournalSound} from './journalSound.js';
 import {lockDialogScroll} from './dialogScrollLock.js';
 import './mobile-experience-journal.css';
 import './mobile-journal-centered.css';
+import './mobile-journal-icons.css';
 
 const duration=400;
 const labels=['Care','Data','Growth'];
 const chapterTitles=[['Pharmacy billing & POS','Inventory & reconciliation','Batch & expiry workflows'],['Python & data exploration','Models & evaluation','From data to decisions'],['Search visibility','Campaign signals','Visibility, measured']];
+const compactLabels=[['Billing','Inventory','Expiry','Care'],['Python','Models','Insights','Practice'],['Search','Signals','Metrics','Strategy']];
 const captions=[['Marg ERP 9+','Accurate digital records','Stock, handled with care'],['Explore, cleanse, understand','Scikit-Learn · NumPy · Pandas','A practical modelling workflow'],['SEO & organic reach','Web analytics','Connect the signals']];
 const workflowNotes=[null,{title:'From raw data to evaluated models',text:'Python pipelines. Model benchmarking. Mentor-guided problem solving.',steps:['Explore & cleanse','Engineer features','Model & evaluate']},{title:'Visibility, measured',text:'SEO and multi-channel web analytics, connected through performance measurement.',steps:['Search visibility','Organic reach','Campaign signals']}];
 const logoFor=(item,index)=>index===0?'/logos/dar-pharma.png':item.logo;
 const shortCompany=(item,index)=>index===1?'NIELIT Srinagar':item.company;
-const notesFor=(item,index)=>chapterTitles[index].map((title,n)=>({title,caption:captions[index][n],text:index===0?item.points[[1,2,0][n]]:item.points[n]||workflowNotes[index].text,steps:n===2?workflowNotes[index]?.steps:undefined,tone:n,tags:item.tags.slice(0,2)})).concat({title:['Community care','Mentored practice','Digital strategy'][index],caption:['Everyday care workflows','Project internship','Measured engagement'][index],text:item.summary,steps:item.tags,tone:3});
+const notesFor=(item,index)=>chapterTitles[index].map((title,n)=>({title,short:compactLabels[index][n],caption:captions[index][n],text:index===0?item.points[[1,2,0][n]]:item.points[n]||workflowNotes[index].text,steps:n===2?workflowNotes[index]?.steps:undefined,tone:n,tags:item.tags.slice(0,2)})).concat({short:compactLabels[index][3],title:['Community care','Mentored practice','Digital strategy'][index],caption:['Everyday care workflows','Project internship','Measured engagement'][index],text:item.summary,steps:item.tags,tone:3});
 
 function Brand({item,index,frozen=false,onOpen}){
  const contents=<><span className='mj-brand-logo'><img src={logoFor(item,index)} alt={shortCompany(item,index)+' logo'} draggable='false' loading='eager' fetchPriority='high' decoding='async'/><span className='mj-brand-sheen' aria-hidden='true'/></span><span className='mj-brand-copy'><strong>{shortCompany(item,index)}</strong><small>{item.location}</small></span></>;
@@ -34,18 +36,27 @@ function Cover({back=false,frozen=false,onOpen}){
 
 function Paper({item,index,frozen,onOpen,reveal='enter'}){
  const notes=notesFor(item,index);
- return <article className='mj-paper-content mj-centered-paper' data-reveal={reveal}>
+ return <article className='mj-paper-content mj-centered-paper mj-icon-paper' data-reveal={reveal}>
   <header className='mj-chapter-heading'><h3>{item.label}</h3><span>{item.period} · {item.location.replace(' · India','')}</span></header>
   <div className='mj-composition'>
    <svg className='mj-note-links' viewBox='0 0 300 300' preserveAspectRatio='none' fill='none' aria-hidden='true'><path d='M124 135C94 133 81 114 72 91M176 135c30-2 43-21 52-44M122 176c-30 3-44 24-50 44M178 176c30 3 44 24 50 44'/><circle cx='72' cy='91' r='2'/><circle cx='228' cy='91' r='2'/><circle cx='72' cy='220' r='2'/><circle cx='228' cy='220' r='2'/></svg>
    <Brand item={item} index={index} frozen={frozen} onOpen={onOpen}/>
    {notes.map((note,n)=>{
-    const content=<><i className={n===0?'mj-pin':n===2?'mj-paperclip':'mj-tape'} aria-hidden='true'/><strong>{note.title}</strong><small>{note.caption}</small><span className='mj-note-arrow' aria-hidden='true'><JournalArrow/></span></>;
+    const content=<><i className={n===0?'mj-pin':n===2?'mj-paperclip':'mj-tape'} aria-hidden='true'/><span className='mj-note-symbol' aria-hidden='true'><NoteSymbol chapter={index} index={n}/></span><strong className='mj-note-short'>{note.short}</strong><span className='mj-note-arrow' aria-hidden='true'><JournalArrow/></span></>;
     return <div key={note.title} className={'mj-note-seat mj-seat-'+n}>{frozen?<div className={'mj-note mj-tone-'+n}>{content}</div>:<button type='button' className={'mj-note mj-tone-'+n} onClick={event=>onOpen({item,index,note,trigger:event.currentTarget,direct:event.detail===0})} aria-label={'Read note: '+note.title} aria-haspopup='dialog'>{content}</button>}</div>;
    })}
   </div>
   <footer className='mj-page-foot'><span>{String(index+1).padStart(2,'0')} / 04</span><span>{index===0?'The work behind the systems.':index===1?'Curiosity, put to work.':'Learn. Measure. Improve.'}</span></footer><span className='mj-page-corner' aria-hidden='true'/>
  </article>;
+}
+
+function NoteSymbol({chapter,index}){
+ const paths=[
+  [<><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M12 6v4m-2-2h4M9 13h6m-6 3h4"/></>,<><path d="m8 9 4-2 4 2-4 2-4-2Zm0 0v5l4 2 4-2V9m-4 2v5"/><path d="M4 10a8 8 0 0 1 14-5m0 0V2m0 3h-3M20 14a8 8 0 0 1-14 5m0 0v3m0-3h3"/></>,<><rect x="3" y="5" width="13" height="13" rx="2"/><path d="M7 3v4m5-4v4M3 10h13"/><circle cx="17" cy="17" r="5"/><path d="M17 14v3l2 1M7 13h2"/></>,<><path d="M12 12C3 7 6 1 10 4l2 2 2-2c4-3 7 3-2 8ZM3 17l5-3 5 1c2 0 2 3 0 3h-3m3 0 5-4c2-2 4 0 2 2l-7 6-6-2-4 1"/></>],
+  [<><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-3-14-2 16"/></>,<><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3m4 0 3-3M7 18l3-4m4 0 3 4"/></>,<><path d="M4 3v17h17M7 15l4-5 4 2 5-7"/><path d="M17 5h3v3"/></>,<><path d="m2 8 10-5 10 5-10 5L2 8Zm4 3v6c4 3 8 3 12 0v-6m4-3v8"/></>],
+  [<><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></>,<><path d="M4 20V10h4v10m3 0V4h4v16m3 0v-7h4v7M2 20h21"/></>,<><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6-6 2Z"/></>,<><path d="M3 10h5l11-5v14L8 14H3v-4Zm5 4 2 7H6l-2-7m18-6v8"/></>]
+ ];
+ return <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.35' strokeLinecap='round' strokeLinejoin='round' focusable='false'>{paths[chapter][index]}</svg>;
 }
 
 function JournalArrow(){return <svg className='mj-arrow-icon' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M5 19 19 5M6 5h13v13' stroke='currentColor' strokeWidth='1.65' strokeLinecap='round' strokeLinejoin='round'/></svg>}
