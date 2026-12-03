@@ -1,0 +1,117 @@
+@font-face{font-family:Chewy;src:url('/fonts/beyond-chewy-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Patrick Hand';src:url('/fonts/beyond-patrick-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:BeyondChewy;src:url('/fonts/beyond-chewy-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:BeyondCaveat;src:url('/fonts/beyond-caveat-latin.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:BeyondPatrick;src:url('/fonts/beyond-patrick-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+/* Live, compact collections share the portfolio atmosphere. */
+.space-cv.direct-cv{height:auto;min-height:0;overflow:clip;background:transparent}
+.direct-cv .space-grid{opacity:.3;background-size:36px 36px;mask-image:radial-gradient(ellipse,#0008,transparent 80%)}
+.direct-cv .direct-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,1.16fr) minmax(0,1fr);grid-template-rows:minmax(270px,1fr) minmax(270px,1fr);align-items:center;column-gap:clamp(24px,3.5vw,60px);row-gap:22px;width:min(1540px,100%);height:max(780px,100svh);min-height:0;margin:auto;padding:66px clamp(28px,4vw,64px) 68px}
+.direct-cv .space-center-stage{position:relative;grid-column:2;grid-row:1/3;align-self:start;left:auto;top:auto;transform:none;translate:none;width:100%;padding:86px 0 0;z-index:2}
+.direct-cv .space-overline{font-size:clamp(7px,.7vw,10px);letter-spacing:.08em;line-height:1.5;margin:0 0 24px;max-width:100%;white-space:normal}
+.direct-cv .space-title{position:relative;display:block;width:max-content;max-width:100%;padding:0 0 27px;font:500 clamp(64px,6.2vw,97px)/.95 BeyondChewy,Chewy,Manrope,sans-serif;letter-spacing:0;text-align:center;rotate:0deg}
+.direct-cv .space-title-word:first-child{display:block}.direct-cv .space-title-word:nth-child(2),.direct-cv .space-title-word:nth-child(3){display:inline-block;font-size:.84em;line-height:1.12}
+.direct-cv .space-word-space{width:.14em}.direct-cv .space-title-word:first-child .space-word-space{display:none}
+.direct-cv .space-mobile-ink{display:block;position:absolute;bottom:0;left:7%;width:86%;height:22px;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.direct-cv .space-mobile-rays{display:block;position:absolute;right:-22px;top:0;width:25px;height:25px;stroke:var(--accent);stroke-width:3;stroke-linecap:round;transform:rotate(5deg);opacity:1}
+.direct-cv .space-deck{font:400 clamp(16px,1.25vw,20px)/1.4 BeyondPatrick,'Patrick Hand',sans-serif;margin:16px 0 0;max-width:340px;color:var(--text)}
+.direct-collection{position:relative;min-width:0;width:100%;max-width:360px;justify-self:center;align-self:center;margin:0;z-index:1}
+.direct-trails{grid-column:1;grid-row:1}.direct-music{grid-column:3;grid-row:1}.direct-cinema{grid-column:1;grid-row:2}.direct-games{grid-column:3;grid-row:2}.direct-social{grid-column:2;grid-row:2;align-self:end;max-width:210px;margin-bottom:7px}
+.direct-collection-heading{display:flex;align-items:center;flex-direction:column;gap:7px;position:relative;z-index:2;margin:0 0 6px;text-align:center}
+.direct-collection-heading>span{display:flex;align-items:center;justify-content:center;gap:9px;font:500 8px/1 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted)}
+.direct-collection-heading>span:before,.direct-collection-heading>span:after{content:'';width:17px;height:1px;background:var(--accent)}
+.direct-collection-heading h3{margin:0;font:600 clamp(21px,1.7vw,27px)/1.1 BeyondCaveat,Caveat,'Patrick Hand',cursive;color:var(--text)}
+.direct-collection-heading h3>button{border:0;background:transparent;color:inherit;font:inherit;padding:4px 6px;cursor:pointer;touch-action:manipulation;letter-spacing:0}
+.direct-collection-heading h3>button:focus-visible{outline:1px solid var(--accent);outline-offset:3px;border-radius:4px}
+.direct-scene{position:relative;width:100%;height:230px;min-width:0;isolation:isolate}
+.direct-social .direct-scene{height:160px}.direct-social .direct-collection-heading{margin-bottom:8px}.direct-social .direct-collection-heading>span{display:none}
+.direct-social-handle{font:500 15px/1.2 Caveat,cursive;text-align:center;color:var(--muted);margin:5px 0 0}
+.direct-cv .space-bottomline{position:absolute;inset:auto 40px 20px;font:500 7px/1.4 'DM Mono',monospace;letter-spacing:.1em;opacity:1}
+/* The embedded views own no dialog, backdrop or decorative panel. */
+.direct-cv .collection-inline{position:relative;inset:auto;display:block;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;color:var(--text);outline:none}
+.direct-cv .collection-inline>.trek-collection-head,.direct-cv .collection-inline>.trek-collection-intro,.direct-cv .collection-inline>.music-fan-head,.direct-cv .collection-inline>.music-fan-intro,.direct-cv .collection-inline>.movie-sphere-head,.direct-cv .collection-inline>.movie-sphere-intro,.direct-cv .collection-inline>.social-stack-head,.direct-cv .music-fan-aurora,.direct-cv .collection-inline>.music-mobile-neighbours,.direct-cv .collection-inline>.music-mobile-current{display:none!important}
+.direct-cv .collection-inline .compact-collection-counter{right:50%;bottom:0;transform:translateX(50%);height:18px;min-width:52px;font-size:7px;z-index:120}
+.direct-cv .collection-inline .trek-fan-stage,.direct-cv .collection-inline .music-fan-stage{position:absolute;inset:0 0 18px;overflow:visible;background:transparent}
+.direct-cv .collection-inline .trek-fan-card{top:48%;border-radius:9px;box-shadow:0 8px 16px #0003}
+.direct-cv .collection-inline .trek-card-badge{display:none}.direct-cv .collection-inline .trek-card-caption{left:9px;right:6px;bottom:12px;top:auto}.direct-cv .collection-inline .trek-card-caption strong{font:600 14px/1.1 BeyondPatrick,'Patrick Hand',sans-serif;letter-spacing:0}.direct-cv .collection-inline .trek-card-caption em,.direct-cv .collection-inline .trek-film-cue{display:none}
+.direct-cv .collection-inline .music-album{top:45%}.direct-cv .collection-inline .music-album-frame{padding:0;border-radius:9px;box-shadow:0 8px 18px #0003}.direct-cv .collection-inline .music-album-frame>img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.direct-cv .collection-inline .music-fan-note{display:flex;font-size:15px;line-height:1.1}.direct-cv .collection-inline .music-fan-note-0{width:240px;max-width:170%;padding-top:3px}.direct-cv .collection-inline .music-fan-note small{font-size:6px;margin-top:4px;max-width:200px}.direct-cv .collection-inline .music-fan-note svg{width:27px;height:22px}.direct-cv .collection-inline .music-fan-note--1,.direct-cv .collection-inline .music-fan-note-1{font-size:12px;padding-bottom:4px}
+.direct-cv .collection-inline .movie-sphere-stage{inset:0 0 18px;overflow:hidden;contain:layout paint;background:none}
+.direct-cv .collection-inline .movie-sphere-card{border-radius:2px;box-shadow:0 3px 6px #0003}
+.direct-cv .collection-inline .game-folder-back{left:9%;top:49%;width:82%;height:39%;border-radius:14px}
+.direct-cv .collection-inline .game-controller-panel{left:7%;top:49%;width:86%;height:39%;border-radius:15px;box-shadow:inset 2px 2px 3px #e1edc373,inset -2px -3px 4px #17241588,0 8px 15px #0003}
+.direct-cv .collection-inline .game-controller-panel.is-expanded{transform:translateY(3px) rotateX(25deg)}
+.direct-cv .game-folder-collection.collection-inline .trek-fan-card{top:35%;border-radius:7px}
+.direct-cv .game-folder-collection.collection-inline .trek-card-caption{top:47%;bottom:auto;left:8px;right:22px}.direct-cv .game-folder-collection.collection-inline .trek-card-caption strong{font:600 11px/1.12 Manrope,sans-serif;overflow-wrap:normal;text-wrap:balance}
+.direct-cv .game-folder-collection.collection-inline .game-mobile-explore{top:45%;bottom:auto;right:3px;width:20px;height:22px}.direct-cv .game-mobile-explore svg{width:13px;height:13px}
+.direct-cv .collection-inline .game-folder-status{font-size:4px}.direct-cv .collection-inline .game-face-buttons i{font-size:10px}.direct-cv .collection-inline .game-system-buttons i{font-size:7px}.direct-cv .collection-inline .game-stick{border-width:3px}.direct-cv .collection-inline .game-dpad i{font-size:8px}
+.direct-cv .collection-inline .social-stack-scene{inset:0;display:grid;grid-template-rows:minmax(0,1fr) 16px;align-items:center;justify-items:center}
+.direct-cv .collection-inline .social-stack-card{width:142px;aspect-ratio:1;border-radius:18px;box-shadow:0 8px 18px #0002}
+.direct-cv .collection-inline .social-stack-toggle>span{font-size:16px}.direct-cv .collection-inline .social-stack-sheet{border-radius:11px 15px 95% 0}.direct-cv .collection-inline .social-stack-sheet svg{width:17px;height:17px;right:8px;top:7px}
+.direct-cv .collection-inline .social-stack-caption{font-size:8px;line-height:1.2;min-height:14px}.direct-cv .collection-inline .social-stack-caption>strong{font-size:8px}.direct-cv .collection-inline .social-stack-caption>span{display:none}
+/* The existing cinematic movie modal also floats on the portfolio now. */
+dialog.movie-sphere-dialog{border:0;background:transparent;box-shadow:none}
+dialog.movie-sphere-dialog::backdrop{background:color-mix(in srgb,var(--bg) 20%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+@media(min-width:701px) and (max-width:1099px){
+ .direct-cv .direct-workspace{padding-inline:24px;column-gap:18px;grid-template-columns:minmax(0,1fr) minmax(250px,1.1fr) minmax(0,1fr)}
+ .direct-cv .space-title{font-size:65px}.direct-cv .space-overline{font-size:7px}.direct-cv .space-deck{font-size:17px}.direct-collection-heading h3{font-size:22px}.direct-scene{height:210px}
+}
+@media(max-width:700px){
+ .space-cv.direct-cv{height:auto;min-height:0;overflow:clip}
+ .direct-cv .direct-workspace{width:100%;height:auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;align-content:start;column-gap:12px;row-gap:21px;padding:36px 16px 22px}
+ .direct-trails{grid-column:1;grid-row:1}.direct-music{grid-column:2;grid-row:1}.direct-cinema{grid-column:1;grid-row:3}.direct-games{grid-column:2;grid-row:3}
+ .direct-cv .space-center-stage{grid-column:1/-1;grid-row:2;width:100%;padding:2px 12px 0;align-self:center}
+ .direct-cv .space-overline{font-size:6px;margin:0 0 12px;white-space:nowrap;letter-spacing:.04em}
+ .direct-cv .space-title{font-size:clamp(57px,15vw,76px);padding-bottom:20px}
+ .direct-cv .space-title-word:nth-child(2),.direct-cv .space-title-word:nth-child(3){font-size:.83em}
+ .direct-cv .space-mobile-ink{height:16px;left:5%;width:90%;stroke-width:3}.direct-cv .space-mobile-rays{right:-20px;top:-1px;width:20px;height:20px;transform:rotate(5deg)}
+ .direct-cv .space-deck{max-width:290px;font-size:15px;margin-top:12px;line-height:1.35}
+ .direct-collection{width:100%;max-width:none;align-self:start}.direct-collection-heading{gap:5px;margin-bottom:3px;min-height:39px}.direct-collection-heading>span{font-size:6px;gap:6px}.direct-collection-heading>span:before,.direct-collection-heading>span:after{width:12px}.direct-collection-heading h3{font-size:19px;line-height:1.05}.direct-collection-heading h3>button{padding:2px;max-width:150px}
+ .direct-scene{height:170px}.direct-cv .collection-inline .trek-fan-card{border-radius:6px}.direct-cv .collection-inline .trek-card-caption strong{font-size:10px}.direct-cv .collection-inline .trek-card-caption{left:6px;bottom:8px}
+ .direct-cv .collection-inline .music-fan-note{font-size:12px}.direct-cv .collection-inline .music-fan-note-0{width:170px;max-width:190%}.direct-cv .collection-inline .music-fan-note small{font-size:5px;line-height:1.3;max-width:160px}.direct-cv .collection-inline .music-fan-note svg{height:15px;width:20px}.direct-cv .collection-inline .music-fan-note--1,.direct-cv .collection-inline .music-fan-note-1{font-size:8px;max-width:80px;white-space:normal}.direct-cv .collection-inline .music-fan-note--1>span,.direct-cv .collection-inline .music-fan-note-1>span{white-space:normal}
+ .direct-cv .collection-inline .compact-collection-counter{font-size:6px;bottom:-2px}
+ .direct-cv .collection-inline .game-folder-back{top:51%;height:35%;border-radius:9px}.direct-cv .collection-inline .game-controller-panel{top:51%;height:35%;border-radius:10px}
+ .direct-cv .game-folder-collection.collection-inline .trek-fan-card{top:36%}.direct-cv .game-folder-collection.collection-inline .trek-card-caption{top:44%;left:6px;right:18px}.direct-cv .game-folder-collection.collection-inline .trek-card-caption strong{font-size:8px}.direct-cv .game-folder-collection.collection-inline .game-mobile-explore{top:43%;width:17px;height:17px;right:0}.direct-cv .game-mobile-explore svg{width:11px;height:11px}
+ .direct-cv .collection-inline .game-face-buttons i{font-size:6px}.direct-cv .collection-inline .game-system-buttons i{font-size:5px}.direct-cv .collection-inline .game-dpad i{font-size:5px}.direct-cv .collection-inline .game-folder-status{font-size:3px}.direct-cv .collection-inline .game-stick{border-width:2px}
+ .direct-social{grid-column:1/-1;grid-row:4;max-width:210px;align-self:center;justify-self:center;margin:0}.direct-social .direct-scene{height:144px}.direct-social .direct-collection-heading{min-height:0;margin-bottom:7px}.direct-cv .collection-inline .social-stack-card{width:130px}.direct-social-handle{font-size:13px;margin:2px 0 0}
+ .direct-cv .space-bottomline{grid-column:1/-1;grid-row:5;position:static;inset:auto;width:100%;font-size:5px;letter-spacing:.02em;align-self:end;margin:0}
+}
+@media(max-width:360px){.direct-cv .direct-workspace{padding-inline:12px;column-gap:8px;row-gap:17px}.direct-scene{height:155px}.direct-collection-heading h3{font-size:17px}.direct-cv .space-deck{font-size:14px}.direct-cv .space-title{font-size:57px}.direct-cv .space-overline{font-size:5px}}
+/* Title, supporting copy, then collections: one calm entrance per visit. */
+@media(prefers-reduced-motion:no-preference){
+ .direct-cv .direct-collection{opacity:0;transform:translateY(10px);transition:opacity 420ms ease-out,transform 420ms cubic-bezier(.23,1,.32,1)}
+ .direct-cv.is-visible .direct-collection{opacity:1;transform:none;transition-delay:calc(780ms + var(--collection-order)*70ms)}
+ .direct-cv .space-mobile-ink path{stroke-dasharray:1;stroke-dashoffset:1}.direct-cv.is-visible .space-mobile-ink path{animation:space-mobile-underline 340ms 420ms cubic-bezier(.23,1,.32,1) both}
+}
+.direct-cv:has(:focus-visible) .direct-collection{opacity:1;transform:none;transition:none}
+@media(prefers-reduced-motion:reduce){.direct-cv .direct-collection,.direct-cv .space-overline,.direct-cv .space-deck{opacity:1;transform:none;translate:none;transition:none}.direct-cv .space-title-word,.direct-cv .space-mobile-ink path,.direct-cv .space-mobile-rays{animation:none!important;opacity:1;stroke-dashoffset:0}.direct-cv .music-fan-note *{animation:none!important}}
+
+.direct-cv .direct-scene{overflow:clip;contain:layout paint}
+.direct-cv .space-title-word:nth-child(2)>.space-word-space{display:inline-block;width:.2em}
+.direct-cv .collection-inline .music-fan-note--1,.direct-cv .collection-inline .music-fan-note-1{max-width:100px;white-space:normal}
+@media(max-width:700px){.direct-cv .collection-inline .music-fan-note--1,.direct-cv .collection-inline .music-fan-note-1{max-width:60px}.direct-cv .space-title-word:nth-child(2)>.space-word-space{width:.18em}}
+
+@media(min-width:701px){
+ .direct-cv .space-center-stage{align-self:center;padding-top:0;justify-self:center}
+}
+@media(min-width:701px) and (max-height:850px){
+ .direct-cv .space-center-stage{transform:translateY(-34px)}
+}
+
+@media(min-width:701px){.direct-cv .direct-social{margin-bottom:-16px}}
+
+/* Local colour gently fades into the portfolio's shared ambient background. */
+.direct-cv:before{opacity:.65;mask-image:linear-gradient(to bottom,transparent,#000 150px,#000 calc(100% - 150px),transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 150px,#000 calc(100% - 150px),transparent)}
+
+.direct-cv :is(.space-title,.direct-collection-heading h3,.space-deck){text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;filter:none;text-shadow:none}
+.direct-cv .collection-inline .music-album.is-receded .music-album-frame{filter:none}
+.direct-cv .collection-inline .music-fan-note small{font-size:7px}
+@media(max-width:700px){.direct-cv .collection-inline .music-fan-note small{font-size:6px}}
+
+@media(min-width:701px){.direct-cv .space-center-stage{transform:translateY(-28px)}}
+@media(min-width:701px) and (max-height:850px){.direct-cv .space-center-stage{transform:translateY(-62px)}}
+.direct-cinema .direct-collection-heading,.direct-games .direct-collection-heading{min-height:48px;justify-content:flex-start}
+.direct-cinema .direct-collection-heading h3,.direct-games .direct-collection-heading h3{font-family:BeyondCaveat,Caveat,cursive;font-weight:600;line-height:1.15}
+@media(max-width:700px){.direct-cinema .direct-collection-heading,.direct-games .direct-collection-heading{min-height:40px}}
+
+.direct-cv .music-fan-note,.direct-cv .direct-social-handle{font-family:BeyondCaveat,Caveat,cursive}

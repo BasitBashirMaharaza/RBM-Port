@@ -209,3 +209,9 @@ dialog.game-folder-collection{background:transparent;border:0;box-shadow:none;is
 /* Keep overflow accessible without a permanent scrollbar on the collection cards. */
 :is(.mood-card-preview,.trek-collection,.music-fan-dialog,.movie-sphere-dialog,.space-collection,.collection-image-viewer){scrollbar-width:none;-ms-overflow-style:none}
 :is(.mood-card-preview,.trek-collection,.music-fan-dialog,.movie-sphere-dialog,.space-collection,.collection-image-viewer)::-webkit-scrollbar{display:none;width:0;height:0}
+/* PC collections float above the portfolio, retaining their existing controls. */
+@media(min-width:701px){
+ dialog.music-fan-dialog,dialog.trek-collection.game-folder-collection{background:transparent;border:0;box-shadow:none}
+ .music-fan-dialog .music-fan-aurora{display:none}
+ .music-fan-dialog::backdrop,.trek-collection.game-folder-collection::backdrop{background:color-mix(in srgb,var(--bg) 20%,transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+}

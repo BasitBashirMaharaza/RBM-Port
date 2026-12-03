@@ -299,6 +299,8 @@ export interface ContributionSkylineProps {
   compactCorners?: boolean
   compact?: boolean
   maxChartHeight?: number
+  /** Optional offscreen texture density for high-resolution archive printing. */
+  renderDpr?: number
   autoEnter?: boolean
 }
 
@@ -471,6 +473,7 @@ export default function ContributionSkyline({
   compact = false,
   compactCorners = false,
   maxChartHeight,
+  renderDpr,
 }: ContributionSkylineProps) {
   const endKey = endDate == null ? null : dayMs(endDate)
   const model = React.useMemo(() => {
@@ -516,8 +519,8 @@ export default function ContributionSkyline({
   }
 
   // Everything the render loop reads, refreshed every render so the loop never closes over stale props.
-  const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, onCanvasDraw, maxChartHeight, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe })
-  cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, onCanvasDraw, maxChartHeight, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe }
+  const cfg = React.useRef({ model, duration, heightScale, orbit, palette, legendLevel, onCellClick, onCanvasDraw, maxChartHeight, renderDpr, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe })
+  cfg.current = { model, duration, heightScale, orbit, palette, legendLevel, onCellClick, onCanvasDraw, maxChartHeight, renderDpr, target: view === "3d" ? 1 : 0, setActive, setWidth, setTheme, setAnnounce, describe }
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -677,7 +680,7 @@ export default function ContributionSkyline({
       W = w
       // Narrow cards give the weekday names' column to the grid instead; rows get too tight to label.
       gutter = W < 520 ? 0 : labelW
-      dpr = Math.min(2, window.devicePixelRatio || 1)
+      dpr = cfg.current.renderDpr ?? Math.min(window.innerWidth>700?3:2, window.devicePixelRatio || 1)
       const b2 = extent(camera(0), 0, true)
       H2 = 20 + 4 + ((b2.maxy - b2.miny) / (b2.maxx - b2.minx)) * (W - gutter - 4)
       const b3 = extent(camera(1), 1, true)

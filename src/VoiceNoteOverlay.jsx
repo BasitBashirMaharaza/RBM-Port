@@ -81,7 +81,7 @@ export default function VoiceNoteOverlay({ origin, onClosed }) {
       <div ref={dialogRef} className="voice-note-dialog" role="dialog" tabIndex={-1} aria-modal="true" aria-labelledby="voice-note-title" aria-describedby="voice-note-status">
         <div className="voice-note-player" data-playing={playing}>
           <button className="voice-vinyl-close" type="button" onClick={close} aria-label="Close voice note" data-sound="silent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 7 6 6m0-6-6 6"/></svg></button>
-          <div className="voice-vinyl-record" aria-hidden="true"><span className="voice-vinyl-label"/><span className="voice-vinyl-spindle"/></div>
+          <div className="voice-vinyl-deck" aria-hidden="true"><div className="voice-vinyl-record"><span className="voice-vinyl-label"/><span className="voice-vinyl-spindle"/></div><svg className="voice-vinyl-tonearm" viewBox="0 0 190 150" fill="none"><circle cx="159" cy="16" r="7"/><path d="M159 16v54l-24 29"/><path d="m131 95 8 7-6 7-8-7Z"/></svg><i className="voice-vinyl-led"/></div>
           <h2 id="voice-note-title">Meet Basit</h2>
           <p id="voice-note-status" className="voice-vinyl-sr" role="status">{error || (!ready ? 'Loading recording' : playing ? 'Playing' : 'Paused')}</p>
           <div className="voice-note-track">

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Patrick+Hand&display=swap');
 
 /* The portfolio's own atmosphere remains visible beneath the workspace. */
 .space-cv{position:relative;isolation:isolate;min-height:0;height:100svh;height:100dvh;overflow:hidden;background:transparent;color:var(--text);scroll-margin-top:0}

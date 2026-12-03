@@ -18,13 +18,13 @@ function Annotation({entry,slot}){
 
 function AlbumCard({entry,index,total,progress,selected,config,onSelect,dragging}){
  const offset=useTransform(progress,p=>{let d=(index-p)%total;if(d>total/2)d-=total;if(d<-total/2)d+=total;return d});
- const x=useTransform(offset,d=>Math.sign(d)*config.width*(Math.abs(d)<=1?Math.abs(d)*.86:.86+(Math.abs(d)-1)*.44));
+ const x=useTransform(offset,d=>Math.sign(d)*config.width*(Math.abs(d)<=1?Math.abs(d)*(config.inline?.69:.86):(config.inline?.69:.86)+(Math.abs(d)-1)*.44));
  const y=useTransform(offset,d=>Math.pow(Math.abs(d),1.35)*config.width*.07);
  const rotate=useTransform(offset,d=>Math.sign(d)*Math.min(Math.abs(d),2.6)*7.5);
  const scale=useTransform(offset,d=>1-Math.min(Math.abs(d),3)*.085);
- const opacity=useTransform(offset,d=>Math.abs(d)>2?Math.max(0,1-(Math.abs(d)-2)*1.5):1);
+ const opacity=useTransform(offset,d=>config.inline?Math.max(0,1-Math.max(0,Math.abs(d)-1)*2):Math.abs(d)>2?Math.max(0,1-(Math.abs(d)-2)*1.5):1);
  const zIndex=useTransform(offset,d=>100-Math.round(Math.abs(d)*10));
- const pointerEvents=useTransform(offset,d=>Math.abs(d)<2.7?'auto':'none');
+ const pointerEvents=useTransform(offset,d=>Math.abs(d)<(config.inline?1.5:2.7)?'auto':'none');
  let slot=wrap(index-selected,total);if(slot>total/2)slot-=total;
  const tilt=e=>{
   if(index!==selected||dragging.current||e.pointerType!=='mouse'||!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;
@@ -42,7 +42,7 @@ function AlbumCard({entry,index,total,progress,selected,config,onSelect,dragging
  </motion.div>;
 }
 
-export default function MusicFan({book,initialIndex=0,onClose,onEntry,onIndexChange,trigger}){
+export default function MusicFan({book,initialIndex=0,onClose,onEntry,onIndexChange,trigger,inline=false,active=true}){
  const dialog=useRef(null),stage=useRef(null),callbacks=useRef({onClose,onEntry,onIndexChange}),closeRef=useRef(()=>{}),spring=useRef(null),dragStart=useRef(0),dragging=useRef(false),clickAfter=useRef(0),wheel=useRef({delta:0,last:0}),goRef=useRef(()=>{}),interacted=useRef(false),hovered=useRef(false);
  callbacks.current={onClose,onEntry,onIndexChange};
  const order=[0,2,6,1,3,5,8,9,7,4],entries=order.map(sourceIndex=>({...book.entries[sourceIndex],sourceIndex}));
@@ -56,6 +56,7 @@ export default function MusicFan({book,initialIndex=0,onClose,onEntry,onIndexCha
  };goRef.current=go;
  const choose=(index,direct=false)=>{interacted.current=true;let d=index-wrap(Math.round(progress.get()),total);if(d>total/2)d-=total;if(d<-total/2)d+=total;go(Math.round(progress.get())+d,direct)};
  useLayoutEffect(()=>{
+  if(inline)return()=>spring.current?.stop();
   const node=dialog.current,preference=matchMedia('(prefers-reduced-motion:reduce)');let disposed=false,closing=false,animation;
   node.showModal();const release=lockDialogScroll();
   if(!preference.matches)animation=node.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'});
@@ -66,7 +67,7 @@ export default function MusicFan({book,initialIndex=0,onClose,onEntry,onIndexCha
   return()=>{disposed=true;animation?.cancel();spring.current?.stop();node.removeEventListener('cancel',cancel);node.removeEventListener('pointerdown',outside);node.close();release();if(trigger?.isConnected)trigger.focus({preventScroll:true})};
  },[]);
  useLayoutEffect(()=>{
-  const node=stage.current,measure=()=>{const w=node.clientWidth,h=node.clientHeight,phone=w<640,width=Math.max(75,Math.min(phone?160:240,w*(phone?.47:.255),(h-(h<350?110:180))/1.1));setConfig({width,height:width*(innerWidth<=700?1:1.1),sensitivity:width*.86})};
+  const node=stage.current,measure=()=>{const w=node.clientWidth,h=node.clientHeight,phone=w<640,width=inline?Math.max(60,Math.min(130,w*.37,h-84)):Math.max(75,Math.min(phone?160:240,w*(phone?.47:.255),(h-(h<350?110:180))/1.1));setConfig({inline,width,height:width*(inline||innerWidth<=700?1:1.1),sensitivity:width*.86})};
   const observer=new ResizeObserver(measure);observer.observe(node);measure();return()=>observer.disconnect();
  },[]);
  useEffect(()=>{if(reduced){spring.current?.stop();progress.set(Math.round(progress.get()))}},[reduced,progress]);
@@ -74,18 +75,22 @@ export default function MusicFan({book,initialIndex=0,onClose,onEntry,onIndexCha
   const node=stage.current,turn=e=>{e.preventDefault();interacted.current=true;const state=wheel.current,now=performance.now();if(now-state.last>350)state.delta=0;state.delta+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(state.delta)<40||now-state.last<260)return;state.last=now;const direction=Math.sign(state.delta);state.delta=0;goRef.current(Math.round(progress.get())+direction)};
   node.addEventListener('wheel',turn,{passive:false});return()=>node.removeEventListener('wheel',turn);
  },[progress]);
- useEffect(()=>{if(reduced)return;const timer=setInterval(()=>{if(!interacted.current&&!hovered.current&&!dragging.current&&!document.hidden&&(!matchMedia('(max-width:700px)').matches||!document.querySelector('.mood-card-preview[open]')))goRef.current(Math.round(progress.get())+1)},4800);return()=>clearInterval(timer)},[progress,reduced]);
+ useEffect(()=>{if(reduced||!active)return;const timer=setInterval(()=>{if(!interacted.current&&!hovered.current&&!dragging.current&&!document.hidden&&(!matchMedia('(max-width:700px)').matches||!document.querySelector('.mood-card-preview[open]')))goRef.current(Math.round(progress.get())+1)},4800);return()=>clearInterval(timer)},[progress,reduced,active]);
+ const sync=useRef({initialIndex,selected});sync.current={initialIndex,selected};
+ useEffect(()=>{const value=sync.current,next=[0,2,6,1,3,5,8,9,7,4].indexOf(value.initialIndex);if(inline&&active&&next>=0&&value.selected!==next)goRef.current(next,true)},[inline,active]);
  const select=(i,node,centered,direct)=>{if(performance.now()<clickAfter.current)return;interacted.current=true;if(centered){callbacks.current.onIndexChange?.(order[i]);callbacks.current.onEntry(1,order[i],node)}else choose(i,direct)};
 
- return createPortal(<dialog ref={dialog} className='music-fan-dialog' aria-labelledby='music-fan-title' onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();interacted.current=true;go(Math.round(progress.get())+(e.key==='ArrowRight'?1:-1),true)}}} onFocusCapture={e=>{if(e.target.closest('.music-album-button,.music-fan-foot'))interacted.current=true}}>
+ const Host=inline?'div':'dialog';
+ const content=<Host ref={dialog} className={'music-fan-dialog'+(inline?' collection-inline':'')} aria-labelledby={inline?undefined:'music-fan-title'} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();interacted.current=true;go(Math.round(progress.get())+(e.key==='ArrowRight'?1:-1),true)}}} onFocusCapture={e=>{if(e.target.closest('.music-album-button,.music-fan-foot'))interacted.current=true}}>
   <div className='music-fan-aurora' aria-hidden='true'><i/><i/></div>
   <header className='music-fan-head'><button type='button' className='music-fan-close' aria-label='Close songs collection' onClick={()=>closeRef.current()}>×</button></header>
-  <div className='music-fan-intro'><h2 id='music-fan-title'>{book.title}</h2><p>{book.note}</p></div>
+  <div className='music-fan-intro'><h2 id={inline?undefined:'music-fan-title'}>{book.title}</h2><p>{book.note}</p></div>
   <div className='music-mobile-neighbours' aria-hidden='true'><span key={'left-'+selected}>{entries[wrap(selected-1,total)].title.replace(' — Remix','')}<svg viewBox='0 0 48 24' fill='none'><path d='M3 2c15-3 30 5 36 18m0 0-10-4m10 4 3-9'/></svg></span><span key={'right-'+selected}>{entries[wrap(selected+1,total)].title.replace(' — Remix','')}<svg viewBox='0 0 48 24' fill='none'><path d='M45 2C30-1 15 7 9 20m0 0 10-4M9 20 6 11'/></svg></span></div>
   <div className='music-mobile-current' aria-hidden='true'><Annotation entry={entries[selected]} slot={0}/></div>
   <motion.div className='music-fan-stage' ref={stage} role='region' aria-roledescription='carousel' aria-label='Personal soundtrack' onPointerEnter={()=>{hovered.current=true}} onPointerLeave={()=>{hovered.current=false}} onPanStart={()=>{interacted.current=true;spring.current?.stop();dragging.current=true;dragStart.current=progress.get();clickAfter.current=Infinity}} onPan={(_,info)=>progress.set(progress.get()-info.delta.x/config.sensitivity)} onPanEnd={(_,info)=>{dragging.current=false;clickAfter.current=performance.now()+180;const shift=Math.max(-3,Math.min(3,Math.round(-info.offset.x/config.sensitivity-info.velocity.x/800)));go(Math.round(dragStart.current)+shift)}} onPointerCancel={()=>{dragging.current=false;clickAfter.current=0;go(Math.round(progress.get()))}}>
    {entries.map((entry,i)=><AlbumCard key={entry.title} entry={entry} index={i} total={total} progress={progress} selected={selected} config={config} dragging={dragging} onSelect={select}/>)}
   </motion.div>
   <CollectionCounter entries={entries} selected={selected} onSelect={i=>choose(i,true)}/>
- </dialog>,document.body);
+ </Host>;
+ return inline?content:createPortal(content,document.body);
 }

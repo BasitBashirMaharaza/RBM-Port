@@ -5,12 +5,13 @@ import {axis,between,clamp,fibonacci,mul,normal,rotate,slerp} from './movie-sphe
 import './movie-sphere.css';
 import CollectionCounter from './collection-counter.jsx';
 
-export default function MovieSphere({book,initialIndex=0,onClose,onEntry,onIndexChange,trigger}){
+export default function MovieSphere({book,initialIndex=0,onClose,onEntry,onIndexChange,trigger,inline=false,active=true}){
  const dialog=useRef(null),stage=useRef(null),nodes=useRef([]),engine=useRef(null),closeRef=useRef(()=>{}),callbacks=useRef({onClose,onEntry,onIndexChange});
  callbacks.current={onClose,onEntry,onIndexChange};
  const firstIndex=useRef(initialIndex);
  const [selected,setSelected]=useState(initialIndex),total=book.entries.length;
  useLayoutEffect(()=>{
+  if(inline)return;
   const node=dialog.current,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let disposed=false,closing=false,animation;
   node.showModal();const release=lockDialogScroll();
   if(!reduce)animation=node.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'});
@@ -54,7 +55,7 @@ export default function MovieSphere({book,initialIndex=0,onClose,onEntry,onIndex
    render();if(snap||(!drag&&Math.hypot(...velocity)>.04))raf=requestAnimationFrame(loop);
   };
   function wake(){if(!raf&&!disposed){last=performance.now();raf=requestAnimationFrame(loop)}}
-  const size=()=>{width=root.clientWidth;height=root.clientHeight;unit=Math.max(.32,Math.min(width<600?.52:.65,(height-32)/370,(width-46)/260));render()};
+  const size=()=>{width=root.clientWidth;height=root.clientHeight;unit=inline?Math.max(.22,Math.min(.46,(height-14)/370,(width-24)/440)):Math.max(.32,Math.min(width<600?.52:.65,(height-32)/370,(width-46)/260));render()};
   const observer=new ResizeObserver(size);observer.observe(root);size();
   const turn=(dx,dy)=>{const angle=Math.hypot(dx,dy)/Math.max(100,Math.min(width,height)*.55);if(angle)rot=normal(mul(axis([dy,dx,0],angle),rot))};
   const cardIndex=target=>{const n=target.closest?.('[data-movie-index]');return n?Number(n.dataset.movieIndex):null};
@@ -65,22 +66,26 @@ export default function MovieSphere({book,initialIndex=0,onClose,onEntry,onIndex
    if(preference.matches){aim(nearest(),true);return}const factor=1/Math.max(100,Math.min(width,height)*.55);velocity=[clamp(d.vy*factor,-8,8),clamp(d.vx*factor,-8,8),0];if(Math.hypot(...velocity)<.04)aim(nearest());else wake();
   };
   const cancel=()=>{drag=null;root.classList.remove('is-dragging');aim(nearest(),preference.matches)};
-  let wheelDirection=1;
-  const wheel=e=>{e.preventDefault();wheelDirection=Math.sign(e.deltaY||e.deltaX)||1;snap=null;velocity=[0,0,0];turn(-(e.deltaX||0)*.6,-e.deltaY*.6);render();clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{let index=nearest();if(index===active)index=(active+wheelDirection+total)%total;aim(index,preference.matches)},120)};
+  let wheelDirection=1,wheelDelta=0,wheelLast=0;
+  const wheel=e=>{e.preventDefault();if(inline){const now=performance.now();if(now-wheelLast>350)wheelDelta=0;wheelDelta+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(wheelDelta)<35||now-wheelLast<240)return;const direction=Math.sign(wheelDelta);wheelDelta=0;wheelLast=now;aim((targetIndex+direction+total)%total,preference.matches);return;}wheelDirection=Math.sign(e.deltaY||e.deltaX)||1;snap=null;velocity=[0,0,0];turn(-(e.deltaX||0)*.6,-e.deltaY*.6);render();clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{let index=nearest();if(index===active)index=(active+wheelDirection+total)%total;aim(index,preference.matches)},120)};
   const visible=()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(snap||Math.hypot(...velocity)>.04)wake()};
   const reduce=()=>{if(preference.matches){cancelAnimationFrame(raf);raf=0;aim(snap?.index??nearest(),true)}};
   engine.current={choose:aim,next:(direction,direct=false)=>aim((targetIndex+direction+total)%total,direct),open:i=>{if(i===active&&rotate(rot,heroes[i].p)[2]>.995)callbacks.current.onEntry(2,i,heroes[i].node);else aim(i,true)}};
   root.addEventListener('pointerdown',down);root.addEventListener('pointermove',move);root.addEventListener('pointerup',up);root.addEventListener('pointercancel',cancel);root.addEventListener('wheel',wheel,{passive:false});document.addEventListener('visibilitychange',visible);preference.addEventListener('change',reduce);
   return()=>{disposed=true;cancelAnimationFrame(raf);clearTimeout(wheelTimer);observer.disconnect();root.removeEventListener('pointerdown',down);root.removeEventListener('pointermove',move);root.removeEventListener('pointerup',up);root.removeEventListener('pointercancel',cancel);root.removeEventListener('wheel',wheel);document.removeEventListener('visibilitychange',visible);preference.removeEventListener('change',reduce);engine.current=null};
  },[book,total]);
+ const sync=useRef({initialIndex,selected});sync.current={initialIndex,selected};
+ useEffect(()=>{const value=sync.current;if(inline&&active&&value.selected!==value.initialIndex)engine.current?.choose(value.initialIndex,true)},[inline,active]);
  const entry=book.entries[selected];
- return createPortal(<dialog className='movie-sphere-dialog' ref={dialog} aria-labelledby='movie-sphere-title' onKeyDown={e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();e.stopPropagation();engine.current?.next(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,true)}}}>
+ const Host=inline?'div':'dialog';
+ const content=<Host className={'movie-sphere-dialog'+(inline?' collection-inline':'')} ref={dialog} aria-labelledby={inline?undefined:'movie-sphere-title'} onKeyDown={e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();e.stopPropagation();engine.current?.next(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1,true)}}}>
   <header className='movie-sphere-head'><button type='button' className='movie-sphere-close' aria-label='Close movies collection' onClick={()=>closeRef.current()}>×</button></header>
-  <div className='movie-sphere-intro'><h2 id='movie-sphere-title'>{book.title}</h2><p>{book.caption}</p></div>
+  <div className='movie-sphere-intro'><h2 id={inline?undefined:'movie-sphere-title'}>{book.title}</h2><p>{book.caption}</p></div>
   <div className='movie-sphere-stage' ref={stage} role='region' aria-roledescription='carousel' aria-label='Movie poster sphere'>
    {book.entries.map((film,i)=><button type='button' className='movie-sphere-card movie-sphere-hero' ref={n=>{nodes.current[i]=n}} key={film.id} data-movie-index={i} tabIndex={i===selected?0:-1} aria-label={(i===selected?'Open ':'Select ')+film.title} onClick={e=>{if(e.detail===0)engine.current?.open(i)}}><img src={i===selected?film.poster||film.cover:film.cover} alt={film.artAlt||film.title} draggable={false} decoding='async' fetchPriority={i===selected?'high':'auto'}/></button>)}
    {Array.from({length:48},(_,i)=><button type='button' tabIndex={-1} data-movie-index={i%total} aria-label={'Center '+book.entries[i%total].title} onClick={e=>{if(e.detail===0)engine.current?.choose(i%total,true)}} className='movie-sphere-card movie-sphere-mini' ref={n=>{nodes.current[total+i]=n}} key={'mini-'+i}><img src={book.entries[i%total].cover} alt='' draggable={false} decoding='async'/></button>)}
   </div>
   <CollectionCounter entries={book.entries} selected={selected} onSelect={i=>engine.current?.choose(i,true)}/>
- </dialog>,document.body);
+ </Host>;
+ return inline?content:createPortal(content,document.body);
 }

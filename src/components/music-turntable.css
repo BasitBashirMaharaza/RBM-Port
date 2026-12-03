@@ -1,0 +1,16 @@
+/* Desktop record player: tactile cabinet, grooved platter and a working tonearm. */
+@media(min-width:701px){
+ .mood-preview-music[open] .mood-card-preview-art{position:relative;isolation:isolate;overflow:hidden;width:100%;height:auto;max-height:none;min-height:0;aspect-ratio:1;transform:none;margin:0;border:1px solid color-mix(in srgb,var(--text) 25%,transparent);border-radius:12px;background:linear-gradient(135deg,#ffffff15,transparent 48%),repeating-linear-gradient(0deg,transparent 0 3px,#6f593904 4px 5px),linear-gradient(135deg,color-mix(in srgb,var(--surface-2) 80%,#9e8c69),var(--surface));box-shadow:inset 0 1px 0 #ffffff45,inset 0 -4px 0 #00000014,0 8px 18px #0002}
+ .mood-preview-music[open] .mood-card-preview-art:before{content:'';position:absolute;inset:8% auto auto 7%;width:72%;height:72%;box-sizing:border-box;border:3px solid #191e1b;border-radius:50%;background:conic-gradient(from 25deg,transparent,#ffffff13 13%,transparent 26% 55%,#ffffff0c 69%,transparent 82%),repeating-radial-gradient(circle,#141715 0 2px,#2d322e 2.5px 3px,#111411 3.5px 5px);z-index:0;animation:none!important;box-shadow:0 3px 5px #0006,inset 0 0 0 1px #8a928436}
+ .mood-preview-music[open] .mood-card-preview-art:after{content:'';position:absolute;left:41.6%;top:42.6%;width:3%;height:3%;box-sizing:border-box;border-radius:50%;background:linear-gradient(135deg,#e9eadd,#747b71);border:1px solid #5e665c;z-index:3;pointer-events:none;box-shadow:0 1px 2px #0007}
+ .mood-preview-music[open] .mood-card-preview-art>img{position:absolute;left:28%;top:29%;width:30%;height:30%;border-radius:50%;object-fit:cover;z-index:1;animation:mobile-vinyl-spin 5s linear infinite;animation-play-state:paused}
+ .mood-preview-music[open].is-playing .mood-card-preview-art>img{animation-play-state:running}
+ .mood-preview-music[open] .mobile-vinyl-arm{display:block;position:absolute;inset:0;width:100%;height:100%;stroke:var(--text);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;z-index:4;pointer-events:none;transform-origin:84% 17%;transform:rotate(-17deg);transition:transform 260ms cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 1px 1px #0004)}
+ .mood-preview-music[open] .mobile-vinyl-arm circle{fill:var(--surface-2);stroke-width:1.3}
+ .mood-preview-music[open].is-playing .mobile-vinyl-arm{transform:rotate(0deg)}
+ .mood-preview-music[open] .mobile-vinyl-led{display:block;position:absolute;left:35%;bottom:12%;width:4px;height:4px;border-radius:50%;background:var(--muted);z-index:4}
+ .mood-preview-music[open].is-playing .mobile-vinyl-led{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+ .mood-preview-music[open] .mood-card-preview-art>button:not(.mood-art-fullscreen){position:absolute;left:8%;right:auto;bottom:6%;width:32px;height:32px;min-height:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--text);color:var(--bg);font-size:18px;z-index:6;display:grid;place-items:center;padding:0}
+ .mood-preview-music[open] .mood-card-preview-art>.mood-art-fullscreen{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;background:transparent;padding:0;border-radius:inherit;z-index:5;cursor:zoom-in}
+ @media(prefers-reduced-motion:reduce){.mood-preview-music[open] .mood-card-preview-art>img{animation:none!important}.mood-preview-music[open] .mobile-vinyl-arm{transition:none}}
+}

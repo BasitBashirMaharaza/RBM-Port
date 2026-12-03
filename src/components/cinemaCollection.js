@@ -158,6 +158,7 @@ export const cinemaCollection = [
     "credit": "Warner Bros. · Based on J. K. Rowling’s novels",
     "description": "Eight films follow Harry, Ron and Hermione through Hogwarts, friendship and the fight against Voldemort.",
     "cover": "/beyond-cv/cinema/harry-potter.jpg",
+    "poster": "/beyond-cv/cinema/artwork/harry-potter.jpg",
     "url": "https://www.harrypotter.com/discover/films",
     "artSource": "https://en.wikipedia.org/wiki/Harry_Potter_(film_series)",
     "artAlt": "Harry Potter and the Philosopher’s Stone poster, the first film in the collection"

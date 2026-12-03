@@ -6,7 +6,7 @@ import './archive-contributions.css';
 
 export const archiveContributionPalette={light:['#d4dfbd','#a2bb78','#708e4b','#425d30'],dark:['#2d4025','#537436','#86a94d','#c1e590']};
 
-export function ArchiveContributionSource({onCanvasDraw}){return <div className="wa-contribution-source wa-contribution-theme" aria-hidden="true" inert><ContributionSkyline data={contributions.days} endDate={contributions.updated} palette={archiveContributionPalette} showStats={false} showLegend={false} showToggle={false} footer={null} autoEnter onCanvasDraw={onCanvasDraw}/></div>;}
+export function ArchiveContributionSource({onCanvasDraw}){return <div className="wa-contribution-source wa-contribution-theme" aria-hidden="true" inert><ContributionSkyline data={contributions.days} endDate={contributions.updated} palette={archiveContributionPalette} showStats={false} showLegend={false} showToggle={false} footer={null} autoEnter renderDpr={innerWidth>700?3.5:undefined} onCanvasDraw={onCanvasDraw}/></div>;}
 
 
 export default function ArchiveContributionOverlay({ trigger, onClosed }) {

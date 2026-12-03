@@ -361,3 +361,24 @@ html[data-theme='dark'] .email-contact-overlay.email-contact-launchpad:not(.is-m
   .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-content textarea.mo-field { height: 78px; min-height: 78px; }
   .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .mo-send { min-height: 42px; }
 }
+
+/* Compact desktop compose view; the separate mobile composer is unaffected. */
+@media(min-width:721px){
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-frame{width:min(1040px,100%);height:min(640px,calc(100dvh - 48px));max-height:calc(100dvh - 48px)}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-dialog{padding:30px 34px}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-meta>span:last-child,
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-intro,
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-note,
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-film-bottom>small{display:none}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-content h2{font-size:clamp(27px,2.6vw,38px);margin:22px 0 20px}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-topics>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--contact-line);border-radius:9px;overflow:hidden;background:var(--contact-surface)}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-topics button{justify-content:center;min-height:46px;padding:8px 6px;border:0;border-right:1px solid var(--contact-line);border-radius:0;background:transparent;font-size:10px;line-height:1.4;text-align:center;color:var(--contact-muted);transition:background-color 160ms ease,color 160ms ease}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-topics button:last-child{border-right:0}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-topics button.is-selected{background:var(--contact-accent);color:var(--accent-ink)}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-topic-icon,
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-topic-check{display:none}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-compose-message-heading{margin-top:16px}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) textarea.mo-field{height:96px;min-height:96px}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .mo-send{min-height:42px;padding-inline:15px}
+}
+@media(min-width:721px) and (max-width:850px){.email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-frame{grid-template-rows:150px minmax(0,1fr);height:min(740px,calc(100dvh - 32px))}.email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-dialog{padding:22px 28px}}

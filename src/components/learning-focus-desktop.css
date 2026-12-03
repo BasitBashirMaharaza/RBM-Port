@@ -78,3 +78,28 @@
  .ld-cinematic-window .ld-certificate-learning{margin:12px 0}
  .ld-cinematic-window .ld-certificate-actions{margin-top:12px;padding-top:10px;gap:0}
 }
+
+/* Desktop reading notes: one deliberate, clearly expandable topic per row. */
+@media(min-width:701px){
+ .ld-cinematic-window .is-certificate>.ld-certificate-learning{padding:22px;border:1px solid var(--ld-line);border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--file-color) 10%,transparent),transparent 70%),color-mix(in srgb,var(--surface) 65%,transparent);box-shadow:inset 0 1px 0 #ffffff0c}
+ .ld-cinematic-window .ld-certificate-learning>h4{margin:0 0 18px;font:500 10px/1.5 'DM Mono',monospace;letter-spacing:.1em;color:var(--ld-muted)}
+ .ld-cinematic-window .ld-certificate-learning>h4:after{content:'Select a topic to read a short note.';display:block;margin-top:5px;font:400 12px/1.5 Manrope,sans-serif;letter-spacing:0;text-transform:none;color:var(--ld-ink)}
+ .ld-cinematic-window .ld-certificate-learning>ul{grid-template-columns:1fr;gap:8px}
+ .ld-cinematic-window .ld-certificate-learning li{border:1px solid var(--ld-line);border-radius:9px;background:color-mix(in srgb,var(--surface) 48%,transparent);transition:border-color 160ms ease,background-color 160ms ease;overflow:hidden}
+ .ld-cinematic-window .ld-certificate-topic>summary{padding:14px 12px;min-height:61px;gap:12px;list-style:none}
+ .ld-cinematic-window .ld-certificate-topic>summary>span{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:7px;background:color-mix(in srgb,var(--file-color) 16%,transparent);color:var(--ld-ink);opacity:.8}
+ .ld-cinematic-window .ld-certificate-topic>summary>strong{font:500 13px/1.4 Manrope,sans-serif;letter-spacing:-.02em}
+ .ld-cinematic-window .ld-certificate-topic>summary:after{content:'Read note';order:2;font:400 9px/1.4 'DM Mono',monospace;white-space:nowrap;color:var(--ld-muted)}
+ .ld-cinematic-window .ld-certificate-topic>summary>svg{order:3;width:15px;height:15px;transition:transform 180ms ease}
+ .ld-cinematic-window .ld-certificate-topic[open]>summary:after{content:'Close note'}
+ .ld-cinematic-window .ld-certificate-learning li:has(details[open]){border-color:color-mix(in srgb,var(--file-color) 65%,var(--ld-line));background:color-mix(in srgb,var(--file-color) 7%,var(--surface))}
+ .ld-cinematic-window .ld-certificate-learning li .ld-certificate-topic>p{margin:0 18px 18px 53px;padding:0 0 0 12px;border-left:2px solid color-mix(in srgb,var(--file-color) 60%,var(--ld-line));font:400 12px/1.8 Manrope,sans-serif;color:var(--ld-muted);opacity:1}
+ @media(hover:hover) and (pointer:fine){.ld-cinematic-window .ld-certificate-learning li:hover{border-color:color-mix(in srgb,var(--file-color) 50%,var(--ld-line));background:color-mix(in srgb,var(--file-color) 5%,var(--surface))}}
+ @media(prefers-reduced-motion:no-preference){
+  .ld-cinematic-window[data-state=open] .ld-certificate-learning li{animation:pc-learning-note-in 240ms cubic-bezier(.23,1,.32,1) both}
+  .ld-cinematic-window[data-state=open] .ld-certificate-learning li:nth-child(2){animation-delay:35ms}.ld-cinematic-window[data-state=open] .ld-certificate-learning li:nth-child(3){animation-delay:70ms}.ld-cinematic-window[data-state=open] .ld-certificate-learning li:nth-child(4){animation-delay:105ms}
+  .ld-cinematic-window .ld-certificate-topic[open]>p{animation:pc-learning-note-in 180ms cubic-bezier(.23,1,.32,1) both}
+ }
+ @media(prefers-reduced-motion:reduce){.ld-cinematic-window .ld-certificate-learning *{animation:none!important;transition:none!important}}
+}
+@keyframes pc-learning-note-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}

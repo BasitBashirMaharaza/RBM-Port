@@ -67,7 +67,7 @@ export default function ContactJourney({onRevealEmail}){
   };
   const launch=async()=>{
    stop();sound.unlock();const button=document.querySelector('.contact-email-trigger'),contact=document.getElementById('contact');if(!button||!contact)return;
-   const landingPoint=()=>{const perch=button.querySelector('[data-bird-perch]'),r=(perch||button).getBoundingClientRect();return{x:perch?r.left+r.width*.5:r.left+r.width*.3,y:r.top-11};};
+   const landingPoint=()=>{const perch=[...button.querySelectorAll('[data-bird-perch]')].find(p=>p.getClientRects().length),r=(perch||button).getBoundingClientRect();return{x:perch?r.left+r.width*.5:r.left+r.width*.3,y:r.top-11};};
    const origin=document.querySelector('[data-contact-flight-target] > svg')?.getBoundingClientRect();
    const job={phase:'flying',frame:0,timer:0,resolve:null,button,behavior:html.style.scrollBehavior,width:innerWidth,reduced:motion.matches};current=job;
    html.style.scrollBehavior='auto';html.dataset.contactJourney='running';

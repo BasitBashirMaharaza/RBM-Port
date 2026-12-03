@@ -85,3 +85,20 @@ html[data-theme='light'] .voice-vinyl-controls .voice-note-play { color:#f2f2ed;
 }
 @keyframes voice-reduced-in { from { opacity:0; } to { opacity:1; } }
 @keyframes voice-reduced-out { to { opacity:0; } }
+
+/* A compact turntable; overflow remains scrollable without a visible rail. */
+.voice-note-dialog{width:min(100%,340px);scrollbar-width:none;-ms-overflow-style:none}
+.voice-note-dialog::-webkit-scrollbar{display:none;width:0;height:0}
+.voice-note-player{padding:22px 22px 18px}
+.voice-note-player h2{font-size:27px;margin-bottom:18px}
+.voice-vinyl-deck{position:relative;display:grid;place-items:center;width:190px;max-width:85%;aspect-ratio:190/150;margin:0 auto 16px}
+.voice-vinyl-deck .voice-vinyl-record{width:134px;max-width:82%;margin:0}
+.voice-vinyl-tonearm{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:#9b9f9c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform-origin:83.68% 10.67%;transform:rotate(-19deg);transition:transform 440ms cubic-bezier(.23,1,.32,1);filter:drop-shadow(0 2px 1px #0004)}
+.voice-vinyl-tonearm path:last-child{fill:#ccd0c9;stroke:#898f88;stroke-width:1}
+.voice-note-player[data-playing=true] .voice-vinyl-tonearm{transform:rotate(0)}
+.voice-vinyl-led{position:absolute;bottom:12px;right:7px;width:4px;height:4px;border-radius:50%;background:var(--voice-accent);opacity:.25;transition:opacity 180ms ease}
+.voice-note-player[data-playing=true] .voice-vinyl-led{opacity:1;box-shadow:0 0 7px color-mix(in srgb,var(--voice-accent) 65%,transparent)}
+.voice-vinyl-controls .voice-note-play{position:relative}
+.voice-vinyl-controls .voice-note-play:after{content:'';position:absolute;inset:-5px;border:1px solid var(--voice-accent);border-radius:50%;opacity:0;transform:scale(.94);transition:opacity 180ms ease,transform 240ms cubic-bezier(.23,1,.32,1);pointer-events:none}
+.voice-note-player[data-playing=true] .voice-note-play:after{opacity:.55;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.voice-vinyl-tonearm,.voice-vinyl-led,.voice-note-play:after{transition:none!important}.voice-vinyl-record{animation:none!important}}

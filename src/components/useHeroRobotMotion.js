@@ -168,7 +168,16 @@ export default function useHeroRobotMotion({ready,root,hand,engine,audio,interac
   const sync=()=>{if(document.hidden){pendingHold=false;dropCarry();cancelAnimationFrame(frame);frame=0;engine.current?.setVisible(false);}else{engine.current?.setVisible(visible);wake();}};
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;audio.current?.setVisible(visible&&robotVisible);engine.current?.setVisible(visible);if(visible)wake();else{pendingHold=false;dropCarry();cancelAnimationFrame(frame);frame=0;}},{threshold:0});observer.observe(hero);
   const soundScope=new IntersectionObserver(([entry])=>{robotVisible=entry.isIntersecting;audio.current?.setVisible(visible&&robotVisible);});soundScope.observe(host);
-  const resize=new ResizeObserver(measure);resize.observe(word);measure();document.fonts.ready.then(measure);
+  let measureFrame=0;
+  const viewportMeasure=()=>{
+   if(innerWidth<=600||measureFrame||!alive)return;
+   measureFrame=requestAnimationFrame(()=>{measureFrame=0;measure();wake()});
+  };
+  const resize=new ResizeObserver(measure);resize.observe(word);
+  // Full screen can move the baseline inside its frame without resizing the word.
+  if(innerWidth>600)resize.observe(host.parentElement);
+  window.addEventListener('resize',viewportMeasure);document.addEventListener('fullscreenchange',viewportMeasure);window.visualViewport?.addEventListener('resize',viewportMeasure);
+  measure();document.fonts.ready.then(()=>{if(alive){contours.clear();measure()}});
   const updateInvitation=()=>{inviting=Boolean(host.dataset.conversation)||Boolean(host.querySelector('.intro-robot-bubble-ask'))||Boolean(document.querySelector('.intro-video-overlay'));if(motion.matches)wake();};
   const invitationChanges=new MutationObserver(updateInvitation);invitationChanges.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['data-conversation']});invitationChanges.observe(document.body,{childList:true});updateInvitation();
   document.addEventListener('pointermove',follow,{passive:true});document.documentElement.addEventListener('pointerleave',forget);
@@ -176,7 +185,7 @@ export default function useHeroRobotMotion({ready,root,hand,engine,audio,interac
   const motionChange=()=>{pendingHold=false;dropCarry();measure();wake();};
   document.addEventListener('visibilitychange',sync);motion.addEventListener('change',motionChange);
   interaction.current={startHold,cancelHold,pickUp,moveCarry,dropCarry,getState:()=>({phase,index,target,mood}),attention:()=>{lastAttention=clock;setMood('happy',2500);}};
-  return()=>{alive=false;interaction.current=null;cancelAnimationFrame(frame);observer.disconnect();soundScope.disconnect();audio.current?.setVisible(false);resize.disconnect();invitationChanges.disconnect();document.removeEventListener('pointermove',follow);document.documentElement.removeEventListener('pointerleave',forget);host.removeEventListener('pointerenter',attention);host.removeEventListener('pointerleave',leave);host.removeEventListener('click',poke);document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',motionChange);};
+  return()=>{alive=false;interaction.current=null;cancelAnimationFrame(frame);cancelAnimationFrame(measureFrame);window.removeEventListener('resize',viewportMeasure);document.removeEventListener('fullscreenchange',viewportMeasure);window.visualViewport?.removeEventListener('resize',viewportMeasure);observer.disconnect();soundScope.disconnect();audio.current?.setVisible(false);resize.disconnect();invitationChanges.disconnect();document.removeEventListener('pointermove',follow);document.documentElement.removeEventListener('pointerleave',forget);host.removeEventListener('pointerenter',attention);host.removeEventListener('pointerleave',leave);host.removeEventListener('click',poke);document.removeEventListener('visibilitychange',sync);motion.removeEventListener('change',motionChange);};
  },[ready,root,hand,engine,audio,interaction,enteredAt]);
 }
 
