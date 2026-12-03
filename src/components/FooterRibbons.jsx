@@ -22,7 +22,7 @@ export default function FooterRibbons(){
    }ctx.globalAlpha=1;
   };
   const resize=()=>{w=host.clientWidth;h=node.clientHeight;const dpr=Math.min(devicePixelRatio||1,1.5);node.width=Math.round(w*dpr);node.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);cache();paint();};
-  const tick=now=>{frame=0;if(!visible||scrolling||document.hidden||reduced.matches)return;if(now-last>=32){const dt=Math.min(64,now-last||32);last=now;time+=dt/1000;x+=(tx-x)*.1;y+=(ty-y)*.1;kick*=.95;paint();}frame=requestAnimationFrame(tick);};
+  const tick=now=>{frame=0;if(!visible||scrolling||document.hidden||reduced.matches)return;if(!last||now-last>=10.5){const dt=last?Math.min(.05,(now-last)/1000):1/90;last=now;time+=dt;const ease=1-Math.exp(-3.2*dt);x+=(tx-x)*ease;y+=(ty-y)*ease;kick*=Math.exp(-1.55*dt);paint();}frame=requestAnimationFrame(tick);};
   const sync=()=>{host.toggleAttribute('data-ribbons-live',visible&&!scrolling&&!document.hidden&&!reduced.matches);cancelAnimationFrame(frame);last=0;if(visible&&!scrolling&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);else paint();};
   const move=e=>{const r=host.getBoundingClientRect();tx=(e.clientX-r.left)/Math.max(1,r.width);ty=(e.clientY-r.top)/Math.max(1,r.height);};
   const press=e=>{move(e);kick=1;};const leave=()=>{tx=.5;ty=.5;};

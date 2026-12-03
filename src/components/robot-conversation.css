@@ -43,7 +43,7 @@
 @keyframes robot-chat-enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @keyframes robot-laser-draw{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
 @keyframes robot-laser-settle{to{opacity:.22}}
-@keyframes robot-display-backdrop{from{background:transparent;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}to{background:color-mix(in srgb,var(--bg) 48%,transparent);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}}
+@keyframes robot-display-backdrop{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.hero-robot-chat{left:var(--robot-chat-left,50%);translate:0 0;width:208px}.hero-robot-chat::after{left:var(--robot-chat-tail,24px)}.robot-quote-card{padding:11px;border-radius:20px}.robot-quote-screen{padding:23px 19px 16px}.robot-quote-hardware{padding-left:3px;gap:8px}.robot-quote-hardware>span{font-size:7px}.robot-quote-hardware small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.hero-robot-chat,.robot-quote-dialog::backdrop,.robot-eye-ray,.robot-eye-ray-halo{animation:none}.robot-quote-projection{display:none}.robot-quote-card,.robot-quote-dialog[data-revealed='true'] .robot-quote-card{clip-path:none;transform:none;transition:opacity 120ms ease}.robot-quote-label,.robot-quote-screen blockquote,.robot-quote-screen>p,.robot-quote-footer{transition:opacity 120ms ease}}
 

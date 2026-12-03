@@ -112,7 +112,7 @@ export default function JournalAtmosphere({ journalRef, bookRef }) {
     };
     const tick=now=>{
       frame=0;if(!visible||document.hidden||bookRef.current?.classList.contains('is-turning'))return;
-      if(now-last>=33){time+=last?Math.min(.08,(now-last)/1000):0;last=now;draw();}
+      if(!last||now-last>=10.5){time+=last?Math.min(.05,(now-last)/1000):0;last=now;draw();}
       frame=requestAnimationFrame(tick);
     };
     const schedule=()=>{

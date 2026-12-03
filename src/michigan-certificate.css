@@ -61,7 +61,7 @@ html[data-theme='light'] .michigan-certificate-dialog {
 }
 .michigan-certificate-overlay.is-closing { animation: michigan-backdrop-out 360ms cubic-bezier(.23, 1, .32, 1) both; }
 .michigan-certificate-overlay.is-closing .michigan-certificate-dialog { animation: michigan-certificate-out 360ms cubic-bezier(.23, 1, .32, 1) both; }
-@keyframes michigan-backdrop-in { from { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); } }
+@keyframes michigan-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes michigan-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes michigan-certificate-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
 @keyframes michigan-certificate-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }

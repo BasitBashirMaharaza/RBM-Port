@@ -70,8 +70,8 @@ export async function createHeroRobot(canvas){
  const easePose=q=>q*q*(3-2*q),smoothSpawn=easePose;
  const paint=now=>{
   frame=0;if(disposed||!visible||document.hidden)return;
-  if(motion.matches||now-last>=32){
-   const dt=Math.min(.06,(now-last)/1000||.033);last=now;gait+=dt;
+  if(motion.matches||!last||now-last>=10.5){
+   const dt=last?Math.min(.05,(now-last)/1000):1/90;last=now;gait+=dt;
    const t=now/1000,q=progress,quiet=motion.matches,blend=quiet?1:1-Math.exp(-dt*13);
    const rest=phase==='resting',sit=rest?1:phase==='sittingDown'?easePose(q):phase==='standingUp'?1-easePose(q):0;
    const walk=phase==='walking',climb=phase==='climbing',jump=phase==='jumping'||phase==='returning',launch=phase==='takeoff',land=phase==='landing';

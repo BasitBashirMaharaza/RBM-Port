@@ -23,7 +23,7 @@ function WrittenTitle(){
 
 export default memo(function BeyondCvSection(){
  const root=useRef(null),noteRefs=useRef([]),sound=useRef(null),[visible,setVisible]=useState(false),[inView,setInView]=useState(false),[pageVisible,setPageVisible]=useState(()=>!document.hidden),[collection,setCollection]=useState(null),[preview,setPreview]=useState(null),[trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(0),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(beyondBooks[2].entries.length-1);
- useEffect(()=>{const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){warmCollections(beyondBooks);observer.disconnect()}},{rootMargin:'2200px 0px'});observer.observe(root.current);return()=>observer.disconnect()},[]);
+ useEffect(()=>{const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){warmCollections(beyondBooks);observer.disconnect()}},{rootMargin:'900px 0px'});observer.observe(root.current);return()=>observer.disconnect()},[]);
  useEffect(()=>{const effects=createBeyondBookSound();sound.current=effects;return()=>{effects.dispose();sound.current=null}},[]);
  useEffect(()=>{const node=root.current,observer=new IntersectionObserver(([entry])=>{setInView(entry.isIntersecting);if(entry.isIntersecting)setVisible(true)},{threshold:.12});observer.observe(node);return()=>observer.disconnect()},[]);
  useEffect(()=>{const change=()=>setPageVisible(!document.hidden);document.addEventListener('visibilitychange',change);return()=>document.removeEventListener('visibilitychange',change)},[]);

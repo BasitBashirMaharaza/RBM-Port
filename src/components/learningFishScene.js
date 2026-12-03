@@ -40,7 +40,7 @@ export function createLearningFish(host){
  const preference=matchMedia('(prefers-reduced-motion: reduce)');let frame=0,last=0,time=0,visible=false,disposed=false,worldHeight=12;
  const paint=now=>{
   frame=0;if(disposed||!visible||document.hidden)return;
-  if(now-last>=1000/30||preference.matches){const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!preference.matches)time+=dt;
+  if(!last||now-last>=10.5||preference.matches){const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!preference.matches)time+=dt;
    fish.forEach(f=>{const phase=time*.2+f.index*1.8;f.group.position.set(f.x*20+Math.sin(phase)*.3,f.y*worldHeight+Math.cos(phase*.8)*.24,-1-f.index*.1);f.group.rotation.z=f.angle+Math.sin(phase)*.08;f.tail.rotation.z=-.65+Math.sin(time*2.2+f.index)*.13;f.fins.forEach((wing,i)=>wing.rotation.x=Math.sin(time*1.8+f.index+i)*.2);});renderer.render(scene,camera);}
   if(!preference.matches)frame=requestAnimationFrame(paint);
  };

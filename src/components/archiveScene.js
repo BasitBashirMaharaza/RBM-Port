@@ -44,7 +44,7 @@ export function createArchiveScene(host,projects,{onHover,onOpen,onReady,onError
  const lid=new THREE.Group();lid.position.set(0,1.69,-2.26);world.add(lid);box(lid,8.2,.16,4.6,0,.02,2.26,outer);box(lid,7.98,.045,4.33,0,-.081,2.26,inner);for(const x of [-4.04,4.04])box(lid,.012,.012,4.48,x,-.11,2.26,trim,.002);for(const z of [.045,4.48])box(lid,8.08,.012,.012,0,-.11,z,trim,.002);
  // The chart is printed on the lid's inside surface, so the real box geometry
  // naturally occludes it and the chart follows every hinge and turntable motion.
- const contributionCanvas=document.createElement('canvas');const contributionScale=innerWidth>700?2.56:1;contributionCanvas.width=1500*contributionScale;contributionCanvas.height=Math.round(740*contributionScale);
+ const contributionCanvas=document.createElement('canvas');const contributionScale=innerWidth>700?2:1;contributionCanvas.width=1500*contributionScale;contributionCanvas.height=Math.round(740*contributionScale);
  const contributionTexture=new THREE.CanvasTexture(contributionCanvas);contributionTexture.colorSpace=THREE.SRGBColorSpace;contributionTexture.anisotropy=quality.anisotropy;
  const contributionMaterial=new THREE.MeshBasicMaterial({map:contributionTexture,toneMapped:false});
  const contributionPanel=new THREE.Mesh(new THREE.PlaneGeometry(7.55,3.75),contributionMaterial);contributionPanel.rotation.x=Math.PI/2;contributionPanel.position.set(0,-.118,2.3);lid.add(contributionPanel);
@@ -124,10 +124,10 @@ export function createArchiveScene(host,projects,{onHover,onOpen,onReady,onError
    world.rotation.y=Math.sin(rotationTime*Math.PI*2/18)*THREE.MathUtils.degToRad(8)+scrollTurn;
    rotating=rotationRate>0||targetRate>0;
   }
-  // Keep continuous idle motion to 30fps; interactive file/lid motion stays uncapped.
-  if(moving||!rotating||now-lastRender>=1000/30){
+  // Target 90fps for smooth continuous idle turntable and interactive motion.
+  if(moving||!rotating||!lastRender||now-lastRender>=10.5){
    world.updateMatrixWorld();camera.updateMatrixWorld();
-   if(moving||(rotating&&now-lastShadow>=100)){renderer.shadowMap.needsUpdate=true;lastShadow=now;}
+   if(moving||(rotating&&now-lastShadow>=33)){renderer.shadowMap.needsUpdate=true;lastShadow=now;}
    renderer.render(scene,camera);lastRender=now;
   }
   interactive=openness>.72;

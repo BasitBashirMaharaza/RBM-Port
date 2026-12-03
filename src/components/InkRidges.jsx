@@ -61,19 +61,21 @@ export default function InkRidges() {
 
     const draw = (now = 0) => {
       if (!visible) return;
-      if (!reduced && compact && now - lastPaint < 32) {
+      if (!reduced && compact && lastPaint && now - lastPaint < 10.5) {
         frame = requestAnimationFrame(draw);
         return;
       }
+      const dt = lastPaint ? Math.min((now - lastPaint) / 1000, 0.05) : 1 / 90;
       lastPaint = now;
       const light = document.documentElement.dataset.theme === 'light';
       const ink = light ? '20, 29, 21' : '220, 220, 226';
       const accent = light ? '71, 120, 39' : '164, 166, 174';
       const scroll = window.scrollY / Math.max(1, document.documentElement.scrollHeight - height);
 
-      pointerX += (targetX - pointerX) * 0.045;
-      pointerY += (targetY - pointerY) * 0.045;
-      time += reduced ? 0 : compact ? 0.005 : 0.009;
+      const pointerEase = 1 - Math.exp(-2.7 * dt);
+      pointerX += (targetX - pointerX) * pointerEase;
+      pointerY += (targetY - pointerY) * pointerEase;
+      time += reduced ? 0 : (compact ? 0.3 : 0.54) * dt;
       context.clearRect(0, 0, width, height);
 
       const sunX = width * 0.79 + pointerX * 18;

@@ -52,10 +52,11 @@ export default function AuraBackground() {
       frame = 0;
       if (document.hidden) return;
       frame = requestAnimationFrame(paint);
-      if(now-last<33) return;
-      const dt=Math.min((now-last)/1000,.05); last=now;
+      if(last && now-last<10.5) return;
+      const dt=last ? Math.min((now-last)/1000,.05) : 1/90; last=now;
       if(document.documentElement.dataset.auraPaused!=='true') time+=dt;
-      pointer.x += (target.x-pointer.x)*.018; pointer.y += (target.y-pointer.y)*.018;
+      const ease = 1 - Math.exp(-.55*dt);
+      pointer.x += (target.x-pointer.x)*ease; pointer.y += (target.y-pointer.y)*ease;
       const w=canvas.width,h=canvas.height,light=document.documentElement.dataset.theme==='light';
       ctx.clearRect(0,0,w,h);
       const colors = light ? ['71,153,124','127,117,188','183,157,91'] : ['65,163,137','126,116,199','164,181,95'];

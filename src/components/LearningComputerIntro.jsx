@@ -6,15 +6,12 @@ import './learning-computer-intro.css';
 let entranceModule;
 const loadEntrance=()=>entranceModule||=(import('./learningComputerScene.js').catch(error=>{entranceModule=null;throw error}));
 
-// Restrict the scroll hold to the actual opening; every exit path releases it.
-function holdOpeningScroll(section,skip){
- const body=document.body,html=document.documentElement,overflow=body.style.overflow,gutter=html.style.scrollbarGutter;
- html.style.scrollbarGutter='stable';body.style.overflow='hidden';section.dataset.scrollLocked='true';
- const block=event=>{if(event.touches?.length>1)return;event.preventDefault()};
- const key=event=>{if(event.key==='Escape'){event.preventDefault();skip();return;}if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))event.preventDefault()};
- window.addEventListener('wheel',block,{passive:false,capture:true});window.addEventListener('touchmove',block,{passive:false,capture:true});window.addEventListener('keydown',key,true);
+// Allow Escape to skip the opening without locking page scroll.
+function holdOpeningScroll(_section,skip){
+ const key=event=>{if(event.key==='Escape'){event.preventDefault();skip();}};
+ window.addEventListener('keydown',key,true);
  let released=false;
- return()=>{if(released)return;released=true;window.removeEventListener('wheel',block,true);window.removeEventListener('touchmove',block,true);window.removeEventListener('keydown',key,true);body.style.overflow=overflow;html.style.scrollbarGutter=gutter;delete section.dataset.scrollLocked;};
+ return()=>{if(released)return;released=true;window.removeEventListener('keydown',key,true);};
 }
 
 export default function LearningComputerIntro({sectionRef,onComplete,onScreenFrame,onKeyboardOpen,onCameraSettled,keyboardView=false,standby=false}){

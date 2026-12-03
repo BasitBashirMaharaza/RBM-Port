@@ -62,8 +62,8 @@ export default function MoodFluidCursor({active,color,containerRef}){
   const draw=(shader,texture,target)=>{gl.useProgram(shader.p);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(shader.position);gl.vertexAttribPointer(shader.position,2,gl.FLOAT,false,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(shader.u.field,0);gl.uniform2f(shader.u.size,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,target)};
   const tick=now=>{
    frame=0;if(!enabled()||now-lastInput>2600){clear();return;}
-   frame=requestAnimationFrame(tick);if(now-last<32)return;
-   const dt=last?Math.min((now-last)/1000,.05):.032;last=now;
+   frame=requestAnimationFrame(tick);if(last&&now-last<10.5)return;
+   const dt=last?Math.min((now-last)/1000,.05):1/90;last=now;
    draw(programs[0],textures[0],targets[1]);const u=programs[0].u;
    gl.uniform4f(u.stroke,previous.x,previous.y,point.x,point.y);gl.uniform1f(u.dt,dt);gl.uniform1f(u.time,now*.001);gl.uniform1f(u.inject,pending?1:0);gl.drawArrays(gl.TRIANGLES,0,6);
    draw(programs[1],textures[1],null);const rgb=(state.current.color||'#b6c4a8').replace('#','').match(/../g).map(x=>parseInt(x,16)/255);

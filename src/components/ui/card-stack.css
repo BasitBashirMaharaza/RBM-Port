@@ -128,12 +128,13 @@
   inset: 0;
   overflow: hidden;
   perspective: 1600px;
-  background: rgba(5, 8, 12, 0);
-  -webkit-backdrop-filter: blur(0);
-  backdrop-filter: blur(0);
-  transition: background 760ms cubic-bezier(.22, 1, .36, 1), backdrop-filter 760ms cubic-bezier(.22, 1, .36, 1), -webkit-backdrop-filter 760ms cubic-bezier(.22, 1, .36, 1);
+  background: rgba(5, 8, 12, .42);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(.22, 1, .36, 1);
 }
-.experience-cinema-open { background: rgba(5, 8, 12, .42); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.experience-cinema-open { opacity: 1; }
 .experience-cinema-closing .experience-cinema-card { animation: experience-cinema-return 760ms linear both; }
 @keyframes experience-cinema-return { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
 .experience .experience-cinema-card {

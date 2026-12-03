@@ -64,8 +64,8 @@ html[data-theme='light'] .voice-vinyl-controls .voice-note-play { color:#f2f2ed;
 @media(hover:hover) and (pointer:fine) { .voice-vinyl-controls button:hover:not(:disabled),.voice-vinyl-close:hover { background:color-mix(in srgb,var(--voice-ink) 9%,transparent); }.voice-vinyl-controls .voice-note-play:hover:not(:disabled) { background:#d8d6eb;color:#151617;transform:translateY(-1px); } }
 .voice-note-overlay.is-closing .voice-note-player { animation:voice-content-out .32s ease both; }
 @keyframes voice-record-spin { to { transform:rotate(360deg); } }
-@keyframes voice-backdrop-in { from { background:rgba(7,8,16,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0); } }
-@keyframes voice-backdrop-out { to { background:rgba(7,8,16,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0); } }
+@keyframes voice-backdrop-in { from { opacity: 0; } }
+@keyframes voice-backdrop-out { to { opacity: 0; } }
 @keyframes voice-light-expand { from { opacity:0;clip-path:circle(0 at var(--voice-origin-x) var(--voice-origin-y)); } to { opacity:1;clip-path:circle(150vmax at var(--voice-origin-x) var(--voice-origin-y)); } }
 @keyframes voice-light-recede { to { opacity:0;clip-path:circle(0 at var(--voice-origin-x) var(--voice-origin-y)); } }
 @keyframes voice-light-ring { from { opacity:.9;clip-path:circle(0 at var(--voice-origin-x) var(--voice-origin-y)); } to { opacity:0;clip-path:circle(150vmax at var(--voice-origin-x) var(--voice-origin-y)); } }

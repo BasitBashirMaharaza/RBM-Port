@@ -773,9 +773,6 @@ function App() {
 
     let frame = 0, maxScroll = 0;
     const progress = document.querySelector('.scroll-progress span');
-    const parallax = Array.from(document.querySelectorAll('.orbital-scene,.contact-orb'));
-    // Root-level inherited variables invalidated the whole portfolio every scroll frame.
-    // Keep the identical visual values on the few elements that actually use them.
     document.documentElement.style.removeProperty('--scroll');
     document.documentElement.style.removeProperty('--scroll-y');
     const updateScroll = () => {
@@ -784,10 +781,6 @@ function App() {
         frame = 0;
         const position = window.scrollY;
         if (progress) progress.style.transform = `scaleX(${maxScroll > 0 ? position / maxScroll : 0})`;
-        parallax.forEach(node => {
-          const rate = node.classList.contains('contact-orb') ? -.025 : .025;
-          node.style.transform = `translateY(${position * rate}px)`;
-        });
       });
     };
     const measureScroll = () => {
