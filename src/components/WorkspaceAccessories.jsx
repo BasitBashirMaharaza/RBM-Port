@@ -1,5 +1,6 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import './workspace-accessories.css';
+import {createEmptyTeaSound} from './emptyTeaSound.js';
 
 const NOTE_KEY='basit-workspace-notebook-v1';
 function readNotebook(){
@@ -55,7 +56,8 @@ function DeskNotebook({initialPencil,onClose,onNote,onPencil,onTurn,frame}){
 }
 
 export default function WorkspaceAccessories({sectionRef,active}){
- const [desktop,setDesktop]=useState(()=>matchMedia('(min-width:601px)').matches);const enabled=active&&desktop;
+ const [desktop,setDesktop]=useState(()=>matchMedia('(min-width:601px)').matches);const enabled=active&&desktop;const teaSound=useRef(null);
+ useEffect(()=>{if(!enabled){teaSound.current?.stop();return;}const sound=createEmptyTeaSound();teaSound.current=sound;return()=>{sound.dispose();if(teaSound.current===sound)teaSound.current=null;};},[enabled]);
  const [layout,setLayout]=useState(null),[state,setState]=useState({level:100,growth:0,on:false,yaw:0,tilt:-.45,height:1,armAngle:.627,armReach:0,waterings:0}),[notebook,setNotebook]=useState(null),[notice,setNotice]=useState(''),[teaBusy,setTeaBusy]=useState(false),[waterBusy,setWaterBusy]=useState(false),[jugHeld,setJugHeld]=useState(false);const timer=useRef([]),stopJugRef=useRef(null),drag=useRef(null),moved=useRef(false),stateRef=useRef(state);stateRef.current=state;
  useEffect(()=>{const media=matchMedia('(min-width:601px)'),sync=()=>{setDesktop(media.matches);if(!media.matches)setNotebook(null);};media.addEventListener('change',sync);return()=>media.removeEventListener('change',sync);},[]);
  const command=(action,data={})=>sectionRef.current?.dispatchEvent(new CustomEvent('workspace:command',{detail:{action,...data}}));
@@ -65,7 +67,7 @@ export default function WorkspaceAccessories({sectionRef,active}){
  const turnUpdate=useRef(null);turnUpdate.current=direction=>command('book-turn',{direction});const [onTurn]=useState(()=>direction=>turnUpdate.current?.(direction));
  const notebookOpen=Boolean(notebook);useEffect(()=>{command('book-open',{open:notebookOpen});},[notebookOpen]);
  const wait=(fn,delay)=>{timer.current.push(setTimeout(fn,delay));};
- const sip=()=>{if(teaBusy)return;if(state.level===0){command('refill');setNotice('A fresh cup of tea.');return;}command('sip');setTeaBusy(true);setNotice('A little sip. A little pause.');wait(()=>setTeaBusy(false),1450);};
+ const sip=()=>{if(teaBusy)return;if(state.level===0){teaSound.current?.stop();command('refill');setNotice('A fresh cup of tea.');return;}const finalSip=state.level<=20;teaSound.current?.prepare();command('sip');setTeaBusy(true);setNotice('A little sip. A little pause.');wait(()=>{setTeaBusy(false);if(finalSip&&stateRef.current.level===0)teaSound.current?.play();},1450);};
  const jugStart=event=>{if(drag.current?.mode==='jug'||event.button!==0)return;event.preventDefault();drag.current={mode:'jug',id:event.pointerId,x:event.clientX,y:event.clientY,dx:0,dy:0};setJugHeld(true);command('jug-start');event.currentTarget.setPointerCapture(event.pointerId);};
  const jugMove=event=>{const start=drag.current;if(start?.mode!=='jug')return;start.dx=event.clientX-start.x;start.dy=event.clientY-start.y;command('jug-drag',{dx:start.dx,dy:start.dy});};
  const dropJug=()=>{command('jug-drop',{overPlant:false});setJugHeld(false);drag.current=null;setNotice('Lift the jug and move its spout beside the plant. Watering starts automatically.');};

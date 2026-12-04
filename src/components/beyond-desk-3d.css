@@ -1,0 +1,78 @@
+.bcv-desk-3d-host{position:absolute;inset:0;pointer-events:none;z-index:1}.bcv-desk-3d-host canvas{display:block;width:100%;height:100%}
+.bcv-ipad-section[data-desk3d=ready]{position:relative;min-height:100svh;padding:0;overflow:hidden;background:transparent;display:block}
+.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-desk{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;transform:none!important;perspective:none;z-index:2;pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-stage-wrap{position:absolute;inset:0 auto auto 0;width:900px;height:620px;min-height:0;aspect-ratio:auto;padding:0;margin:0;display:block;transform:var(--bcv-screen-matrix);transform-origin:0 0;perspective:none;pointer-events:auto}
+.bcv-ipad-section[data-desk3d=ready][data-sleeping=true] .bcv-ipad-stage-wrap{transform:none;inset:0;width:100%;height:100%;pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-ground-plane,.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-aura{display:none!important}
+.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-chassis{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none!important;transform:none!important;transition:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-chassis::before,.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-camera{display:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-screen{width:100%;height:100%;min-height:0;border:0;border-radius:16px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hologram-stage{position:absolute;inset:0;left:0;right:0;width:100%;height:100%;margin:0;padding:0;pointer-events:auto;animation:none;cursor:pointer}
+.bcv-ipad-section[data-desk3d=ready] .bcv-reference-scene{display:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-projected-title{position:absolute;left:var(--bcv-title-x,50%);top:var(--bcv-title-y,30%);width:max-content;max-width:95%;transform:translate(-50%,-50%);pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hologram-content{position:relative;inset:auto;width:auto;display:grid;gap:12px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hologram-title{font-size:clamp(40px,5.2vw,84px)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hologram-kicker{font-size:clamp(8px,.9vw,13px)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-reference-wake{position:absolute;left:var(--bcv-source-x,50%);top:var(--bcv-source-y,70%);width:max-content;transform:translate(-50%,-50%);font-size:clamp(10px,1vw,15px)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-desk-objects{position:absolute;inset:0;z-index:12;pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock{position:absolute;left:0;top:0;bottom:auto;width:300px;height:190px;max-width:none;transform:var(--bcv-clock-matrix);transform-origin:0 0;pointer-events:auto}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-face{position:absolute;inset:0;padding:0;width:100%;height:100%;aspect-ratio:auto;border:0;background:none;box-shadow:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-metal{display:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-glass{border:0;box-shadow:none;background:transparent;padding:12px 8px;border-radius:0;gap:6px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-time{font-size:52px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-eyebrow{font-size:10px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-date{font-size:12px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-weather{font-size:12px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-weather small{display:block;font-size:10px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-touch-hint{font-size:7px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls{display:block;width:100%;height:100%;font-size:12px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls output{font-size:43px;line-height:1.1;margin:6px 0}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls>div:first-child strong{font-size:9px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls>div:first-child button{font-size:22px;min-height:22px;height:22px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls label{display:flex;margin:4px 0 8px;gap:8px;justify-content:center}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls label>span{display:inline;font-size:9px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls input{width:47px;min-height:27px;height:27px;font-size:14px}.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls .bcv-clock-actions button{font-size:12px;min-height:30px;padding:4px 10px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-weather-credit{font-size:9px;top:100%}
+.bcv-ipad-section[data-desk3d=ready] .bcv-specs-case{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform:none;perspective:none;pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-base,.bcv-ipad-section[data-desk3d=ready] .bcv-case-hint,.bcv-ipad-section[data-desk3d=ready] .bcv-desk-stylus{display:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-glasses{position:absolute;inset:0 auto auto 0;width:320px;height:160px;transform:var(--bcv-case-matrix);transform-origin:0 0;border-radius:0;opacity:1;pointer-events:auto}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-glasses:disabled{pointer-events:none}.bcv-ipad-section[data-desk3d=ready] .bcv-case-glasses svg{visibility:hidden}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-lid{position:absolute;inset:0 auto auto 0;width:320px;height:160px;transform:var(--bcv-lid-matrix);transform-origin:0 0;background:none!important;border:0;box-shadow:none!important;border-radius:0;transition:none;pointer-events:auto}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-lid::before,.bcv-ipad-section[data-desk3d=ready] .bcv-case-lid::after,.bcv-ipad-section[data-desk3d=ready] .bcv-case-lid span{display:none}
+@media(max-width:600px){.bcv-ipad-section[data-desk3d=ready]{min-height:100svh}.bcv-ipad-section[data-desk3d=ready] .bcv-ipad-stage-wrap{width:430px;height:670px}.bcv-ipad-section[data-desk3d=ready] .bcv-projected-title{max-width:98%}.bcv-ipad-section[data-desk3d=ready] .bcv-hologram-title{font-size:clamp(32px,8vw,44px)}.bcv-ipad-section[data-desk3d=ready] .bcv-hologram-kicker{font-size:7px}}
+
+/* High-contrast vector typography on the clock's glass. */
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-glass{gap:5px;padding:8px 5px;color:#f8e5b7}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-time{font-size:61px;line-height:1.05;color:#ffe9bc;font-weight:500;letter-spacing:-.045em;text-shadow:0 0 12px #f3c36d22}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-eyebrow{font-size:12px;color:#b9c6ae;letter-spacing:.12em}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-date{font-size:15px;letter-spacing:.04em;color:#eadcb9}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-weather{font-size:15px;color:#cdd7c3;gap:8px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-weather small{font-size:12px;color:#c3ceb8;opacity:1}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-touch-hint{font-size:8px;color:#abb89e;opacity:.85}
+
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls .bcv-clock-actions button{font-size:16px;min-height:34px;padding:4px 12px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls input{font-size:18px;height:30px;min-height:30px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-clock-controls label>span{font-size:11px}
+
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-return{inset:0 auto auto 0;width:320px;height:160px;transform:var(--bcv-case-matrix);transform-origin:0 0}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-remove{font-size:17px;min-height:44px;padding:9px 16px;background:#203622b8;border-color:#bdba9777;color:#f2e8cf}
+
+/* The iPad is the focal plane. Peripheral text softens with the physical accessories. */
+.bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock{filter:blur(var(--bcv-peripheral-softness,0px));opacity:var(--bcv-peripheral-opacity,1)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock:hover,.bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock:focus-within{filter:none;opacity:1}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-return{filter:blur(var(--bcv-peripheral-softness,0px));opacity:var(--bcv-peripheral-opacity,1)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-case-return:focus-within,.bcv-ipad-section[data-desk3d=ready] .bcv-case-return:hover{filter:none;opacity:1}
+.bcv-stress-keys{position:absolute;left:30%;right:30%;bottom:0;display:flex;gap:7px;justify-content:center;pointer-events:none}
+.bcv-calm-key{width:44px;height:44px;min-height:0;border:1px solid #a8b79b;border-radius:8px;background:linear-gradient(#edf0e4,#c9d4bd);color:#4d6144;box-shadow:0 3px 0 #7f9272,0 6px 7px #0003;cursor:pointer;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.bcv-calm-key[aria-pressed=true]{box-shadow:0 1px 0 #7f9272}.bcv-calm-key:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-stress-keys{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-calm-key{position:absolute;inset:0 auto auto 0;width:64px;height:64px;border:0;border-radius:0;background:transparent;box-shadow:none;transform-origin:0 0;pointer-events:auto}
+.bcv-ipad-section[data-desk3d=ready] .bcv-calm-key>span{visibility:hidden}
+@media(max-width:600px){.bcv-stress-keys{left:5%;right:5%;bottom:8px}}
+
+.bcv-ipad-section:not([data-desk3d=ready]) .bcv-stress-keys{top:calc(100% + 20px);bottom:auto}
+@media(max-width:600px){.bcv-ipad-section:not([data-desk3d=ready]) .bcv-stress-keys{top:auto;bottom:110px}}
+
+/* PC: give the full tabletop more room; the opened tablet still fits the viewport. */
+@media(min-width:601px){
+ .bcv-ipad-section[data-desk3d=ready]{min-height:max(120svh,860px)}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-time{font-size:68px;font-weight:400}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-date{font-size:17px}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-touch-hint{display:none}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock:not([data-alarm=true]) .bcv-clock-eyebrow{opacity:.55;font-size:9px}
+}
+
+/* Keep every object crisp; depth comes from the physical scene and lighting. */
+.bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock,.bcv-ipad-section[data-desk3d=ready] .bcv-case-return{filter:none!important;opacity:1!important}
+
+/* The physical glass supplies the wake glow; never paint a viewport-sized glow on the desk. */
+.bcv-ipad-section[data-desk3d=ready] .bcv-wake-radiance{display:none!important}

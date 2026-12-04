@@ -1,9 +1,13 @@
-import {memo,useEffect,useRef,useState} from 'react';
+import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {beyondBooks} from './beyondCvData.js';
 import {warmCollections,warmBook} from './beyondMediaCache.js';
 import {createBeyondBookSound} from './beyondBookSound.js';
 import BeyondIpadAppView from './BeyondIpadApps.jsx';
+import BeyondDeskAccessories,{GlassesExperience} from './BeyondDeskAccessories.jsx';
 import './beyond-ipad.css';
+import './beyond-ipad-exterior.css';
+import './beyond-desk-accessories.css';
+import './beyond-desk-3d.css';
 
 const coverFor=entry=>entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`;
 const appMeta=[
@@ -49,16 +53,21 @@ function AppGlyph({index,className='bcv-app-glyph'}){
 }
 
 export default memo(function BeyondCvSection(){
- const root=useRef(null),screenRef=useRef(null),appRefs=useRef([]),sound=useRef(null),toastTimer=useRef(0),launchTimer=useRef(0),closeTimer=useRef(0),volTimer=useRef(0);
+ const deskScene=useRef(null),deskHost=useRef(null);
+ const root=useRef(null),screenRef=useRef(null),appRefs=useRef([]),sound=useRef(null),toastTimer=useRef(0),launchTimer=useRef(0),closeTimer=useRef(0),volTimer=useRef(0),wakeTimer=useRef(0),wakeRun=useRef(null),wakeOrigin=useRef(null),wakeBusy=useRef(false),wakeFocus=useRef(false);
  const [unlocked,setUnlocked]=useState(false),[launching,setLaunching]=useState(null),[closing,setClosing]=useState(null),[collection,setCollection]=useState(null),[toast,setToast]=useState('');
+ const [wakePhase,setWakePhase]=useState('idle');
+ const [glassesState,setGlassesState]=useState('idle'),[glassesOrigin,setGlassesOrigin]=useState(null),[warm,setWarm]=useState(false);
  const [volume,setVolume]=useState(0.7),[volumeHud,setVolumeHud]=useState(false),[volPulse,setVolPulse]=useState(0);
  const [clock,setClock]=useState(()=>new Date());
  const [trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(0),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(beyondBooks[2].entries.length-1);
 
+ useEffect(()=>{let cancelled=false,scene;const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();import('./beyondDeskScene.js').then(({createBeyondDeskScene})=>{if(cancelled)return;try{scene=createBeyondDeskScene(deskHost.current,root.current);deskScene.current=scene;}catch{root.current?.removeAttribute('data-desk3d');}});},{rootMargin:'800px'});observer.observe(root.current);return()=>{cancelled=true;observer.disconnect();scene?.dispose();deskScene.current=null;};},[]);
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){warmCollections(beyondBooks);observer.disconnect()}},{rootMargin:'900px 0px'});observer.observe(root.current);return()=>observer.disconnect()},[]);
+ useEffect(()=>{const node=root.current,observer=new IntersectionObserver(([entry])=>{node.dataset.hologramVisible=String(entry.isIntersecting);},{threshold:0});observer.observe(node);return()=>observer.disconnect();},[]);
  useEffect(()=>{const effects=createBeyondBookSound();sound.current=effects;return()=>{effects.dispose();sound.current=null}},[]);
  useEffect(()=>{const timer=setInterval(()=>setClock(new Date()),30000);return()=>clearInterval(timer)},[]);
- useEffect(()=>()=>{clearTimeout(toastTimer.current);clearTimeout(launchTimer.current);clearTimeout(closeTimer.current);clearTimeout(volTimer.current)},[]);
+ useEffect(()=>()=>{clearTimeout(toastTimer.current);clearTimeout(launchTimer.current);clearTimeout(closeTimer.current);clearTimeout(volTimer.current);clearTimeout(wakeTimer.current);wakeRun.current?.cancel()},[]);
 
  const showToast=text=>{
   setToast(text);
@@ -77,14 +86,50 @@ export default memo(function BeyondCvSection(){
   volTimer.current=setTimeout(()=>setVolumeHud(false),2100);
  };
 
- const unlockIpad=()=>{
-  sound.current?.unlock();
-  sound.current?.play('select');
-  warmCollections(beyondBooks);
-  setUnlocked(true);
+ // Complete both the lettering and the rendered light absorption before revealing the OS.
+ useEffect(()=>{
+  if(wakePhase!=='radiating')return;
+  let cancelled=false;
+  const frame=requestAnimationFrame(()=>{
+   const lettering=root.current?.querySelector('.bcv-hologram-content');
+   const animations=lettering?.getAnimations()||[];
+   const textFinished=animations.length?Promise.all(animations.map(animation=>animation.finished.catch(()=>{}))):new Promise(resolve=>{wakeTimer.current=setTimeout(resolve,1000);});
+   const lightFinished=deskScene.current?.finishAbsorption()||Promise.resolve();
+   Promise.all([textFinished,lightFinished]).then(()=>{if(!cancelled){setUnlocked(true);setWakePhase('opening');}});
+  });
+  return()=>{cancelled=true;cancelAnimationFrame(frame);clearTimeout(wakeTimer.current);};
+ },[wakePhase]);
+ // The light leads; then the camera arcs from the desk plane into an overhead view.
+ useLayoutEffect(()=>{
+  if(wakePhase!=='opening')return;
+  if(deskScene.current){let cancelled=false;deskScene.current.setAwake(true).then(()=>{if(!cancelled){wakeBusy.current=false;setWakePhase('idle');}});return()=>{cancelled=true;};}
+  const node=root.current.querySelector('.bcv-ipad-desk'),origin=wakeOrigin.current;
+  if(!node||!origin){wakeBusy.current=false;setWakePhase('idle');return;}
+  const finalTransform=getComputedStyle(node).transform;
+  const target=node.getBoundingClientRect(),tablet=root.current.querySelector('.bcv-ipad-chassis').getBoundingClientRect(),scale=origin.width*.70/tablet.width;
+  const dx=origin.left+origin.width*.5-(target.left+target.width*.5),dy=origin.top+origin.height*.714-(target.top+target.height*.5);
+  const angle=Math.acos(Math.min(.95,Math.max(.05,origin.height*.23/(tablet.height*scale))))*180/Math.PI;
+  const from=`perspective(2200px) translate3d(${dx}px,${dy}px,0) rotateX(${angle}deg) scale(${scale})`;
+  const animation=node.animate([{transform:from,opacity:0},{transform:from,opacity:1,offset:.05},{transform:finalTransform,opacity:1}],{duration:820,easing:'cubic-bezier(.23,1,.32,1)',fill:'both'});
+  wakeRun.current=animation;
+  animation.finished.then(()=>{if(wakeRun.current!==animation)return;wakeRun.current=null;animation.cancel();wakeBusy.current=false;setWakePhase('idle');}).catch(()=>{});
+  if(wakeFocus.current)root.current.querySelector('.bcv-app-btn')?.focus({preventScroll:true});
+  return()=>{if(wakeRun.current===animation)wakeRun.current=null;animation.cancel();};
+ },[wakePhase]);
+ useEffect(()=>{if(unlocked&&matchMedia('(min-width:601px)').matches)root.current?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});},[unlocked]);
+ const unlockIpad=event=>{
+  if(wakeBusy.current||unlocked)return;
+  sound.current?.unlock();sound.current?.play('select');warmCollections(beyondBooks);
+  wakeFocus.current=event?.detail===0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||wakeFocus.current){setUnlocked(true);return;}
+  wakeBusy.current=true;wakeOrigin.current=root.current.querySelector('.bcv-hologram-stage')?.getBoundingClientRect();
+  if(wakeOrigin.current&&!deskScene.current)root.current.style.setProperty('--bcv-absorb-y',`${wakeOrigin.current.height*.43}px`);
+  setWakePhase('radiating');
+
  };
 
  const lockIpad=()=>{
+  clearTimeout(wakeTimer.current);wakeRun.current?.cancel();wakeRun.current=null;wakeBusy.current=false;setWakePhase('idle');
   sound.current?.unlock();
   sound.current?.play('select');
   clearTimeout(launchTimer.current);
@@ -140,52 +185,63 @@ export default memo(function BeyondCvSection(){
 
  const timeLabel=clock.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 
- return <section id="beyond-cv" ref={root} className="bcv-ipad-section" aria-labelledby="beyond-cv-title">
-  <div className="bcv-ipad-topline">
-   <span>05 — BEYOND THE CV</span>
-   <span>{unlocked?(collection!==null?'IPADOS · TAP HOME BAR TO RETURN':'IPADOS · TAP ANY APP TO EXPLORE'):'CLICK TO WAKE IPAD'}</span>
-  </div>
+ return <section id="beyond-cv" ref={root} className="bcv-ipad-section" data-sleeping={!unlocked} data-waking={wakePhase} aria-labelledby="beyond-cv-title">
+  <div ref={deskHost} className="bcv-desk-3d-host" aria-hidden="true"/>
 
   <div className={`bcv-ipad-desk${unlocked?' is-unlocked':' is-sleeping'}`}>
+   <BeyondDeskAccessories glassesState={glassesState} onRemove={()=>{const target=root.current.querySelector('.bcv-case-glasses');if(target)setGlassesOrigin(target.getBoundingClientRect());setGlassesState('taking-off');}} onWear={rect=>{setGlassesOrigin(rect);setGlassesState('putting-on');}}/>
    <div className="bcv-ipad-stage-wrap">
     <div className="bcv-ground-plane" aria-hidden="true"/>
     <div className="bcv-ipad-aura" aria-hidden="true"/>
 
-    {!unlocked&&(
-     <button type="button" className="bcv-hologram-stage" onClick={unlockIpad} aria-label="Wake iPad and explore Beyond the CV">
-      <svg className="bcv-hologram-svg" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true">
+    {(!unlocked||wakePhase==='opening')&&(
+     <button type="button" className="bcv-hologram-stage" aria-hidden={unlocked||undefined} tabIndex={unlocked?-1:0} onClick={unlockIpad} aria-label="Wake iPad and explore Beyond the CV">
+      <svg className="bcv-reference-scene" viewBox="0 0 1024 520" fill="none" aria-hidden="true">
        <defs>
-        <linearGradient id="bcv-g-lime" x1="0" y1="1" x2="0" y2="0">
-         <stop offset="0%" stopColor="#b8f56f" stopOpacity="0.62"/>
-         <stop offset="45%" stopColor="#9be255" stopOpacity="0.28"/>
-         <stop offset="100%" stopColor="#b8f56f" stopOpacity="0"/>
-        </linearGradient>
-        <linearGradient id="bcv-g-indigo" x1="0" y1="1" x2="0" y2="0">
-         <stop offset="0%" stopColor="#8588f2" stopOpacity="0.52"/>
-         <stop offset="50%" stopColor="#757ae6" stopOpacity="0.22"/>
-         <stop offset="100%" stopColor="#8588f2" stopOpacity="0"/>
-        </linearGradient>
-        <linearGradient id="bcv-g-white" x1="0" y1="1" x2="0" y2="0">
-         <stop offset="0%" stopColor="#eef2fa" stopOpacity="0.55"/>
-         <stop offset="48%" stopColor="#d8e2f4" stopOpacity="0.24"/>
-         <stop offset="100%" stopColor="#eef2fa" stopOpacity="0"/>
-        </linearGradient>
-        <filter id="bcv-holo-blur" x="-20%" y="-20%" width="140%" height="140%">
-         <feGaussianBlur stdDeviation="16"/>
-        </filter>
+        <linearGradient id="bcv-metal" x1="150" y1="410" x2="875" y2="410" gradientUnits="userSpaceOnUse"><stop stopColor="#141619"/><stop offset=".012" stopColor="#939699"/><stop offset=".035" stopColor="#4b4e51"/><stop offset=".12" stopColor="#424548"/><stop offset=".5" stopColor="#202225"/><stop offset=".89" stopColor="#34373a"/><stop offset=".976" stopColor="#888b8e"/><stop offset="1" stopColor="#141619"/></linearGradient>
+        <linearGradient id="bcv-glass" x1="512" y1="310" x2="512" y2="427" gradientUnits="userSpaceOnUse"><stop stopColor="#060909"/><stop offset=".48" stopColor="#080c0e"/><stop offset="1" stopColor="#010203"/></linearGradient>
+        <linearGradient id="bcv-rim" x1="512" y1="308" x2="512" y2="430" gradientUnits="userSpaceOnUse"><stop stopColor="#333b32" stopOpacity=".5"/><stop offset=".5" stopColor="#040505"/><stop offset="1" stopColor="#b2b5ba" stopOpacity=".5"/></linearGradient>
+        <radialGradient id="bcv-floor"><stop stopColor="#777c8b" stopOpacity=".19"/><stop offset="1" stopColor="#777c8b" stopOpacity="0"/></radialGradient>
+        <linearGradient id="bcv-ray-green" x1="0" y1="1" x2="0" y2="0"><stop stopColor="#d6ff94" stopOpacity="0"/><stop offset=".13" stopColor="#bded7a" stopOpacity=".82"/><stop offset=".46" stopColor="#a8d66c" stopOpacity=".55"/><stop offset="1" stopColor="#a8d66c" stopOpacity="0"/></linearGradient>
+        <linearGradient id="bcv-ray-lavender" x1="0" y1="1" x2="0" y2="0"><stop stopColor="#aab5e2" stopOpacity="0"/><stop offset=".15" stopColor="#c4ccef" stopOpacity=".75"/><stop offset=".48" stopColor="#9296c5" stopOpacity=".46"/><stop offset="1" stopColor="#9296c5" stopOpacity="0"/></linearGradient>
+        <linearGradient id="bcv-ray-white" x1="0" y1="1" x2="0" y2="0"><stop stopColor="#e0f4e6" stopOpacity="0"/><stop offset=".13" stopColor="#e0f4e6" stopOpacity=".82"/><stop offset=".47" stopColor="#d1e7e2" stopOpacity=".32"/><stop offset="1" stopColor="#d1e7e2" stopOpacity="0"/></linearGradient>
+        <filter id="bcv-soft-rays" x="-50%" y="-30%" width="200%" height="170%"><feGaussianBlur stdDeviation="11"/></filter>
+        <filter id="bcv-fine-rays" x="-100%" y="-30%" width="300%" height="170%"><feGaussianBlur stdDeviation="4.5"/></filter>
+        <filter id="bcv-contact-shadow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
        </defs>
-       <g filter="url(#bcv-holo-blur)">
-        <polygon points="210,410 340,410 230,20 75,20" fill="url(#bcv-g-lime)"/>
-        <polygon points="295,410 395,410 325,35 205,35" fill="url(#bcv-g-lime)" opacity="0.72"/>
-        <polygon points="365,410 535,410 560,30 340,30" fill="url(#bcv-g-indigo)"/>
-        <polygon points="500,410 615,410 690,30 570,30" fill="url(#bcv-g-white)" opacity="0.88"/>
-        <polygon points="565,410 690,410 825,20 675,20" fill="url(#bcv-g-white)" opacity="0.75"/>
+       <ellipse cx="512" cy="416" rx="510" ry="130" fill="url(#bcv-floor)"/>
+       <ellipse cx="512" cy="435" rx="359" ry="13" fill="#000" opacity=".85" filter="url(#bcv-contact-shadow)"/>
+       <path d="M154 409Q154 403 169 401L855 401Q870 403 870 409L870 423Q870 432 845 433L179 433Q154 432 154 423Z" fill="url(#bcv-metal)" stroke="#73777a" strokeOpacity=".3"/>
+       <path d="M241 318Q248 310 265 310H759Q776 310 783 318L868 407Q878 418 849 419H175Q146 418 156 407Z" fill="#010202" stroke="url(#bcv-rim)" strokeWidth="2"/>
+       <path d="M254 321Q259 317 270 317H754Q765 317 770 321L845 403Q851 409 836 409H188Q173 409 179 403Z" fill="url(#bcv-glass)"/>
+       <path d="M160 420Q166 423 185 423H839Q859 423 866 420" stroke="#c4c8ce" strokeOpacity=".17"/>
+       <g className="bcv-reference-beams">
+        <g filter="url(#bcv-soft-rays)">
+         <g className="bcv-ray-flow bcv-ray-flow-green">
+         <path d="M281 378 206 65 272 65 368 378Z" fill="url(#bcv-ray-green)"/>
+         <path d="M324 379 282 116 335 116 402 379Z" fill="url(#bcv-ray-green)" opacity=".75"/>
+         <path d="M385 381 355 160 390 160 437 381Z" fill="url(#bcv-ray-white)"/>
+         </g>
+         <g className="bcv-ray-flow bcv-ray-flow-lavender">
+         <path d="M429 382 397 164 598 123 573 382Z" fill="url(#bcv-ray-lavender)" opacity=".7"/>
+         <path d="M567 381 622 114 692 92 633 381Z" fill="url(#bcv-ray-lavender)"/>
+         <path d="M627 380 697 71 768 65 692 380Z" fill="url(#bcv-ray-lavender)" opacity=".88"/>
+         </g>
+        </g>
+        <g className="bcv-ray-flow bcv-ray-flow-fine" filter="url(#bcv-fine-rays)">
+         <path d="M313 372 246 114 258 114 334 372Z" fill="url(#bcv-ray-green)"/>
+         <path d="M397 379 373 190 384 190 419 379Z" fill="url(#bcv-ray-white)"/>
+         <path d="M593 378 631 161 648 146 610 378Z" fill="url(#bcv-ray-white)"/>
+         <path d="M672 374 722 143 738 123 690 374Z" fill="url(#bcv-ray-lavender)"/>
+        </g>
        </g>
       </svg>
-      <span className="bcv-hologram-content">
+      <span className="bcv-wake-radiance" aria-hidden="true"/>
+      <span className="bcv-projected-title"><span className="bcv-hologram-content">
        <span className="bcv-hologram-kicker">THE THINGS THAT NEVER FIT ON A CV</span>
        <h2 id="beyond-cv-title" className="bcv-hologram-title">Beyond <em>the CV</em></h2>
-      </span>
+      </span></span>
+      <span className="bcv-reference-wake">Click to explore</span>
      </button>
     )}
 
@@ -197,9 +253,9 @@ export default memo(function BeyondCvSection(){
 
      <div ref={screenRef} className={`bcv-ipad-screen${unlocked?' is-unlocked':' is-off'}`}>
       {!unlocked?(
-       <button type="button" className="bcv-off-glass" onClick={unlockIpad} aria-label="Click to wake iPad">
+       <button type="button" className="bcv-off-glass" onClick={unlockIpad} aria-label="Click to explore">
         <span className="bcv-off-reflection" aria-hidden="true"/>
-        <span className="bcv-off-wake-label">Click to wake iPad</span>
+        <span className="bcv-off-wake-label">Click to explore</span>
        </button>
       ):(
        <>
@@ -315,5 +371,6 @@ export default memo(function BeyondCvSection(){
     </div>
    </div>
   </div>
+  <GlassesExperience sectionRef={root} state={glassesState} setState={setGlassesState} origin={glassesOrigin} warm={warm} setWarm={setWarm}/>
  </section>;
 });

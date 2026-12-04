@@ -1,0 +1,93 @@
+/* Objects share the iPad camera and retain real space around the glass. */
+.bcv-desk-objects{position:absolute;inset:0;pointer-events:none;z-index:10;transform-style:flat}
+.bcv-desk-objects button,.bcv-desk-objects input,.bcv-desk-objects a{pointer-events:auto;touch-action:manipulation}
+.bcv-desk-objects button:focus-visible,.bcv-remove-glasses:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.bcv-ipad-desk.is-sleeping{width:min(1600px,100%,calc((100svh - 100px) * 2.3))}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-stage{left:12%;right:12%;width:76%}
+.bcv-ipad-desk.is-unlocked{width:min(1480px,100%)}
+.bcv-ipad-desk.is-unlocked .bcv-ipad-stage-wrap{width:70%;margin:auto}
+.bcv-desk-clock{position:absolute;left:0;top:64%;width:19%;max-width:280px;pointer-events:auto;z-index:4;transform:perspective(900px) rotateY(12deg) rotateZ(-3deg);transform-origin:50% 100%;color:#efe1bb}
+.bcv-clock-face{position:relative;display:block;aspect-ratio:1.62;width:100%;padding:7%;border:1px solid #cabd9466;border-radius:19px;background:linear-gradient(140deg,#a7a58d,#575c52 25%,#242b28 70%,#7d8171);box-shadow:-8px -6px 0 #7e8272,-10px -7px 1px #a6a78a,0 4px 2px #0008,0 9px 18px #0006;cursor:pointer;color:inherit;isolation:isolate}
+.bcv-clock-metal{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(91deg,#fff0 0px,#ffffff09 1px,#0000 2px,#00000014 3px);pointer-events:none}
+.bcv-clock-glass{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:4px;border:1px solid #c6b98c88;border-radius:13px;background:linear-gradient(128deg,#ffffff0e,transparent 43%),#080e0c;box-shadow:inset 0 1px 4px #000,0 0 0 2px #121b16,inset 0 -1px 2px #c4b08333}
+.bcv-clock-eyebrow{font:8px/1.4 'DM Mono',monospace;letter-spacing:.14em;color:#a9b197}
+.bcv-clock-time{font:400 clamp(20px,2.75vw,41px)/1.05 Manrope,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#f3dfb5;text-shadow:0 0 15px #e9bb661c;white-space:nowrap}
+.bcv-clock-time small{font:400 .36em/1 Manrope,sans-serif;letter-spacing:0;vertical-align:top;margin-left:4px}
+.bcv-clock-date{font:8px/1.4 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.bcv-clock-weather{display:flex;gap:7px;align-items:center;font:9px/1.4 Manrope,sans-serif;color:#b3bea9}
+.bcv-clock-weather small{font-size:8px;opacity:.7}
+.bcv-clock-controls{position:absolute;z-index:12;top:auto;bottom:calc(100% + 18px);left:0;width:max(100%,230px);padding:14px;border:1px solid color-mix(in srgb,var(--text) 20%,transparent);border-radius:14px;background:color-mix(in srgb,var(--bg) 95%,transparent);box-shadow:0 10px 28px #0003;color:var(--text);font:12px/1.4 Manrope,sans-serif;transform:rotateZ(3deg)}
+.bcv-clock-controls>div:first-child{display:flex;align-items:center;justify-content:space-between}.bcv-clock-controls button{min-height:30px;border:1px solid var(--line-strong);border-radius:7px;background:transparent;color:inherit;padding:4px 9px;font:inherit;cursor:pointer}
+.bcv-clock-controls>div:first-child button{border:0;font-size:20px;padding:0 5px}.bcv-clock-controls label{display:flex;align-items:center;gap:8px;margin-top:12px}.bcv-clock-controls input{width:45px;min-height:30px;border:1px solid var(--line-strong);border-radius:5px;background:transparent;color:inherit;font:inherit;text-align:center}.bcv-clock-controls label>span{font-size:9px;opacity:.6}
+.bcv-clock-controls output{display:block;margin:10px 0;font:28px/1.2 Manrope,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.bcv-clock-actions{display:flex;gap:6px;flex-wrap:wrap}.bcv-clock-actions button:first-child{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.bcv-clock-controls>small,.bcv-clock-controls>a{display:block;margin-top:10px;font-size:9px;color:var(--muted);text-decoration:none}
+.bcv-desk-clock[data-alarm=true] .bcv-clock-face{border-color:#e3cb8d;box-shadow:-8px -6px 0 #7e8272,0 0 20px #e3cb8d66}
+.bcv-specs-case{position:absolute;right:-1%;top:68%;width:21%;height:20%;max-width:315px;perspective:800px;transform:rotateZ(7deg);pointer-events:none}
+.bcv-case-base{position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,#667354,#253b2c 25%,#0c2015 75%,#465438);border:1px solid #a99c68;box-shadow:0 5px 0 #142319,0 8px 3px #0007,0 13px 20px #0005}
+.bcv-case-lining{position:absolute;inset:7px;border:1px solid #857a51;border-radius:18px;background:radial-gradient(ellipse,#232a24,#0e1510);box-shadow:inset 0 2px 6px #000a}
+.bcv-case-lid{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:1px solid #b3a87588;border-radius:24px;background:radial-gradient(ellipse at 30% 5%,#60724e99,transparent 70%),repeating-linear-gradient(22deg,#ffffff04 0 1px,#00000005 1px 3px),linear-gradient(#3d5038,#203c2b 65%,#182c1e);box-shadow:inset 0 2px 2px #ffffff22,0 3px 1px #0e1e14;transform-origin:50% 2%;transition:transform 650ms cubic-bezier(.23,1,.32,1),box-shadow 300ms ease;color:#b6b286;cursor:pointer;backface-visibility:visible}
+.bcv-case-stitch{position:absolute;inset:6px;border:1px dashed #b1a67999;border-radius:18px;pointer-events:none}.bcv-case-emblem{font:italic 21px/1 Newsreader,Georgia,serif;letter-spacing:.04em;opacity:.7}
+.bcv-specs-case[data-open=true] .bcv-case-lid{transform:rotateX(116deg);box-shadow:inset 0 2px 12px #0006;background:linear-gradient(#263026,#141e16)}
+.bcv-specs-case[data-open=true] .bcv-case-emblem{opacity:0}
+.bcv-case-glasses{position:absolute;inset:8%;z-index:2;width:84%;height:84%;padding:0;border:0;background:transparent;cursor:pointer;transition:opacity 160ms ease;transform:rotate(-2deg)}
+.bcv-case-glasses svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #000b)}
+.bcv-specs-case:not([data-glasses=idle]) .bcv-case-glasses{opacity:0;pointer-events:none}
+.bcv-case-glasses:disabled{pointer-events:none}.bcv-case-hint{position:absolute;top:calc(100% + 13px);left:0;width:100%;text-align:center;color:var(--muted);font:12px/1.4 'iPad Hand',cursive;opacity:0;transition:opacity 150ms ease;pointer-events:none}
+@media(hover:hover){.bcv-specs-case:hover .bcv-case-hint{opacity:.8}}.bcv-specs-case:focus-within .bcv-case-hint{opacity:.8}
+.bcv-desk-stylus{position:absolute;left:28%;top:92%;width:40%;height:14px;border-radius:99px;background:linear-gradient(#fff,#e3e6dc 30%,#aeb5a5 70%,#f0f1e9);box-shadow:0 5px 4px #0006;transform:rotate(-2deg);pointer-events:none}
+.bcv-desk-stylus::before{content:'';position:absolute;right:100%;top:0;width:24px;height:14px;background:linear-gradient(#fcfcf5,#c7cdbc);clip-path:polygon(0 50%,100% 0,100% 100%)}.bcv-desk-stylus span{position:absolute;right:18px;top:0;height:100%;width:1px;background:#a6ad9a77}
+.bcv-ipad-desk.is-unlocked .bcv-desk-clock{top:40%;width:15%;transform:perspective(900px) rotateX(10deg) rotateZ(-5deg)}
+.bcv-ipad-desk.is-unlocked .bcv-specs-case{right:0;top:47%;width:16%;height:20%;transform:rotateZ(7deg)}
+.bcv-ipad-desk.is-unlocked .bcv-desk-stylus{top:calc(100% + 24px);left:34%;width:32%;height:12px}
+.bcv-warm-view{position:absolute;inset:0;z-index:30;pointer-events:none;background:#e6a54d;mix-blend-mode:multiply;opacity:0;transition:opacity 500ms ease;backdrop-filter:sepia(.32) saturate(.85);-webkit-backdrop-filter:sepia(.32) saturate(.85)}
+.bcv-warm-view[data-active=true]{opacity:.23}
+.bcv-glasses-flight{position:absolute;left:15%;top:37%;width:70%;z-index:35;pointer-events:none;transform-origin:50% 50%;filter:drop-shadow(0 16px 26px #0005)}
+.bcv-glasses-flight svg{display:block;width:100%;height:auto}
+.bcv-remove-glasses{position:absolute;z-index:40;right:24px;top:24px;display:flex;gap:16px;align-items:center;min-height:40px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:30px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);color:var(--text);font:12px/1.4 Manrope,sans-serif;cursor:pointer}
+@media(max-width:760px){
+ .bcv-clock-time{font-size:clamp(17px,3.5vw,30px)}.bcv-clock-eyebrow{font-size:6px}.bcv-clock-date{font-size:7px}.bcv-clock-weather{font-size:8px;gap:3px}.bcv-clock-weather small{display:none}.bcv-clock-glass{gap:3px}.bcv-clock-face{border-radius:13px}.bcv-clock-glass{border-radius:8px}
+ .bcv-clock-controls{width:220px}.bcv-case-base,.bcv-case-lid{border-radius:16px}.bcv-case-stitch{border-radius:11px}.bcv-case-lining{border-radius:10px;inset:5px}.bcv-case-emblem{font-size:15px}
+}
+@media(max-width:600px){
+ .bcv-ipad-desk.is-sleeping .bcv-ipad-stage-wrap{aspect-ratio:auto;height:min(650px,calc(100svh - 100px));min-height:480px}
+ .bcv-ipad-desk.is-sleeping .bcv-hologram-stage{left:0;right:0;width:100%;height:calc(100% - 130px)}
+ .bcv-desk-clock,.bcv-ipad-desk.is-unlocked .bcv-desk-clock{left:5%;top:auto;bottom:0;width:36%;max-width:none;transform:rotateZ(-3deg)}
+ .bcv-specs-case,.bcv-ipad-desk.is-unlocked .bcv-specs-case{right:3%;top:auto;bottom:6px;width:38%;height:80px;transform:rotateZ(5deg)}
+ .bcv-clock-face{aspect-ratio:1.55}.bcv-clock-time{font-size:27px}.bcv-clock-weather small{display:block}.bcv-clock-eyebrow{font-size:7px}.bcv-clock-glass{gap:3px}.bcv-clock-date{font-size:8px}
+ .bcv-desk-stylus{top:auto;bottom:140px;left:28%;width:42%;height:9px}.bcv-desk-stylus::before{height:9px;width:15px}
+ .bcv-ipad-desk.is-unlocked .bcv-ipad-stage-wrap{width:100%;padding-bottom:155px}
+ .bcv-ipad-desk.is-unlocked .bcv-desk-stylus{top:auto;bottom:125px;left:28%;width:42%;height:9px}
+ .bcv-clock-controls{top:auto;bottom:calc(100% + 16px);width:225px;left:-5px}
+ .bcv-remove-glasses{right:12px;top:14px;font-size:11px;min-height:36px}.bcv-glasses-flight{left:3%;width:94%;top:40%}
+}
+@media(prefers-reduced-motion:reduce){.bcv-case-lid,.bcv-warm-view,.bcv-case-glasses{transition:none}}
+
+@media(min-width:601px){.bcv-ipad-desk.is-sleeping .bcv-desk-clock{left:1.5%;width:17%}.bcv-ipad-desk.is-sleeping .bcv-specs-case{right:1.5%;width:19%}}
+/* Machined titanium, smoked glass, and an integrated touch display. */
+.bcv-clock-face{border-radius:24px;padding:7%;border-color:#e3d7a6aa;background:linear-gradient(140deg,#e1dec6 0%,#8e9382 7%,#4c554a 20%,#202b25 48%,#9ca68e 90%,#e1dec6);box-shadow:-6px -5px 0 #7c8876,-9px -7px 0 #b0b39a,0 2px 0 #dfd9b080,0 5px 4px #17231c88,0 10px 14px #0004,inset 1px 1px 1px #ffffffaa,inset -1px -1px 1px #101c16}
+.bcv-clock-metal{background:repeating-linear-gradient(3deg,#ffffff00 0 2px,#ffffff05 2px 3px,#00000003 3px 4px);border-radius:inherit}
+.bcv-clock-glass{width:100%;height:100%;padding:9px 5px;color:#e9d9ac;border:1px solid #ae9a5f;border-radius:17px;background:linear-gradient(130deg,#ffffff12 0%,transparent 31%,transparent 72%,#8c9d7a0a),radial-gradient(ellipse at 50% 90%,#16281d,#040a07 80%);box-shadow:0 0 0 2px #101a13,0 0 0 3px #c7b68155,inset 0 2px 6px #000;overflow:hidden}
+.bcv-clock-display-button{cursor:pointer;pointer-events:auto}.bcv-clock-touch-hint{font:5px/1 'DM Mono',monospace;letter-spacing:.15em;opacity:.4}
+.bcv-clock-eyebrow{font-size:6px;letter-spacing:.2em}.bcv-clock-time{font-weight:400;letter-spacing:-.065em}.bcv-clock-date{font-size:7px}.bcv-clock-weather{font-size:8px}.bcv-clock-weather small{font-size:6px}
+.bcv-desk-clock[data-expanded=true] .bcv-clock-glass{padding:8px}
+.bcv-clock-controls{position:static;inset:auto;width:100%;min-width:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;color:#eadcb4;font-size:9px;line-height:1.2}
+.bcv-clock-controls>div:first-child strong{font:6px/1.2 'DM Mono',monospace;letter-spacing:.13em;font-weight:400;opacity:.7}.bcv-clock-controls>div:first-child button{font-size:16px;min-height:16px;padding:0 5px;line-height:1}
+.bcv-clock-controls output{font-size:clamp(23px,2.5vw,36px);line-height:1;letter-spacing:-.04em;margin:3px 0 5px;text-align:center;text-shadow:0 0 14px #d7b87822}
+.bcv-clock-controls label{margin:0 0 5px;justify-content:center;gap:7px}.bcv-clock-controls label>span{font:6px/1 'DM Mono',monospace;letter-spacing:.08em}.bcv-clock-controls input{width:35px;min-height:21px;height:21px;border-color:#c4b58233;border-radius:4px;background:#ffffff08;color:inherit;font-size:10px}
+.bcv-clock-actions{justify-content:center;gap:4px}.bcv-clock-controls .bcv-clock-actions button{font-size:8px;min-height:23px;padding:3px 8px;border-color:#d2c39244;background:#ffffff08;color:#e9d9ac;border-radius:5px}.bcv-clock-controls .bcv-clock-actions button:first-child{background:#b4c6a2;color:#18251a;border-color:transparent}
+.bcv-weather-credit{position:absolute;left:0;top:calc(100% + 10px);width:100%;text-align:center;color:var(--muted);font:6px/1.4 'DM Mono',monospace;opacity:.6;text-decoration:none}
+/* Rounded leather shell, padded suede interior, seam piping, and brass knuckles. */
+.bcv-case-base{border-radius:30px;background:linear-gradient(168deg,#556046,#16291d 28%,#0b1910 85%,#4a573b);border-color:#887f545c;box-shadow:0 4px 0 #0b1810,0 6px 1px #3b4b3166,0 9px 10px #0005,inset 0 1px 1px #b5bc9277}
+.bcv-case-lining{inset:7px;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#343b30 0%,#1c261c 60%,#070f09 100%);box-shadow:inset 0 5px 9px #000a,inset 0 -2px 5px #8c957d22;border-color:#81774d77}
+.bcv-case-lid{border-radius:30px;border-color:#b9aa715c;background:radial-gradient(ellipse at 50% -20%,#89947388,transparent 85%),linear-gradient(170deg,#4a5b3f,#213c29 52%,#0f2418);box-shadow:inset 0 2px 2px #c9d2b244,inset 0 -3px 5px #081a11aa,0 2px 0 #9a936148,0 5px 2px #0b1811}
+.bcv-case-lid::before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.4' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+.bcv-case-lid::after{content:'';position:absolute;left:39%;right:39%;top:-2px;height:5px;border-radius:4px;background:repeating-linear-gradient(90deg,#a39560 0 12%,#e8d7a2 13% 24%,#675d37 25% 27%);box-shadow:0 1px 2px #0006}
+.bcv-case-stitch{inset:8px;border-radius:23px;border:1px dashed #c0b38a99;box-shadow:0 0 0 3px #0e1e1322;opacity:.8}.bcv-case-piping{position:absolute;inset:3px;border:1px solid #c2b78422;border-radius:26px;pointer-events:none}
+.bcv-case-emblem{display:inline-grid;place-items:center;width:31px;height:25px;font:italic 16px/1 Newsreader,Georgia,serif;letter-spacing:-.06em;color:#b6aa76;text-shadow:0 -1px 1px #132316,0 1px 1px #a1ac7d55;opacity:.8}
+.bcv-specs-case[data-open=true] .bcv-case-lid{background:radial-gradient(ellipse at 50% 55%,#35402e,#0d190f 90%);box-shadow:inset 0 3px 9px #0008,0 0 0 1px #c4b58044}
+@media(max-width:600px){.bcv-clock-face{border-radius:18px;aspect-ratio:1.45;padding:7%}.bcv-clock-glass{border-radius:12px;padding:7px 4px;gap:3px}.bcv-clock-time{font-size:25px}.bcv-clock-touch-hint{font-size:4px}.bcv-desk-clock[data-expanded=true] .bcv-clock-glass{padding:6px}.bcv-clock-controls output{font-size:25px;margin:2px 0 4px}.bcv-clock-controls label{margin-bottom:4px;gap:4px}.bcv-clock-controls .bcv-clock-actions button{font-size:7px;min-height:21px;padding:2px 6px}.bcv-case-lid,.bcv-case-base{border-radius:23px}.bcv-case-stitch{inset:6px;border-radius:17px}.bcv-case-piping{border-radius:20px}.bcv-case-lining{border-radius:17px}}
+@media(max-width:600px){.bcv-clock-controls{display:grid;grid-template-columns:1fr 1fr;gap:2px}.bcv-clock-controls>div:first-child,.bcv-clock-controls .bcv-clock-actions{grid-column:1/-1}.bcv-clock-controls>div:first-child button{min-height:12px;height:12px;font-size:14px}.bcv-clock-controls output{margin:2px 0;font-size:22px;align-self:center}.bcv-clock-controls label{display:grid;justify-items:center;gap:2px;margin:0}.bcv-clock-controls label>span:first-child{font-size:5px}.bcv-clock-controls label>span:last-child{display:none}.bcv-clock-controls input{width:32px;min-height:19px;height:19px;font-size:9px}.bcv-clock-controls .bcv-clock-actions button{min-height:19px;font-size:7px}}
+
+.bcv-case-return{position:absolute;inset:8%;z-index:4;display:grid;place-items:center;pointer-events:none}
+.bcv-case-remove{display:flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:8px 12px;border:1px solid #b9b19566;border-radius:18px;background:#1b2e20b3;color:#eadfc5;font:12px/1.3 Manrope,sans-serif;cursor:pointer;pointer-events:auto;white-space:nowrap}
+.bcv-case-remove:focus-visible{outline:2px solid #dcebbf;outline-offset:3px}.bcv-case-remove span{font-size:16px}

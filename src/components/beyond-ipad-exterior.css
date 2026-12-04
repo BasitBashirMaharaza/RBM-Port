@@ -1,0 +1,105 @@
+/* Reference-matched sleeping exterior. The existing unlocked iPad is unchanged. */
+.bcv-ipad-section[data-sleeping=true]{padding:14px 16px 0;background:transparent;color:var(--text);border-top:0}
+.bcv-ipad-section[data-sleeping=true] .bcv-ipad-topline{width:100%;max-width:1600px;margin:0 auto;padding:0 0 13px;border-color:#ffffff25;color:#777c80;font:400 clamp(9px,1.25vw,13px)/1.2 'DM Mono',monospace;letter-spacing:0}
+.bcv-ipad-desk.is-sleeping{width:min(1400px,100%)}
+.bcv-ipad-desk.is-sleeping .bcv-ipad-stage-wrap{display:block;min-height:0;aspect-ratio:1024/520;perspective:none}
+.bcv-ipad-desk.is-sleeping .bcv-ground-plane,.bcv-ipad-desk.is-sleeping .bcv-ipad-aura{display:none}
+.bcv-ipad-desk.is-sleeping .bcv-ipad-chassis{position:absolute;inset:0;opacity:0;pointer-events:none;visibility:hidden}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0;display:block;animation:bcv-reference-enter 640ms cubic-bezier(.23,1,.32,1) both;isolation:isolate;border-radius:0}
+.bcv-reference-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-content{position:absolute;top:21.5%;left:0;width:100%;gap:14px;pointer-events:none}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-kicker{font:400 clamp(9px,1.4vw,19px)/1.3 'DM Mono',monospace;letter-spacing:0;color:#c5dc94;text-shadow:0 0 16px #a6d86a25}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-title{font:400 clamp(30px,6.35vw,89px)/1.05 Manrope,sans-serif;letter-spacing:-.035em;color:#f6f6f6;text-shadow:0 0 30px #c4ccef22;white-space:nowrap}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-title em{font:italic 400 1.08em/1 Newsreader,Georgia,serif;letter-spacing:-.025em}
+.bcv-reference-wake{position:absolute;top:68.8%;left:0;width:100%;color:#b4b9c0;font:400 clamp(9px,1.4vw,19px)/1.3 Manrope,sans-serif;letter-spacing:-.03em;pointer-events:none;text-shadow:0 0 15px #d6e1ec77}
+.bcv-reference-beams{animation:bcv-reference-glow 7s ease-in-out infinite alternate;transform-origin:50% 73%}
+.bcv-hologram-stage:focus-visible{outline:2px solid #c5dc94;outline-offset:-4px}
+@keyframes bcv-reference-enter{from{opacity:0}to{opacity:1}}
+@keyframes bcv-reference-glow{from{opacity:.86;transform:scaleX(.99)}to{opacity:1;transform:scaleX(1.01)}}
+@media(max-width:600px){
+ .bcv-ipad-section[data-sleeping=true]{padding:16px 8px 10px}
+ .bcv-ipad-section[data-sleeping=true] .bcv-ipad-topline{font-size:8px;padding:0 5px 12px}
+ .bcv-ipad-section[data-sleeping=true] .bcv-ipad-topline span:last-child{display:inline;font-size:7px}
+ .bcv-ipad-desk.is-sleeping .bcv-ipad-stage-wrap{aspect-ratio:1024/760}
+ .bcv-reference-scene{top:20%;height:72%}
+ .bcv-ipad-desk.is-sleeping .bcv-hologram-content{top:29%;gap:12px}
+ .bcv-ipad-desk.is-sleeping .bcv-hologram-kicker{font-size:clamp(7px,1.9vw,11px)}
+ .bcv-ipad-desk.is-sleeping .bcv-hologram-title{font-size:clamp(27px,7.8vw,46px)}
+ .bcv-reference-wake{top:69.5%;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.bcv-reference-beams,.bcv-ipad-desk.is-sleeping .bcv-hologram-stage{animation:none}}
+
+/* A complete viewport for the projection, without an external label strip. */
+.bcv-ipad-section[data-sleeping=true]{box-sizing:border-box;display:grid;place-items:center;min-height:100svh;padding:clamp(32px,7svh,80px) 16px}
+.bcv-ipad-desk.is-sleeping{width:min(1400px,100%,calc((100svh - 100px) * 1.969));margin:auto}
+.bcv-reference-beams{animation:none}
+.bcv-ray-flow{transform-box:view-box;transform-origin:50% 73%;animation:bcv-ray-flow 6s ease-in-out infinite alternate;animation-play-state:paused}
+.bcv-ray-flow-lavender{animation-name:bcv-ray-flow-lavender;animation-duration:7s;animation-delay:-3s}
+.bcv-ray-flow-fine{animation-name:bcv-ray-flow-fine;animation-duration:5s;animation-delay:-2s}
+.bcv-ipad-section[data-hologram-visible=true] .bcv-ray-flow{animation-play-state:running}
+@keyframes bcv-ray-flow{from{opacity:.7;transform:skewX(-2deg) scaleY(.96)}to{opacity:1;transform:skewX(2deg) scaleY(1.06)}}
+@keyframes bcv-ray-flow-lavender{from{opacity:1;transform:skewX(2deg) scaleY(1.04)}to{opacity:.68;transform:skewX(-2deg) scaleY(.96)}}
+@keyframes bcv-ray-flow-fine{from{opacity:.6;transform:translateX(-5px) scaleY(.94)}to{opacity:1;transform:translateX(5px) scaleY(1.08)}}
+@media(max-width:600px){
+ .bcv-ipad-section[data-sleeping=true]{padding:40px 8px}
+ .bcv-ipad-desk.is-sleeping{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.bcv-ray-flow{animation:none;opacity:1}}
+
+/* Reveal the same continuous aura used by the rest of the portfolio. */
+.bcv-ipad-desk.is-sleeping .bcv-hologram-title{color:var(--text)}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-kicker{color:var(--accent)}
+.bcv-reference-beams{mix-blend-mode:screen}
+html[data-theme='light'] .bcv-reference-beams{mix-blend-mode:normal}
+html[data-theme='light'] .bcv-ipad-desk.is-sleeping .bcv-hologram-title{text-shadow:0 1px 24px #f3f2eb55}
+
+/* Wake: light and lettering overlap, then an overhead camera arc reveals the OS. */
+.bcv-ipad-section{box-sizing:border-box;display:grid;place-items:center;min-height:100svh;padding:clamp(32px,7svh,80px) 16px}
+.bcv-wake-radiance{position:absolute;inset:8% 12% 20%;pointer-events:none;background:radial-gradient(ellipse at 35% 80%,#c9f58b99,transparent 50%),radial-gradient(ellipse at 70% 75%,#c4ccef99,transparent 55%);opacity:0;transform-origin:50% 90%}
+.bcv-ipad-section[data-waking=radiating] .bcv-wake-radiance{animation:bcv-wake-light 500ms ease-out both}
+.bcv-ipad-section[data-waking=radiating] .bcv-reference-beams{animation:bcv-wake-beams 500ms cubic-bezier(.23,1,.32,1) both}
+.bcv-ipad-section[data-waking=radiating] .bcv-hologram-content{animation:bcv-wake-title 300ms 70ms ease-out both}
+.bcv-ipad-section[data-waking=radiating] .bcv-reference-wake{transition:opacity 120ms ease-out;opacity:0}
+.bcv-ipad-section[data-waking=radiating] .bcv-hologram-stage{animation:none;cursor:progress}
+.bcv-ipad-section[data-waking=opening] .bcv-ipad-chassis{transition:none;transform:none}
+.bcv-ipad-section[data-waking=opening] .bcv-hologram-stage{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;animation:bcv-wake-handoff 120ms ease-out both;pointer-events:none;z-index:8}
+.bcv-ipad-section[data-waking=opening] .bcv-hologram-content,.bcv-ipad-section[data-waking=opening] .bcv-reference-wake{opacity:0}
+@keyframes bcv-wake-light{0%{opacity:0;transform:scale(.96)}65%{opacity:.95;transform:scale(1.12)}100%{opacity:.65;transform:scale(1.2)}}
+@keyframes bcv-wake-beams{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.12,1.18)}100%{opacity:.4;transform:scale(1.18,1.23)}}
+@keyframes bcv-wake-title{to{opacity:0;transform:translateY(-10px) scale(1.025)}}
+@keyframes bcv-wake-handoff{from{opacity:1}to{opacity:0}}
+@media(max-width:600px){.bcv-ipad-section{padding:40px 8px}}
+@media(prefers-reduced-motion:reduce){.bcv-wake-radiance,.bcv-ipad-section[data-waking] .bcv-reference-beams,.bcv-ipad-section[data-waking] .bcv-hologram-content{animation:none}}
+
+/* Carry the surface and tablet together: the camera moves, not the hardware. */
+.bcv-ipad-section[data-waking=opening] .bcv-ipad-desk{transform-origin:50% 50%;transform-style:preserve-3d}
+.bcv-ipad-section[data-waking=opening] .bcv-ground-plane{display:block;opacity:.5;inset:30% -35% -30%;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--text) 10%,transparent),transparent 70%);transition:none}
+.bcv-ipad-section[data-waking=opening] .bcv-hologram-stage{display:none}
+
+/* The projection is drawn back into its source before the camera turns overhead. */
+.bcv-ipad-section[data-waking=radiating] .bcv-wake-radiance{animation:bcv-wake-absorb-light 1000ms cubic-bezier(.77,0,.175,1) both;transform-origin:50% 94%}
+.bcv-ipad-section[data-waking=radiating] .bcv-reference-beams{animation:bcv-wake-absorb-rays 1000ms cubic-bezier(.77,0,.175,1) both;transform-origin:50% 73%}
+.bcv-ipad-section[data-waking=radiating] .bcv-hologram-content{animation:bcv-wake-absorb-title 1000ms cubic-bezier(.77,0,.175,1) both;transform-origin:50% 50%}
+@keyframes bcv-wake-absorb-light{0%{opacity:0;transform:scale(1)}22%{opacity:1;transform:scale(1.08)}80%{opacity:.9;transform:scale(.4,.08)}100%{opacity:0;transform:scale(.2,.02)}}
+@keyframes bcv-wake-absorb-rays{0%{opacity:1;transform:scale(1)}22%{opacity:1;transform:scale(1.06,1.06)}82%{opacity:.9;transform:scale(.5,.09)}100%{opacity:0;transform:scale(.3,.015)}}
+@keyframes bcv-wake-absorb-title{0%{opacity:1;transform:translateY(0) scale(1)}72%{opacity:.8;transform:translateY(calc(var(--bcv-absorb-y) * .92)) scale(.2)}100%{opacity:0;transform:translateY(var(--bcv-absorb-y)) scale(.05)}}
+@media(prefers-reduced-motion:reduce){.bcv-ipad-section[data-waking=radiating] .bcv-wake-radiance,.bcv-ipad-section[data-waking=radiating] .bcv-reference-beams,.bcv-ipad-section[data-waking=radiating] .bcv-hologram-content{animation:none}}
+
+/* A nearby overhead camera keeps the opened device resting on the same surface. */
+.bcv-ipad-desk.is-unlocked{transform:perspective(2200px) rotateX(12deg) rotateZ(-1deg);transform-origin:50% 50%;transform-style:preserve-3d}
+.bcv-ipad-desk.is-unlocked .bcv-ipad-stage-wrap{perspective:none}
+.bcv-ipad-section .bcv-ipad-desk.is-unlocked .bcv-ipad-chassis{transform:none;box-shadow:0 2px 0 #656b70,0 4px 0 #3d4247,0 6px 0 #171b1e,0 8px 5px #0007,0 12px 22px #0005,inset 0 1px 0 #ffffff44,inset 1px 0 1px #ffffff22}
+html[data-theme='light'] .bcv-ipad-section .bcv-ipad-desk.is-unlocked .bcv-ipad-chassis{box-shadow:0 2px 0 #73797d,0 4px 0 #4a5054,0 6px 0 #24292b,0 8px 5px #171b163d,0 12px 22px #171b162b,inset 0 1px 0 #ffffff66,inset 1px 0 1px #ffffff33}
+.bcv-ipad-section .bcv-ipad-desk.is-unlocked .bcv-ground-plane{display:block;opacity:1;inset:-18% -16% -20%;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,color-mix(in srgb,var(--text) 6%,transparent),transparent 68%);mask-image:none;-webkit-mask-image:none;transform:translateZ(-9px);transition:none}
+.bcv-ipad-desk.is-unlocked .bcv-ipad-aura{opacity:.35}
+@font-face{font-family:'iPad Hand';src:url('/fonts/beyond-caveat-latin.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-title{font-family:'iPad Hand',Caveat,cursive;font-size:clamp(42px,7.7vw,108px);font-weight:600;line-height:1;letter-spacing:-.025em}
+.bcv-ipad-desk.is-sleeping .bcv-hologram-title em{font:inherit}
+@media(max-width:600px){
+ .bcv-ipad-desk.is-unlocked{transform:perspective(2200px) rotateX(8deg) rotateZ(-.5deg)}
+ .bcv-ipad-desk.is-sleeping .bcv-hologram-title{font-size:clamp(36px,10.2vw,58px)}
+}
+
+/* Rasterize the OS as one glass surface before applying the camera perspective. */
+.bcv-ipad-section .bcv-ipad-desk.is-unlocked,.bcv-ipad-section[data-waking=opening] .bcv-ipad-desk{transform-style:flat}
+.bcv-ipad-section .bcv-ipad-desk.is-unlocked .bcv-ipad-chassis{transform-style:flat}
