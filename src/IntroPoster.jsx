@@ -3,6 +3,15 @@ import { createPortal } from 'react-dom';
 import './intro-poster.css';
 
 const VIDEO_SOURCE = '/portfolio-intro.mp4';
+function fitIntroVideo(panel,video){
+ if(!panel)return;
+ const ratio=video?.videoWidth&&video?.videoHeight?video.videoWidth/video.videoHeight:16/9;
+ const availableWidth=Math.max(1,innerWidth-32),availableHeight=Math.max(1,(window.visualViewport?.height||innerHeight)-32);
+ const width=Math.min(1120,availableWidth,Math.max(1,(availableHeight-4)*ratio+4));
+ panel.style.setProperty('--intro-open-width',width+'px');
+ panel.style.setProperty('--intro-open-height',((width-4)/ratio+4)+'px');
+}
+
 let soundContext;
 let robotSoundContext;
 
@@ -223,8 +232,11 @@ export default function IntroPoster({ navigationCollapsed=false, heroMode=false,
         modalRef.current?.focus({ preventScroll: true });
       }
     };
+    const fit=()=>fitIntroVideo(modalRef.current,playerRef.current);
+    fit();window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
     document.addEventListener('keydown', onKey);
     return () => {
+      window.removeEventListener('resize',fit);window.visualViewport?.removeEventListener('resize',fit);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = priorBodyOverflow;
       root.style.overflow = priorRootOverflow;
@@ -253,7 +265,7 @@ export default function IntroPoster({ navigationCollapsed=false, heroMode=false,
         style={{ '--poster-x': `${overlay.origin.x}px`, '--poster-y': `${overlay.origin.y}px`, '--poster-width': `${overlay.origin.width}px`, '--poster-height': `${overlay.origin.height}px` }}
         onTransitionEnd={(event) => { if (event.target === event.currentTarget && event.propertyName === 'transform' && closingRef.current) finishClose(); }}>
         <div className="intro-video-poster-copy">{!heroMode&&<RobotFace />}</div>
-        <video ref={playerRef} src={VIDEO_SOURCE} controls playsInline preload="metadata" aria-label="Portfolio introduction video" />
+        <video ref={playerRef} src={VIDEO_SOURCE} controls playsInline preload="metadata" onLoadedMetadata={event=>fitIntroVideo(modalRef.current,event.currentTarget)} aria-label="Portfolio introduction video" />
       </div>
     </div>, document.body)}
   </>;

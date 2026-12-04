@@ -36,3 +36,8 @@
 .contact-bird-host{display:contents}
 .contact-bird-host.is-perched{display:block;position:absolute;inset:0 auto auto 0;width:0;height:0;z-index:5;pointer-events:none}
 .contact-bird-host.is-perched .contact-journey-bird{position:absolute;will-change:auto}
+
+.contact-journey-bird[data-phase='buddy'] .contact-journey-idle{animation:bird-buddy-dance 880ms ease-in-out infinite}
+.contact-journey-bird[data-phase='buddy'] .contact-journey-wing{animation:contact-perch-wave 880ms ease-in-out infinite}
+@keyframes bird-buddy-dance{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.contact-journey-bird[data-phase='buddy']{display:block}.contact-journey-bird[data-phase='buddy'] *{animation:none!important}}

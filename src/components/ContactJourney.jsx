@@ -20,6 +20,7 @@ export default function ContactJourney({onRevealEmail}){
    html.style.scrollBehavior=job.behavior;delete html.dataset.contactJourney;
    portalHost.classList.remove('is-perched');document.body.appendChild(portalHost);
    node.hidden=true;node.style.opacity='';node.dataset.phase='';delete node.dataset.action;node.tabIndex=-1;node.setAttribute('aria-hidden','true');
+   if(job.navBird)job.navBird.style.visibility=job.navVisibility;job.onFinish?.();
    job.button?.classList.remove('contact-journey-arrived');if(notice.current)notice.current.textContent='';
   };
   const tween=(job,duration,draw)=>new Promise(resolve=>{
@@ -154,6 +155,36 @@ export default function ContactJourney({onRevealEmail}){
    }))return;
    window.scrollTo({top:0,behavior:'instant'});stop();character.style.transform='';targetButton()?.focus({preventScroll:true});
   };
+  // Reuse the same bird and cancellation clock as the guided contact flight.
+  const visitBuddy=async({detail})=>{
+   stop();sound.unlock();
+   const navBird=document.querySelector('[data-contact-flight-target] > svg'),from=navBird?.getBoundingClientRect();
+   if(!from||!from.width||!detail.getPoint?.()){detail.onFinish?.();return;}
+   const job={phase:'buddy',id:detail.id,frame:0,behavior:html.style.scrollBehavior,width:innerWidth,reduced:motion.matches,navBird,navVisibility:navBird.style.visibility,onFinish:detail.onFinish};current=job;
+   html.dataset.contactJourney='running';navBird.style.visibility='hidden';
+   node.hidden=false;node.tabIndex=-1;node.setAttribute('aria-hidden','true');node.dataset.phase='flying';node.style.opacity='1';
+   const home=()=>{const r=navBird.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};};
+   const origin=home();let previous=origin;
+   const fly=(start,getTarget,duration)=>tween(job,job.reduced?80:duration,(u)=>{
+    const target=getTarget();if(!target)throw new Error('Missing bird perch');
+    const point={x:start.x+(target.x-start.x)*u,y:start.y+(target.y-start.y)*u-Math.sin(Math.PI*u)*Math.min(65,innerHeight*.1)};
+    const facing=point.x-previous.x<0?-1:1;character.style.transform=`scaleX(${facing})`;
+    position(point.x,point.y,job.reduced?0:Math.sin(Math.PI*u)*(facing*12));previous=point;
+   });
+   // The SVG feet are below its centre; align the feet to the real projected hand.
+   const handPoint=()=>{const p=detail.getPoint();return p&&{x:p.x+2,y:p.y-7};};
+   detail.onStage?.('arriving');
+   if(!await fly(origin,handPoint,1550))return;
+   node.dataset.phase='buddy';character.style.transform='scaleX(1)';detail.onStage?.('visiting');sound.play('look');
+   if(!await tween(job,5000,()=>{const p=handPoint();position(p.x,p.y);}))return;
+   const departure=handPoint();node.dataset.phase='returning';detail.onStage?.('returning');
+   if(!await fly(departure,home,1550))return;
+   // Let the robot finish its wave after its friend has reached the taskbar.
+   node.hidden=true;navBird.style.visibility=job.navVisibility;
+   if(!await tween(job,600,()=>{}))return;stop();
+  };
+  const buddy=event=>{visitBuddy(event).catch(stop);};
+  const cancelBuddy=event=>{if(current?.phase==='buddy'&&current.id===event.detail?.id)stop();};
   const start=()=>{launch().catch(stop);};
   const interrupt=()=>{if(current?.phase!=='perched')stop();};
   const key=event=>{if(current?.phase==='perched'){if(event.key==='Escape'&&!root?.inert)stop();return;}if(current&&['Escape','Tab',' ','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(event.key))stop();};
@@ -179,8 +210,8 @@ export default function ContactJourney({onRevealEmail}){
   const noticeCursor=event=>{if(event.pointerType==='mouse')gesture('look',true);};
   const soundPreference=new MutationObserver(()=>{if(html.dataset.sound==='off')sound.stop();});soundPreference.observe(html,{attributes:true,attributeFilter:['data-sound']});
   node.addEventListener('pointerdown',rememberPointer);node.addEventListener('click',greet);node.addEventListener('dblclick',doubleGreet);node.addEventListener('pointerenter',noticeCursor);
-  window.addEventListener(CONTACT_JOURNEY,start);window.addEventListener('wheel',interrupt,{passive:true});window.addEventListener('touchstart',interrupt,{passive:true});window.addEventListener('pointerdown',interrupt,{passive:true});window.addEventListener('keydown',key);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',visibility);motion.addEventListener('change',preference);
-  return()=>{stop();sound.dispose();soundPreference.disconnect();node.removeEventListener('pointerdown',rememberPointer);node.removeEventListener('click',greet);node.removeEventListener('dblclick',doubleGreet);node.removeEventListener('pointerenter',noticeCursor);window.removeEventListener(CONTACT_JOURNEY,start);window.removeEventListener('wheel',interrupt);window.removeEventListener('touchstart',interrupt);window.removeEventListener('pointerdown',interrupt);window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);motion.removeEventListener('change',preference);};
+  window.addEventListener('portfolio:robot-buddy',buddy);window.addEventListener('portfolio:robot-buddy-cancel',cancelBuddy);window.addEventListener(CONTACT_JOURNEY,start);window.addEventListener('wheel',interrupt,{passive:true});window.addEventListener('touchstart',interrupt,{passive:true});window.addEventListener('pointerdown',interrupt,{passive:true});window.addEventListener('keydown',key);window.addEventListener('resize',resize);document.addEventListener('visibilitychange',visibility);motion.addEventListener('change',preference);
+  return()=>{window.removeEventListener('portfolio:robot-buddy',buddy);window.removeEventListener('portfolio:robot-buddy-cancel',cancelBuddy);stop();sound.dispose();soundPreference.disconnect();node.removeEventListener('pointerdown',rememberPointer);node.removeEventListener('click',greet);node.removeEventListener('dblclick',doubleGreet);node.removeEventListener('pointerenter',noticeCursor);window.removeEventListener(CONTACT_JOURNEY,start);window.removeEventListener('wheel',interrupt);window.removeEventListener('touchstart',interrupt);window.removeEventListener('pointerdown',interrupt);window.removeEventListener('keydown',key);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visibility);motion.removeEventListener('change',preference);};
  },[portalHost]);
  return createPortal(<><button ref={bird} type="button" className="contact-journey-bird" hidden aria-label="Bird by Email. Double-click or double-tap to fly back to top, or press Enter." title="Double-click or double-tap to fly back to top" data-sound="silent" tabIndex={-1}>
   <svg viewBox="0 0 24 24" aria-hidden="true"><g className="contact-journey-idle">

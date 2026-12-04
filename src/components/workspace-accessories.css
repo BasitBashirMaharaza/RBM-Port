@@ -1,0 +1,145 @@
+.workspace-accessory-controls{position:absolute;inset:0;z-index:5;pointer-events:none}.workspace-accessory-controls[hidden]{display:none}
+.workspace-object{position:absolute;transform:translate(-50%,-50%);width:90px;height:90px;padding:0;border:0;border-radius:25%;background:none;color:var(--text);pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.workspace-object:focus-visible{outline:1px dashed var(--accent);outline-offset:5px}.workspace-object:disabled{cursor:wait}.workspace-object:active{scale:1!important}
+.workspace-object>span{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:160px;font:italic 15px/1.4 'Newsreader',Georgia,serif;color:var(--text);text-shadow:0 1px 5px var(--bg);opacity:.75;transition:opacity 160ms ease;pointer-events:none}
+.workspace-object small{display:block;font:8px/1.5 'DM Mono',monospace;opacity:.6}.workspace-lamp{touch-action:none;width:90px;height:75px}.workspace-plant{width:100px;height:110px}.workspace-water{width:56px;height:60px}.workspace-water>span{top:115%}.workspace-plant>span{display:none}.workspace-book{width:140px;height:65px}.workspace-pencil{width:44px;height:44px}.workspace-pencil>span{display:none}.workspace-smile{width:32px;height:32px;min-height:32px}
+@media(hover:hover) and (pointer:fine){.workspace-object:hover>span{opacity:1}.workspace-pencil:hover>span{display:block}}
+.workspace-notebook-dialog{position:fixed;inset:0;width:min(960px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:8px;border:1px solid #6a7b57;border-radius:15px;background:#5d7350;color:#34422e;overflow:auto;scrollbar-width:none;box-shadow:0 32px 100px #0007;animation:workspace-book-in 280ms cubic-bezier(.23,1,.32,1) both}
+.workspace-notebook-dialog::-webkit-scrollbar{display:none}.workspace-notebook-dialog::backdrop{background:#101a15a8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.workspace-notebook-dialog.is-closing{animation:workspace-book-out 220ms ease-out both}
+.workspace-open-notebook{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;border-radius:8px;background:#f1e5c9;box-shadow:inset 0 0 16px #715b2924;min-height:min(550px,75dvh)}
+.workspace-notebook-close{position:absolute;z-index:2;right:10px;top:10px;width:32px;height:32px;border:1px solid #6b775d55;border-radius:50%;background:#f5ebd3;color:#34422e;cursor:pointer;font-size:21px}
+.workspace-note-from-basit{position:relative;padding:48px 35px 35px;background:linear-gradient(90deg,transparent 93%,#6b59382b);border-right:1px solid #8b7a5733}.workspace-note-from-basit>span:first-child{font:9px/1.5 'DM Mono',monospace;letter-spacing:.14em}.workspace-note-from-basit h2{font:italic 46px/1.2 Newsreader,Georgia,serif;margin:12px 0 35px}.workspace-note-from-basit p{font:32px/1.6 Caveat,cursive;margin:0 0 35px}.workspace-note-from-basit small{font:12px/1.6 Manrope,sans-serif;opacity:.6}.workspace-notebook-signature{display:block;margin-top:25px;font:32px/1.3 Caveat,cursive}
+.workspace-your-page{display:flex;flex-direction:column;min-width:0;padding:42px 26px 20px;background:linear-gradient(90deg,#6b593812,transparent 8%)}.workspace-your-page header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-right:24px}.workspace-your-page h3{font:27px/1.3 Caveat,cursive;margin:0}.workspace-pencil-tool{display:flex;align-items:center;gap:5px;padding:8px;border:1px solid #65785060;border-radius:7px;background:#e7ddc4;color:#34422e;font:10px/1.3 Manrope,sans-serif;min-height:36px;cursor:pointer}.workspace-pencil-tool[aria-pressed=true]{background:#506840;color:#f4e8cf}.workspace-pencil-tool svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.4}
+.workspace-note-modes{display:flex;align-items:center;gap:5px;margin:20px 0 8px}.workspace-note-modes button,.workspace-page-status button{padding:6px 10px;border:1px solid #6b775d33;border-radius:5px;background:none;color:inherit;font:10px/1.3 Manrope,sans-serif;cursor:pointer;min-height:30px}.workspace-note-modes button[aria-pressed=true]{background:#65785020}.workspace-note-modes>span{margin-left:auto;font:9px/1.4 'DM Mono',monospace;opacity:.6}
+.workspace-notebook-paper{position:relative;flex:1;min-height:250px;background:repeating-linear-gradient(transparent 0 31px,#a99d782e 31px 32px);border-top:1px solid #a99d7833}
+.workspace-notebook-paper textarea{display:block;width:100%;height:100%;min-height:290px;resize:none;padding:5px 6px;border:0;background:transparent;color:#34422e;font:24px/32px Caveat,cursive;outline:none;border-radius:0;scrollbar-width:none}.workspace-notebook-paper textarea::placeholder{color:#798169}.workspace-notebook-paper textarea[readonly]{cursor:default}.workspace-notebook-paper textarea:focus-visible{outline:1px solid #65785066;outline-offset:4px}
+.workspace-notebook-paper canvas{display:block;width:100%;height:100%;min-height:290px;max-height:45dvh;object-fit:fill;touch-action:none;cursor:crosshair}.workspace-your-page[data-pencil=true] .workspace-notebook-paper{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath fill='%23f2f2ec' stroke='%2392978c' d='M3 27 6 17 18 2 23 6 10 22Z'/%3E%3Cpath fill='%237d8475' d='m3 27 3-10 4 5Z'/%3E%3C/svg%3E") 3 27,text}.workspace-your-page[data-pencil=true] textarea,.workspace-your-page[data-pencil=true] canvas{cursor:inherit}
+.workspace-page-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:16px;font:8px/1.5 'DM Mono',monospace;opacity:.7}.workspace-notebook-dialog button:focus-visible{outline:2px solid #506840;outline-offset:3px}.workspace-notebook-dialog button{touch-action:manipulation}
+@keyframes workspace-book-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes workspace-book-out{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@media(max-width:600px){
+ .workspace-accessory-controls,.workspace-section-glow{display:none!important}
+ .workspace-object{width:44px;height:44px;min-width:44px;min-height:44px}.workspace-object>span{font-size:10px;max-width:90px;line-height:1.2;top:95%}.workspace-object small{font-size:7px}.workspace-book{width:72px;height:38px}.workspace-water{transform:translate(-70%,-60%)}.workspace-lamp>span{max-width:70px;white-space:normal;text-align:center}.workspace-plant{pointer-events:none}.workspace-pencil{width:44px;height:44px;transform:translate(-20%,-35%)}.workspace-smile{min-width:26px;min-height:26px;width:26px;height:26px}
+ .workspace-notebook-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 20px);padding:5px;border-radius:11px}.workspace-open-notebook{grid-template-columns:1fr;min-height:0}.workspace-note-from-basit{padding:22px 24px 18px;border-right:0;border-bottom:1px solid #8b7a5733;background:linear-gradient(0deg,#6b593815,transparent 18%)}.workspace-note-from-basit h2{display:inline;margin-left:10px;font-size:27px}.workspace-note-from-basit p{font-size:20px;line-height:1.3;margin:14px 0 0}.workspace-note-from-basit p br{display:none}.workspace-note-from-basit p br:after{content:' '}.workspace-note-from-basit small,.workspace-notebook-signature{display:none}.workspace-your-page{padding:18px 18px 14px}.workspace-your-page header{padding-right:0}.workspace-your-page h3{font-size:24px}.workspace-pencil-tool{font-size:10px;min-height:38px}.workspace-note-modes{margin-top:12px}.workspace-note-modes>span{font-size:7px;max-width:100px}.workspace-notebook-paper{min-height:190px}.workspace-notebook-paper textarea{min-height:210px;font-size:23px}.workspace-notebook-paper canvas{height:210px;min-height:210px}.workspace-page-status{padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.workspace-notebook-dialog{animation:none!important}}
+
+.workspace-section-glow{position:absolute;z-index:0;width:650px;height:600px;pointer-events:none;background:radial-gradient(ellipse at 40% 35%,#ffce732e,transparent 65%);transform-origin:40% 30%;transition:opacity 400ms ease-out}.workspace-section-glow[hidden]{display:none}
+
+.workspace-lamp-height{position:absolute;pointer-events:auto;display:flex;flex-direction:column;gap:5px;width:84px;color:var(--text);font:8px/1.4 "DM Mono",monospace;opacity:.7}.workspace-lamp-height input{width:84px;height:20px;margin:0;accent-color:var(--accent);cursor:ns-resize;touch-action:none}.workspace-lamp-height:focus-within{opacity:1}
+
+.workspace-lamp-stem{width:28px;border-radius:12px;cursor:ns-resize;touch-action:none}.workspace-lamp-stem>span{opacity:0;font-size:10px;left:0;top:40%;transform:translateX(-100%)}.workspace-lamp-stem:focus-visible>span{opacity:1}.workspace-rbm{width:64px;height:28px;border-radius:4px}@media(hover:hover) and (pointer:fine){.workspace-lamp-stem:hover>span{opacity:.75}}
+
+.workspace-water{touch-action:none;cursor:grab}.workspace-water[aria-pressed=true]{cursor:grabbing}.workspace-plant{pointer-events:none}
+
+.workspace-page-status{background:transparent!important;border:0;box-shadow:none;min-height:0;height:auto;margin:0;color:#34422e;transform:none}
+.workspace-open-notebook{perspective:1400px}.workspace-notebook-close{z-index:8}
+.workspace-turning-pages{position:absolute;inset:0;z-index:4;pointer-events:none;perspective:1400px;transform-style:preserve-3d;overflow:hidden;border-radius:8px}
+.workspace-turning-pages>i{position:absolute;left:40%;top:1px;bottom:1px;width:60%;padding:45px 26px;border-radius:0 7px 7px 0;border-left:1px solid #9b885966;transform-origin:0 50%;background:linear-gradient(90deg,#ad997e25,transparent 12%),repeating-linear-gradient(#f2e6c9 0 31px,#d5c9ac 31px 32px);box-shadow:7px 2px 16px #4b3b2520;z-index:calc(5 - var(--sheet));animation:workspace-paper-turn 620ms cubic-bezier(.77,0,.175,1) both;animation-delay:calc(var(--sheet)*75ms);backface-visibility:visible}
+.workspace-turning-pages>i span{display:block;font:26px/1.4 Caveat,cursive;color:#6a7753;opacity:.65}
+@keyframes workspace-paper-turn{0%{transform:rotateY(0deg);opacity:1}35%{opacity:1}85%{opacity:1}100%{transform:rotateY(-178deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.workspace-turning-pages{display:none}}
+
+@media(min-width:601px){.workspace-book{width:110px;height:52px}.workspace-book>span{font-size:12px}.workspace-pencil{width:34px;height:34px;min-height:34px}}
+
+.workspace-lamp-hinge{width:34px;height:34px;min-height:34px;border-radius:50%;touch-action:none;cursor:grab;z-index:2}.workspace-lamp-hinge:active{cursor:grabbing}.workspace-lamp-hinge>span{opacity:0;top:15%;left:0;transform:translateX(-100%);font-size:10px}.workspace-lamp-hinge:focus-visible>span{opacity:.8}@media(hover:hover) and (pointer:fine){.workspace-lamp-hinge:hover>span{opacity:.8}}
+.workspace-lamp>span{opacity:0;transition:opacity 160ms ease}
+.workspace-lamp:focus-visible>span{opacity:.9}
+@media(hover:hover) and (pointer:fine){.workspace-lamp:hover>span{opacity:.9}}
+
+/* The editor is projected onto the physical pages in the desk's own scene. */
+.workspace-desk-notebook{position:absolute;left:0;top:0;z-index:7;width:900px;height:600px;transform-origin:0 0;pointer-events:auto;opacity:1;transition:opacity 140ms ease-out;color:#34422e}
+.workspace-desk-notebook[data-opening=true],.workspace-desk-notebook.is-closing{opacity:0;pointer-events:none}
+.workspace-desk-notebook .workspace-open-notebook{width:100%;height:100%;min-height:0;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:2px;box-shadow:none;background:#f1e5c9}
+.workspace-desk-notebook .workspace-notebook-close{width:70px;height:70px;right:12px;top:10px;font-size:44px;background:transparent;z-index:9}
+.workspace-desk-notebook .workspace-note-from-basit{padding:40px 30px 20px}
+.workspace-desk-notebook .workspace-note-from-basit>span:first-child{font-size:20px;letter-spacing:.08em}
+.workspace-desk-notebook .workspace-note-from-basit h2{font-size:62px;margin:10px 0 20px}
+.workspace-desk-notebook .workspace-note-from-basit p{font-size:49px;line-height:1.35;margin:0 0 20px}
+.workspace-desk-notebook .workspace-note-from-basit small{font-size:22px;line-height:1.35}
+.workspace-desk-notebook .workspace-notebook-signature{font-size:43px;margin-top:20px}
+.workspace-desk-notebook .workspace-your-page{padding:75px 24px 18px}
+.workspace-desk-notebook .workspace-your-page header{padding:0;align-items:start;gap:8px}
+.workspace-desk-notebook .workspace-your-page h3{font-size:42px;line-height:1.15}
+.workspace-desk-notebook .workspace-pencil-tool{font-size:21px;min-height:55px;padding:8px;gap:8px}
+.workspace-desk-notebook .workspace-pencil-tool svg{width:32px;height:32px;flex:none}
+.workspace-desk-notebook .workspace-note-modes{gap:10px;margin:16px 0 10px;flex-wrap:wrap}
+.workspace-desk-notebook .workspace-note-modes button{font-size:22px;padding:8px 12px;min-height:48px}
+.workspace-desk-notebook .workspace-note-modes>span{font-size:17px;max-width:150px;line-height:1.4}
+.workspace-desk-notebook .workspace-notebook-paper{min-height:0;flex:1;background:repeating-linear-gradient(transparent 0 47px,#a99d782e 47px 48px)}
+.workspace-desk-notebook .workspace-notebook-paper textarea{min-height:0;height:100%;padding:4px;font-size:42px;line-height:48px}
+.workspace-desk-notebook .workspace-notebook-paper canvas{height:100%;min-height:0;max-height:none}
+.workspace-desk-notebook .workspace-page-status{padding-top:10px;font-size:15px;gap:10px;opacity:.6}
+.workspace-desk-notebook .workspace-page-status button{font-size:20px;min-height:42px}
+.workspace-desk-notebook button:focus-visible{outline:3px solid #506840;outline-offset:3px}
+@media(max-width:600px){.workspace-desk-notebook{display:none!important}}
+@media(prefers-reduced-motion:reduce){.workspace-desk-notebook{transition:none}}
+
+.workspace-water>span[hidden]{display:none}
+/* A quiet overhead writing surface, with the stylus on the physical binding. */
+@media(min-width:601px){
+ #education[data-notebook-view] .ld-computer-stage,#education[data-notebook-view] .ld-section-header,#education[data-notebook-view] .ld-section-hint{opacity:0;pointer-events:none}
+ #education[data-notebook-view] .workspace-accessory-controls{visibility:hidden;pointer-events:none}
+}
+.workspace-desk-notebook .workspace-open-notebook{background:#f1ebdc;border-radius:4px}
+.workspace-desk-notebook .workspace-note-from-basit{padding:40px 35px 24px;background:linear-gradient(90deg,transparent 92%,#88795319);border-color:#9b927822}
+.workspace-desk-notebook .workspace-note-from-basit>span:first-child{font:16px/1.5 'DM Mono',monospace;letter-spacing:.14em;color:#7e816f}
+.workspace-desk-notebook .workspace-note-from-basit h2{font:italic 46px/1.15 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:24px 0 30px;color:#31412e}
+.workspace-desk-notebook .workspace-note-from-basit p{font:35px/1.55 Caveat,cursive;opacity:.82;margin:0}
+.workspace-desk-notebook .workspace-notebook-signature{font-size:33px;margin-top:30px;opacity:.72}
+.workspace-desk-notebook .workspace-your-page{padding:42px 28px 20px;background:linear-gradient(90deg,#8879530b,transparent 12%)}
+.workspace-desk-notebook .workspace-your-page header{align-items:center;padding-right:25px;margin-bottom:20px}
+.workspace-desk-notebook .workspace-your-page h3{font:italic 32px/1.2 Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.workspace-page-number{font:12px/1.5 'DM Mono',monospace;letter-spacing:.1em;color:#7e816f}
+.workspace-desk-notebook .workspace-notebook-close{width:44px;height:44px;font-size:30px;top:8px;right:8px;border:0;opacity:.65}
+.workspace-desk-notebook .workspace-note-modes{margin:0 0 14px;gap:8px;align-items:center;flex-wrap:nowrap}
+.workspace-desk-notebook .workspace-note-modes button{font-size:15px;min-height:32px;padding:4px 10px;border-radius:15px;border-color:transparent;color:#78806e}
+.workspace-desk-notebook .workspace-note-modes button[aria-pressed=true]{background:#62775212;border-color:#62775225;color:#34482f}
+.workspace-desk-notebook .workspace-note-modes>span{font-size:11px;max-width:none;letter-spacing:0;margin-left:auto}
+.workspace-desk-notebook .workspace-notebook-paper{border-top-color:#9b927820;background:repeating-linear-gradient(transparent 0 35px,#8d947e18 35px 36px)}
+.workspace-desk-notebook .workspace-notebook-paper textarea{font-size:28px;line-height:36px;color:#3d4737}
+.workspace-desk-notebook .workspace-page-status{font-size:11px;padding-top:12px;opacity:.55}
+.workspace-desk-notebook .workspace-page-status button{font-size:12px;min-height:28px;border:0;background:transparent}
+.workspace-stylus-dock{position:absolute;left:calc(100% + 20px);top:30px;width:80px;height:calc(100% - 60px);padding:0;border:0;background:transparent;color:#485840;cursor:grab;touch-action:manipulation}
+.workspace-stylus-dock:active{cursor:grabbing}.workspace-stylus-dock:focus-visible{outline:2px dashed #637e51;outline-offset:8px;border-radius:12px}
+.workspace-stylus-dock>span:last-child{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;font:14px/1.4 Caveat,cursive;opacity:.7}
+.workspace-stylus-dock[aria-pressed=true]{border:1px dashed #637e5133;border-radius:15px}
+.workspace-stylus-grip{position:absolute;inset:0;pointer-events:none}
+.workspace-desk-notebook[data-opening=true] .workspace-stylus-dock{pointer-events:none}
+/* Object captions are discovery hints, shown only on hover or keyboard focus. */
+.workspace-object>span{opacity:0}
+.workspace-object:focus-visible>span{opacity:.9}
+.workspace-stylus-dock>span:last-child{opacity:0;transition:opacity 160ms ease}
+.workspace-stylus-dock:focus-visible>span:last-child{opacity:.8}
+@media(hover:hover) and (pointer:fine){.workspace-object:hover>span{opacity:.9}.workspace-stylus-dock:hover>span:last-child{opacity:.8}}
+/* Keep the drawing surface independent of the bitmap's intrinsic dimensions. */
+.workspace-desk-notebook .workspace-open-notebook{grid-template-rows:minmax(0,1fr)}
+.workspace-desk-notebook .workspace-your-page{min-height:0;overflow:hidden}
+.workspace-desk-notebook .workspace-notebook-paper{min-height:0;overflow:hidden}
+.workspace-desk-notebook .workspace-notebook-paper canvas,.workspace-desk-notebook .workspace-notebook-paper textarea{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none}
+.workspace-desk-notebook .workspace-writing-page{padding:30px 26px 30px;min-height:0}
+.workspace-desk-notebook .workspace-writing-page header{margin:0 0 12px;padding:0;min-height:24px}
+.workspace-page-kind{font:10px/1.5 'DM Mono',monospace;letter-spacing:.14em;color:#90927d}
+.workspace-desk-notebook .workspace-writing-page .workspace-notebook-paper{flex:1;min-height:0;background:repeating-linear-gradient(transparent 0 35px,#8d947e14 35px 36px)}
+.workspace-desk-notebook .workspace-writing-page .workspace-page-status{min-height:25px;padding-top:4px}
+.workspace-desk-notebook .workspace-left-page{background:linear-gradient(90deg,transparent 93%,#88795319);border-right:1px solid #9b927822}
+.workspace-desk-notebook .workspace-right-page{padding-top:46px}
+.workspace-note-tools{position:absolute;bottom:3px;right:30px;display:flex;align-items:center;gap:5px;color:#76816e}
+.workspace-note-tools button{border:0;border-radius:12px;padding:4px 9px;min-height:25px;background:transparent;font:12px/1.4 Manrope,sans-serif;color:inherit;cursor:pointer}
+.workspace-note-tools button[aria-pressed=true]{background:#637e5112;color:#3d5233}
+.workspace-note-tools>span{font:9px/1.4 'DM Mono',monospace;margin-left:8px;opacity:.7}
+.workspace-note-pagination{position:absolute;top:calc(100% + 32px);left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--text);font:12px/1.4 'DM Mono',monospace}
+.workspace-note-pagination button{display:flex;align-items:center;gap:9px;min-height:38px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--text) 13%,transparent);border-radius:20px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:inherit;font:12px/1.3 Manrope,sans-serif;cursor:pointer}
+.workspace-note-pagination svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.workspace-note-pagination button:disabled{opacity:.3;cursor:default}
+.workspace-stylus-dock{left:calc(100% + 34px);top:15%;width:50px;height:70%}
+.workspace-stylus-dock[aria-pressed=true]{border:0;background:none}
+.workspace-desk-notebook .workspace-your-page[data-pencil=false] canvas{cursor:default}
+
+/* Page-edge turns keep navigation on the paper, with no external toolbar. */
+.workspace-page-edge{position:absolute;z-index:5;top:18%;bottom:10%;width:22px;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}
+.workspace-page-edge-left{left:0}.workspace-page-edge-right{right:0}
+.workspace-page-edge:disabled{pointer-events:none;opacity:0}
+.workspace-page-edge:active{cursor:grabbing}
+.workspace-page-edge:focus-visible{outline:2px dashed #637e51;outline-offset:-3px}
+@media(hover:hover){.workspace-page-edge:hover{background:linear-gradient(90deg,#637e5118,transparent)}.workspace-page-edge-right:hover{background:linear-gradient(270deg,#637e5118,transparent)}}
+.workspace-desk-notebook .workspace-your-page[data-pencil=true] canvas[data-eraser=true]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23ffffff66' stroke='%2344533b' stroke-width='1'/%3E%3C/svg%3E") 10 10,crosshair}

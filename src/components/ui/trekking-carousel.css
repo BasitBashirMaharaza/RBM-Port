@@ -15,3 +15,9 @@ dialog.trek-collection{--trek-bg:color-mix(in srgb,var(--bg-soft) 90%,#36513a);-
 
 .trek-fan-stage .trek-fan-card{touch-action:pan-y pinch-zoom}
 @media(max-width:360px){.trek-pagination button{width:12px}.trek-collection-foot{padding-inline:12px}.trek-collection output{font-size:7px;min-width:40px}}
+
+/* Film posters stay lightweight; playback starts in the existing player. */
+.trek-video-mark{position:absolute;left:50%;top:42%;display:grid;place-items:center;width:34px;height:34px;border:1px solid #f7f7ed99;border-radius:50%;background:#10201766;color:#f7f7ed;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 2px 7px #0003}
+.trek-video-mark svg{display:block;width:17px;height:17px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.collection-inline .trek-video-mark{width:24px;height:24px}.collection-inline .trek-video-mark svg{width:13px;height:13px}
+@media(max-width:700px){.collection-inline .trek-video-mark{width:21px;height:21px}}

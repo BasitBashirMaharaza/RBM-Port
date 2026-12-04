@@ -78,3 +78,8 @@
 @keyframes robot-readout-resolve{from{opacity:0;transform:translateY(3px);clip-path:inset(0 0 80% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
 @keyframes robot-readout-cursor{0%,50%{opacity:.75}51%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.robot-display-word,.robot-quote-screen .robot-display-word,.hero-chat-readout>strong::after{animation:none}.hero-chat-readout>strong::after{display:none}}
+
+.hero-chat-choices .hero-call-buddy{grid-column:1 / -1;justify-content:center;min-height:32px;gap:9px}
+.hero-call-buddy svg{width:16px;height:16px;stroke:var(--robot-light);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.hero-chat-choices{flex-wrap:wrap}.hero-chat-choices .hero-call-buddy{flex:1 0 100%}

@@ -15,4 +15,10 @@ export const trailCameraMoments=[
  {id:'on-the-trail',title:'On the trail',subtitle:'From my trail camera.',cover:'/beyond-cv/trails/tulian-forest.jpg',video:'/beyond-cv/trails/trail-film.mp4',alt:'Play my original trekking film',tag:'TRAIL FILM',teaser:'A personal film from the trails, forests and open air.',description:'Press play to watch this personal trekking film.',accent:'#68846b'},
  {id:'trail-moments',title:'A few moments outdoors',subtitle:'From my trail camera.',cover:'/beyond-cv/trails/mountain-meadow.jpg',video:'/beyond-cv/trails/trail-moments.mp4',alt:'Play my personal trekking and camping video',tag:'TRAIL FILM',teaser:'A moving memory from my trekking and camping collection.',description:'Press play to watch this personal trail film. Playback stays within this preview.',accent:'#6c8464'}
 ];
-export const trekGallery=[...trekCollection,...trailCameraMoments];
+// Named films supplied by Basit; photographs remain available as separate cards.
+export const trekFilms=[
+ {id:'kanzalnad-film',title:'Kanzalnad',subtitle:'From my trail camera.',cover:'/beyond-cv/trails/kanzalnad-film.jpg',video:'/beyond-cv/trails/kanzalnad-film.mp4',alt:'A misty forest trail in my Kanzalnad video',tag:'TRAIL FILM',teaser:'A quiet trail through the mist and pines at Kanzalnad.',description:'A personal trekking film from Kanzalnad.',accent:'#64806d'},
+ {id:'tarsar-film',title:'Tarsar',subtitle:'From my trail camera.',cover:'/beyond-cv/trails/tarsar-film.jpg',video:'/beyond-cv/trails/tarsar-film.mp4',alt:'Lake water and mountain ridgelines in my Tarsar video',tag:'TRAIL FILM',teaser:'A lakeside moment at Tarsar, with the mountains beyond.',description:'A personal film from the Tarsar trek.',accent:'#4a737a'},
+ {id:'choharnag-film',title:'Choharnag',subtitle:'From my trail camera.',cover:'/beyond-cv/trails/choharnag-film.jpg',video:'/beyond-cv/trails/choharnag-film.mp4',alt:'Mountain slopes and lakeside rocks in my Choharnag video',tag:'TRAIL FILM',teaser:'Still water, rocky shores and mountain slopes at Choharnag.',description:'A personal film from the Choharnag trek.',accent:'#718577'}
+];
+export const trekGallery=[...trekCollection,...trekFilms,...trailCameraMoments];

@@ -57,6 +57,7 @@ export async function createHeroRobot(canvas){
   piece.setIndex(bucket.indices);const center=bucket.sum.multiplyScalar(1/bucket.count),pivot=new THREE.Group(),shell=new THREE.Mesh(piece,source.material);shell.position.copy(center).negate();pivot.position.copy(center);pivot.add(shell);fragments.add(pivot);parts.push({pivot,center,dockAt:docking[i],offset:scatter[i],turn:turns[i],geometry:piece});
  });fragments.visible=false;group.add(fragments);
 
+ let buddyPose='',buddyStarted=0;
  let frame=0,last=0,visible=true,disposed=false,phase='waiting',progress=0,direction=1,mood='curious',gait=0,fearSide=1,projecting=false,cursorX=0,cursorY=0,tracking=false,gesture='wave',gestureProgress=0,carryLean=0,projectionSurface=null,projectionContext=null;
  const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;
  const glowContext=glowCanvas.getContext('2d'),glowGradient=glowContext.createRadialGradient(32,32,1,32,32,32);glowGradient.addColorStop(0,'#ffffff');glowGradient.addColorStop(.16,'#ffffffcc');glowGradient.addColorStop(1,'#ffffff00');glowContext.fillStyle=glowGradient;glowContext.fillRect(0,0,64,64);
@@ -81,7 +82,7 @@ export async function createHeroRobot(canvas){
    const travel=walk||jump||launch||land||hesitating||phase==='standingUp';
    const step=Math.sin(gait*(climb?12:walk?15:2)),stride=walk?.5:climb?.65:0;
    const compression=phase==='spawn'?(1-smoothSpawn(q))*.7:launch?Math.sin(q*Math.PI/2):land?Math.sin(q*Math.PI):0;
-   const happy=['happy','delighted','proud'].includes(mood),sad=mood==='sad'||mood==='sleepy',angry=mood==='angry',surprised=mood==='surprised';
+   const happy=Boolean(buddyPose)||['happy','delighted','proud'].includes(mood),sad=mood==='sad'||mood==='sleepy',angry=mood==='angry',surprised=mood==='surprised';
    const gesturing=rest&&gestureProgress<1&&!quiet,wave=gesturing&&gesture==='wave',stretch=gesturing&&gesture==='stretch',think=gesturing&&gesture==='think',cheer=(gesturing&&gesture==='cheer')||recover;
    const turn=projecting||repair||stumble||recover||carried||held||dropping?0:climb?-.9:travel?direction*1.2:-.15;
    pose(group,'y',quiet?-.15:turn,blend*.7);
@@ -104,6 +105,16 @@ export async function createHeroRobot(canvas){
    pose(leftArm,'z',carried?2.65:dropping?1.5:quiet?.1:stretch?1.6:cheer?.9:stumble?Math.sin(q*Math.PI)*.8:afraid?-.25+Math.sin(t*13)*.018:angry?-.35:jump?.4:rest?.15:0,blend);
    pose(rightArm,'z',carried?-2.65:dropping?-1.5:quiet?-.1:stretch?-1.6:think?-.45:cheer?-.9:stumble?-Math.sin(q*Math.PI)*.8:afraid?.25-Math.sin(t*13)*.018:wave?-1.9+Math.sin(t*10)*.28:angry?.35:jump?-.4:rest?-.15:0,blend);
    pose(leftArm,'y',angry?-.7:0,blend);pose(rightArm,'y',angry?.7:0,blend);
+   // A single pose layer owns the visit; the hand anchor uses these same bones.
+   if(buddyPose&&rest){
+    const beat=quiet?0:Math.sin((now-buddyStarted)/1000*7),dance=buddyPose==='dancing',bye=buddyPose==='goodbye';
+    pose(group,'z',dance?beat*.055:0,blend);pose(group,'y',-.08,blend);
+    pose(head,'x',-.09,blend);pose(head,'y',-.12,blend);pose(head,'z',dance?beat*.09:.06,blend);
+    pose(leftArm,'z',bye?.2:-1.45,blend);pose(leftArm,'x',bye?0:-.1,blend);
+    pose(rightArm,'z',bye?-1.9+beat*.32:dance?-.8+beat*.13:-.2,blend);
+    pose(rightArm,'x',bye?-.15:dance?-.5:0,blend);
+    if(dance){pose(leftKnee,'x',1.58+beat*.15,blend);pose(rightKnee,'x',1.58-beat*.15,blend);}
+   }
    glowMaterial.color.setHex(projecting?0xffdda0:angry?0xe9aa7d:happy?0xc4e6b3:0xffdda0);
    glowMaterial.opacity=THREE.MathUtils.lerp(glowMaterial.opacity,projecting?.85:happy?.07:surprised?.1:.025,quiet?1:blend);glowGroup.visible=glowMaterial.opacity>.01;
    mesh.visible=!repair;fragments.visible=repair;
@@ -126,6 +137,8 @@ export async function createHeroRobot(canvas){
  document.addEventListener('visibilitychange',sync);motion.addEventListener('change',wake);wake();
  return {
   setMotion(state){phase=state.phase;progress=state.progress;carryLean=state.carryLean||0;direction=state.direction||direction;mood=state.mood;fearSide=state.fearSide||fearSide;cursorX=state.cursorX||0;cursorY=state.cursorY||0;tracking=Boolean(state.tracking);gesture=state.gesture||'wave';gestureProgress=state.gestureProgress||0;wake();},
+  setBuddyPose(value){if(value!==buddyPose)buddyStarted=performance.now();buddyPose=value;wake();},
+  getHandOrigin(){scene.updateMatrixWorld(true);const point=leftArm.localToWorld(new THREE.Vector3(-.045,-.245,.045)).project(camera),rect=canvas.getBoundingClientRect();return{x:rect.left+(point.x+1)*rect.width/2,y:rect.top+(1-point.y)*rect.height/2};},
   getEyeOrigin(){const point=glowGroup.localToWorld(new THREE.Vector3(0,.065,.25)).project(camera),rect=canvas.getBoundingClientRect();return{x:rect.left+(point.x+1)*rect.width/2,y:rect.top+(1-point.y)*rect.height/2};},
   getProjectionFrame(){const rect=canvas.getBoundingClientRect(),eyes=glowGroup.children.map(eye=>{const point=eye.getWorldPosition(new THREE.Vector3()).project(camera);return{x:rect.left+(point.x+1)*rect.width/2,y:rect.top+(1-point.y)*rect.height/2};});return{rect:{x:rect.left,y:rect.top,width:rect.width,height:rect.height},eyes};},
   setProjection(value,surface){projecting=value;projectionSurface=value?surface:null;projectionContext=projectionSurface?.getContext('2d')||null;if(projectionSurface){projectionSurface.width=canvas.width;projectionSurface.height=canvas.height;}wake();},
