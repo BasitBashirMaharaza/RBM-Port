@@ -76,3 +76,20 @@
 
 /* The physical glass supplies the wake glow; never paint a viewport-sized glow on the desk. */
 .bcv-ipad-section[data-desk3d=ready] .bcv-wake-radiance{display:none!important}
+
+/* Live aurora stays inside the display, behind readable app content. */
+.bcv-live-wallpaper{background:#0a1512!important;filter:none!important;transform:none!important}
+.bcv-live-wallpaper::before,.bcv-live-wallpaper::after{content:"";position:absolute;inset:-25%;pointer-events:none;background:radial-gradient(ellipse at 28% 42%,#547e457d,transparent 53%),radial-gradient(ellipse at 76% 65%,#73639a70,transparent 55%);animation:bcv-screen-aurora 22s ease-in-out infinite alternate;transform-origin:center}
+.bcv-live-wallpaper::after{background:radial-gradient(ellipse at 65% 26%,#739a765c,transparent 48%),radial-gradient(ellipse at 25% 78%,#526e8457,transparent 50%);animation-duration:29s;animation-direction:alternate-reverse}
+.bcv-live-wallpaper .bcv-wp-orb{display:none}
+@keyframes bcv-screen-aurora{from{transform:translate3d(-5%,-3%,0) rotate(-8deg) scale(1)}to{transform:translate3d(6%,4%,0) rotate(9deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.bcv-live-wallpaper::before,.bcv-live-wallpaper::after{animation:none}}
+
+/* Broad luminous folds echo a glass ribbon rather than a particle effect. */
+.bcv-live-wallpaper::before{background:radial-gradient(ellipse 110% 65% at 38% 20%,transparent 46%,#b7d3be50 47%,#527a617d 49%,#284f4480 57%,transparent 70%),radial-gradient(ellipse 95% 70% at 85% 80%,#7c70a399,transparent 65%)}
+.bcv-live-wallpaper::after{background:radial-gradient(ellipse 100% 80% at 15% 90%,transparent 40%,#b4bdd048 41%,#657b9980 44%,transparent 61%),radial-gradient(ellipse at 75% 25%,#637e704a,transparent 60%)}
+
+/* Mobile Beyond the CV keeps the glasses as its only desk accessory. */
+@media(max-width:600px){
+ #beyond-cv .bcv-desk-clock,#beyond-cv .bcv-stress-keys,#beyond-cv .bcv-desk-stylus{display:none!important}
+}
