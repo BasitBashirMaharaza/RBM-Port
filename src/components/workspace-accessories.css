@@ -110,7 +110,7 @@
 .workspace-object:focus-visible>span{opacity:.9}
 .workspace-stylus-dock>span:last-child{opacity:0;transition:opacity 160ms ease}
 .workspace-stylus-dock:focus-visible>span:last-child{opacity:.8}
-@media(hover:hover) and (pointer:fine){.workspace-object:hover>span{opacity:.9}.workspace-stylus-dock:hover>span:last-child{opacity:.8}}
+@media(hover:hover) and (pointer:fine){.workspace-plant{pointer-events:auto;cursor:pointer}.workspace-object:hover>span{opacity:.9}.workspace-stylus-dock:hover>span:last-child{opacity:.8}}
 /* Keep the drawing surface independent of the bitmap's intrinsic dimensions. */
 .workspace-desk-notebook .workspace-open-notebook{grid-template-rows:minmax(0,1fr)}
 .workspace-desk-notebook .workspace-your-page{min-height:0;overflow:hidden}

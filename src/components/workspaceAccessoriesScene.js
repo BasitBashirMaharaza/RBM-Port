@@ -42,12 +42,15 @@ export function createWorkspaceAccessories({scene,renderer,resources,onChange}){
   `);
  };leafMat.customProgramCacheKey=()=> 'desk-curved-leaf-veins-v1';
  function leafGeometry(){const positions=[],uvs=[],indices=[],rows=18,cols=8;for(let i=0;i<=rows;i++){const t=i/rows,w=Math.pow(Math.sin(Math.PI*t),.8)*.18;for(let j=0;j<=cols;j++){const u=j/cols*2-1;positions.push(u*w,Math.sin(Math.PI*t)*.075-u*u*.05,t*.64);uvs.push(j/cols,t);}}for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){const a=i*(cols+1)+j,b=a+cols+1;indices.push(a,b,a+1,a+1,b,b+1);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();return geo;}
- const leaves=[],flowers=[];
+ const leaves=[],flowers=[],branches=[];
  for(let i=0;i<10;i++){
   const angle=i*2.399,stemHeight=.38+(i%4)*.16,reach=.25+(i%3)*.12,x=Math.cos(angle)*reach,z=Math.sin(angle)*reach;
-  tube(foliage,[[0,0,0],[x*.4,stemHeight*.55,z*.4],[x*.75,stemHeight,z*.75]],.009,sage);
-  const leaf=mesh(foliage,leafGeometry(),leafMat,x*.75,stemHeight,z*.75);leaf.rotation.set(-.65+(i%3)*.22,angle,-.1);leaves.push(leaf);
-  if(i%2===0){const blossom=new THREE.Group();blossom.position.set(x,stemHeight+.1,z);foliage.add(blossom);for(let j=0;j<5;j++){const a=j/5*Math.PI*2,p=ball(blossom,.075,petalMat,Math.cos(a)*.09,.01,Math.sin(a)*.09);p.scale.set(1,.45,1.3);}ball(blossom,.045,pollenMat,0,.04,0);flowers.push(blossom);}
+  const branch=new THREE.Group();foliage.add(branch);
+  tube(branch,[[0,0,0],[x*.4,stemHeight*.55,z*.4],[x*.75,stemHeight,z*.75]],.009,sage);
+  const baseRotX=-.65+(i%3)*.22;
+  const leaf=mesh(branch,leafGeometry(),leafMat,x*.75,stemHeight,z*.75);leaf.rotation.set(baseRotX,angle,-.1);leaves.push({mesh:leaf,baseRotX,phase:i*1.17});
+  branches.push({group:branch,phase:i*.85,flex:.022+(i%3)*.008});
+  if(i%2===0){const blossom=new THREE.Group();blossom.position.set(x,stemHeight+.1,z);branch.add(blossom);for(let j=0;j<5;j++){const a=j/5*Math.PI*2,p=ball(blossom,.075,petalMat,Math.cos(a)*.09,.01,Math.sin(a)*.09);p.scale.set(1,.45,1.3);}ball(blossom,.045,pollenMat,0,.04,0);flowers.push(blossom);}
  }
  const aromaMat=own(new THREE.MeshBasicMaterial({color:0xe8d9a5,transparent:true,opacity:.35,depthWrite:false})),aroma=[];
  for(let i=0;i<6;i++){const p=ball(plant,.014,aromaMat,0,1.7,0);aroma.push(p);}
@@ -69,7 +72,7 @@ export function createWorkspaceAccessories({scene,renderer,resources,onChange}){
  const shadeRim=mesh(lampHead,new THREE.TorusGeometry(.36,.014,10,64),gold,0,-.2,0);shadeRim.rotation.x=Math.PI/2;
  cylinder(lampHead,.09,.10,.12,gold,0,.28,0);
  const bulbMat=own(new THREE.MeshStandardMaterial({color:0xffe4a4,emissive:0xffd282,emissiveIntensity:3}));ball(lampHead,.12,bulbMat,0,-.205,0);
- const lampLight=new THREE.SpotLight(0xffcf83,38,14,.55,.65,1.3);lampHead.add(lampLight);lampLight.position.set(0,-.18,0);const lightTarget=new THREE.Object3D();lightTarget.position.set(0,-3.8,0);lampHead.add(lightTarget);lampLight.target=lightTarget;lampLight.castShadow=true;lampLight.shadow.mapSize.set(1024,1024);lampLight.shadow.bias=-.0005;lampLight.shadow.normalBias=.035;lampLight.shadow.intensity=.45;resources.add(lampLight.shadow);
+ const lampLight=new THREE.SpotLight(0xffcf83,0,18,.62,.68,1.15);lampHead.add(lampLight);lampLight.position.set(0,-.18,0);const lightTarget=new THREE.Object3D();lightTarget.position.set(0,-3.8,0);lampHead.add(lightTarget);lampLight.target=lightTarget;lampLight.castShadow=true;lampLight.shadow.mapSize.set(1024,1024);lampLight.shadow.bias=-.0005;lampLight.shadow.normalBias=.035;lampLight.shadow.intensity=.45;resources.add(lampLight.shadow);
  const coneMat=own(new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{strength:{value:1}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float strength;varying vec2 vUv;void main(){float fade=pow(vUv.y,1.7)*(1.-smoothstep(.9,1.,vUv.y));gl_FragColor=vec4(1.,.77,.41,fade*.018*strength);}' }));
  const cone=mesh(lampHead,new THREE.ConeGeometry(Math.tan(.55)*2.4,2.4,64,1,true),coneMat,0,-1.4,0);cone.castShadow=cone.receiveShadow=false;
  const poolCanvas=document.createElement('canvas');poolCanvas.width=poolCanvas.height=128;const pc=poolCanvas.getContext('2d'),gradient=pc.createRadialGradient(64,64,0,64,64,64);gradient.addColorStop(0,'#ffcb6c80');gradient.addColorStop(1,'#ffcb6c00');pc.fillStyle=gradient;pc.fillRect(0,0,128,128);
@@ -129,7 +132,7 @@ export function createWorkspaceAccessories({scene,renderer,resources,onChange}){
  const sticker=new THREE.Group();group.add(sticker);sticker.position.set(.2,.56,1.234);items.rbm=sticker;sticker.rotation.z=-.065;
  rounded(sticker,.64,.25,.018,cream);const stickerCanvas=document.createElement('canvas');stickerCanvas.width=512;stickerCanvas.height=200;const st=stickerCanvas.getContext('2d');st.fillStyle='#e9e2ca';st.fillRect(0,0,512,200);st.strokeStyle='#506847';st.lineWidth=6;st.strokeRect(15,15,482,170);st.fillStyle='#314c36';st.textAlign='center';st.font='bold 100px Georgia';st.fillText('RBM',256,133);const stickerTexture=own(new THREE.CanvasTexture(stickerCanvas));stickerTexture.colorSpace=THREE.SRGBColorSpace;mesh(sticker,new THREE.PlaneGeometry(.61,.235),own(new THREE.MeshPhysicalMaterial({map:stickerTexture,color:0xffffff,roughness:.38,clearcoat:.7,envMap:environment.texture,envMapIntensity:.22})),0,0,.012);
  let rbmAt=-Infinity;
- let dead=false,mobile=false,noteText='',level=1,growth=0,displayGrowth=0,on=true,brightness=1,yaw=0,tilt=-.45,lampHeight=1,armAngle=.627,armReach=0,sipAt=-Infinity,waterAt=-Infinity,smileAt=-Infinity,previous=0;
+ let dead=false,mobile=false,noteText='',level=1,growth=0,displayGrowth=0,on=false,brightness=0,yaw=0,tilt=-.45,lampHeight=1,armAngle=.627,armReach=0,sipAt=-Infinity,waterAt=-Infinity,smileAt=-Infinity,previous=0,plantHovered=false,plantHoverBlend=0;
  let pencilHeld=false;
  const homes={};let jugDragging=false,jugDragPosition=new THREE.Vector3(),pourFrom=new THREE.Vector3(),pourTarget=new THREE.Vector3(),pendingWater=false,hoverPour=false,pourTilt=0,waterings=0,returnAt=-Infinity,returnFrom=new THREE.Vector3(),flowerFlightAt=-Infinity;const flyingFlowers=flowers.map(f=>{const clone=f.clone(true);clone.visible=false;group.add(clone);return clone;});
  const layout=width=>{
@@ -147,13 +150,26 @@ export function createWorkspaceAccessories({scene,renderer,resources,onChange}){
  function update(now,reduced=false){
   desktopMat.color.set(document.documentElement.dataset.theme==='light'?0x88927e:0x263328);
   const dt=Math.min(.05,previous?(now-previous)/1000:1/30);previous=now;
-  const blend=reduced?1:1-Math.exp(-dt*7);displayGrowth+=(growth-displayGrowth)*blend;brightness+=((on?1:0)-brightness)*blend;
-  foliage.scale.setScalar(.76+displayGrowth*.19);flowers.forEach((f,i)=>{const bloom=Math.max(0,Math.min(1,(displayGrowth-1)*1.5-i*.07));f.scale.setScalar(Math.max(.001,bloom));f.visible=bloom>.01;});
-  leaves.forEach((leaf,i)=>leaf.rotation.z=-.1+(reduced?0:Math.sin(now*.0008+i)*.035));
+  const blend=reduced?1:1-Math.exp(-dt*7);displayGrowth+=(growth-displayGrowth)*blend;brightness+=((on?1:0)-brightness)*blend;plantHoverBlend+=((plantHovered?1:0)-plantHoverBlend)*blend;
+  foliage.scale.setScalar((.76+displayGrowth*.19)*(1+plantHoverBlend*.035));flowers.forEach((f,i)=>{const bloom=Math.max(0,Math.min(1,(displayGrowth-1)*1.5-i*.07));f.scale.setScalar(Math.max(.001,bloom));f.visible=bloom>.01;});
+  const breeze=reduced?0:Math.sin(now*.00065)*.55+Math.sin(now*.00155)*.3+Math.cos(now*.00038)*.15,rainRipple=stream.visible&&!reduced?Math.sin(now*.018)*.024:0,hoverRustle=reduced?0:plantHoverBlend*Math.sin(now*.009)*.038;
+  foliage.rotation.set(reduced?0:Math.cos(now*.00048)*.016+plantHoverBlend*.02,0,reduced?0:breeze*.024+hoverRustle*.6);
+  branches.forEach(({group:b,phase,flex})=>{
+   if(reduced){b.rotation.set(0,0,0);return;}
+   const gust=Math.sin(now*.00095+phase)*.65+Math.sin(now*.0021+phase*1.7)*.35;
+   const rustle=plantHoverBlend*Math.sin(now*.011+phase*2.1)*.045;
+   b.rotation.set(Math.cos(now*.0008+phase)*flex*.75+rainRipple+rustle*.5,0,gust*flex+breeze*.014+rustle);
+  });
+  leaves.forEach(({mesh:leaf,baseRotX,phase})=>{
+   if(reduced){leaf.rotation.x=baseRotX;leaf.rotation.z=-.1;return;}
+   const leafRustle=plantHoverBlend*Math.sin(now*.013+phase*1.8)*.06;
+   leaf.rotation.x=baseRotX+Math.sin(now*.0013+phase)*.042+rainRipple*1.2+leafRustle;
+   leaf.rotation.z=-.1+Math.cos(now*.0011+phase)*.048+leafRustle*.8;
+  });
   aroma.forEach((p,i)=>{p.visible=growth>=2&&!reduced;const t=(now*.00017+i/6)%1;p.position.set(Math.sin(t*5+i)*.24,1.25+t*.9,Math.cos(i)*.2);p.scale.setScalar(Math.sin(t*Math.PI));});
   animateBook(now,reduced);
   positionLamp();
-  const inclination=(tilt+1.2)/1.9*1.75;lampHead.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),new THREE.Vector3(Math.sin(yaw)*Math.sin(inclination),-Math.cos(inclination),Math.cos(yaw)*Math.sin(inclination)));coneMat.uniforms.strength.value=brightness;lampLight.intensity=38*brightness;bulbMat.emissiveIntensity=brightness*3;poolMat.opacity=brightness*.42;pool.position.x=(mobile?-.25:-3.1)+Math.sin(yaw)*1.5;pool.position.z=2+tilt*.5;
+  const inclination=(tilt+1.2)/1.9*1.75;lampHead.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),new THREE.Vector3(Math.sin(yaw)*Math.sin(inclination),-Math.cos(inclination),Math.cos(yaw)*Math.sin(inclination)));coneMat.uniforms.strength.value=brightness;lampLight.intensity=52*brightness;bulbMat.emissiveIntensity=brightness*3;poolMat.opacity=brightness*.42;pool.position.x=(mobile?-.25:-3.1)+Math.sin(yaw)*1.5;pool.position.z=2+tilt*.5;
   const sip=(now-sipAt)/1400,lift=sip>=0&&sip<1&&!reduced?Math.sin(Math.PI*sip):0;
   mug.position.copy(homes.tea);mug.position.y+=lift*(mobile?.32:.55);mug.rotation.set(lift*.12,0,-lift*.35);
   tea.position.y+=(.10+level*.55-tea.position.y)*blend;steamMat.uniforms.time.value=now/1000;steamMat.uniforms.opacity.value=level>0?1:0;steam.forEach(line=>line.visible=level>0&&!reduced);
@@ -191,7 +207,8 @@ export function createWorkspaceAccessories({scene,renderer,resources,onChange}){
   if(action==='note'){noteLeft=data.left||null;noteText=data.text||'';noteSketch=Array.isArray(data.strokes)?data.strokes:[];drawNote(noteText);}
   if(action==='rbm')rbmAt=now;
   if(action==='smile')smileAt=now;
+  if(action==='plant-hover')plantHovered=Boolean(data.hovered);
   onChange?.({level:Math.round(level*100),growth,on,yaw,tilt,height:lampHeight,armAngle,armReach,waterings,flowerFlight:false});
  };
- return{group,items,getNotebookCamera:()=>({target:notebook.localToWorld(new THREE.Vector3(0,.183,0)),width:1.8*notebook.scale.x,height:1.15*notebook.scale.x}),isBookMoving:()=>Math.min(performance.now()-bookAt,performance.now()-pageTurnAt)<1250,isLayoutMoving:()=>Math.min(performance.now()-bookAt,performance.now()-pageTurnAt)<1250||jugDragging||performance.now()-returnAt<550,getBookCorners:()=>[[-.77,.183,-.515],[.77,.183,-.515],[.77,.183,.515],[-.77,.183,.515]].map(p=>notebook.localToWorld(new THREE.Vector3(...p))),getJugPoint:()=>jug.position.clone(),getPourPoints:()=>{group.updateMatrixWorld(true);return{spout:jugDragging?jugDragPosition.clone().add(new THREE.Vector3(.83*.72,.45*.72,0)):jug.localToWorld(new THREE.Vector3(.83,.45,0)),body:jugDragging?jugDragPosition.clone().add(new THREE.Vector3(0,.35*.72,0)):jug.localToWorld(new THREE.Vector3(0,.35,0)),target:plant.localToWorld(new THREE.Vector3(-.18,1.0,0))};},getHingePoint:()=>joints[1].getWorldPosition(new THREE.Vector3()),getLampPoint:()=>lampHead.getWorldPosition(new THREE.Vector3()),getStemPoints:()=>[new THREE.Vector3(0,.16,0),new THREE.Vector3(-.42,1.55+(lampHeight-1),0)].map(p=>lamp.localToWorld(p)),layout,update,command,setVisible:value=>{group.visible=value;},dispose:()=>{dead=true;scene.remove(group);}};
+ return{group,items,getLampBrightness:()=>brightness,getNotebookCamera:()=>({target:notebook.localToWorld(new THREE.Vector3(0,.183,0)),width:1.8*notebook.scale.x,height:1.15*notebook.scale.x}),isBookMoving:()=>Math.min(performance.now()-bookAt,performance.now()-pageTurnAt)<1250,isLayoutMoving:()=>Math.min(performance.now()-bookAt,performance.now()-pageTurnAt)<1250||jugDragging||performance.now()-returnAt<550,getBookCorners:()=>[[-.77,.183,-.515],[.77,.183,-.515],[.77,.183,.515],[-.77,.183,.515]].map(p=>notebook.localToWorld(new THREE.Vector3(...p))),getJugPoint:()=>jug.position.clone(),getPourPoints:()=>{group.updateMatrixWorld(true);return{spout:jugDragging?jugDragPosition.clone().add(new THREE.Vector3(.83*.72,.45*.72,0)):jug.localToWorld(new THREE.Vector3(.83,.45,0)),body:jugDragging?jugDragPosition.clone().add(new THREE.Vector3(0,.35*.72,0)):jug.localToWorld(new THREE.Vector3(0,.35,0)),target:plant.localToWorld(new THREE.Vector3(-.18,1.0,0))};},getHingePoint:()=>joints[1].getWorldPosition(new THREE.Vector3()),getLampPoint:()=>lampHead.getWorldPosition(new THREE.Vector3()),getStemPoints:()=>[new THREE.Vector3(0,.16,0),new THREE.Vector3(-.42,1.55+(lampHeight-1),0)].map(p=>lamp.localToWorld(p)),layout,update,command,setVisible:value=>{group.visible=value;},dispose:()=>{dead=true;scene.remove(group);}};
 }

@@ -17,7 +17,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
  host.append(renderer.domElement);host.dataset.phase='load';
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(30,1,.1,200),root=new THREE.Group();scene.add(root);
- scene.add(new THREE.HemisphereLight(0xe8eef5,0x383129,2));
+ const hemi=new THREE.HemisphereLight(0xe8eef5,0x383129,2);scene.add(hemi);
  const key=new THREE.DirectionalLight(0xfff2dc,3.5);key.position.set(-7,12,12);scene.add(key);key.castShadow=host.clientWidth>600;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-9,right:9,top:10,bottom:-8,near:.5,far:42});key.shadow.bias=-.0003;key.shadow.normalBias=.035;key.shadow.intensity=.35;
  const rim=new THREE.DirectionalLight(0xb7cbea,2);rim.position.set(8,4,-5);scene.add(rim);
  const shell=new THREE.MeshStandardMaterial({color:0xc8c6b8,roughness:.48,metalness:.08});
@@ -153,10 +153,16 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
   layout.bookFrame={matrix:`matrix3d(${[a/900,d/900,0,g/900,b/600,e/600,0,h/600,0,0,1,0,p0.x,p0.y,0,1].join(',')})`};
   section.dispatchEvent(new CustomEvent('workspace:layout',{detail:layout}));
  }
+ function syncSceneLights(){
+  const b=accessories?.getLampBrightness?.()??0;
+  hemi.intensity=2*(1-b*.96);
+  key.intensity=3.5*(1-b*.97);
+  rim.intensity=2*(1-b*.96);
+ }
  function animateAccessories(now){
   accessoryFrame=0;if(disposed||!completed||document.hidden||!accessories||width<=600||!accessoryEnabled||keyboardActive)return;
   const rect=section.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;
-  if(!accessoryLast||now-accessoryLast>=32){accessoryLast=now;accessories?.update(now,reduced.matches);if(notebookBlend>0){pose(1);applyNotebookCamera();}if(accessories.isLayoutMoving())publishAccessories();renderer.render(scene,camera);}
+  if(!accessoryLast||now-accessoryLast>=32){accessoryLast=now;accessories?.update(now,reduced.matches);syncSceneLights();if(notebookBlend>0){pose(1);applyNotebookCamera();}if(accessories.isLayoutMoving())publishAccessories();renderer.render(scene,camera);}
   if(!reduced.matches&&(!notebookActive||accessories.isLayoutMoving()))accessoryFrame=requestAnimationFrame(animateAccessories);
  }
  function wakeAccessories(){if(completed&&!disposed&&!accessoryFrame){accessoryLast=0;accessoryFrame=requestAnimationFrame(animateAccessories);}}

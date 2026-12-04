@@ -162,6 +162,15 @@
   .contact-studio-stage.is-wordmark-visible .studio-sticker-camera { animation-delay: 2.23s; }
 }
 @keyframes footer-sticker-slap { 0% { opacity: 0; scale: 1.7; translate: 0 -24px; } 62% { opacity: 1; scale: .91; translate: 0 2px; } 85% { scale: 1.04; translate: 0 0; } 100% { opacity: 1; scale: 1; translate: 0 0; } }
+@keyframes footer-sticker-float { 0% { translate: 0 0; } 100% { translate: 0 -7px; } }
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-wow { animation: footer-sticker-slap .55s .48s cubic-bezier(.22,1.35,.36,1) both, footer-sticker-float 3.6s 1.08s ease-in-out infinite alternate; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-smile { animation: footer-sticker-slap .55s .84s cubic-bezier(.22,1.35,.36,1) both, footer-sticker-float 4.2s 1.44s ease-in-out infinite alternate; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-heart { animation: footer-sticker-slap .55s 1.3s cubic-bezier(.22,1.35,.36,1) both, footer-sticker-float 3.9s 1.9s ease-in-out infinite alternate; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-flower { animation: footer-sticker-slap .55s 1.52s cubic-bezier(.22,1.35,.36,1) both, footer-sticker-float 4.5s 2.12s ease-in-out infinite alternate; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-hello { animation: footer-sticker-slap .55s 1.83s cubic-bezier(.22,1.35,.36,1) both, footer-sticker-float 3.8s 2.43s ease-in-out infinite alternate; }
+  .contact-studio-stage.is-wordmark-visible .studio-sticker-camera { animation: footer-sticker-slap .55s 2.23s cubic-bezier(.22,1.35,.36,1) both, footer-sticker-float 4.3s 2.83s ease-in-out infinite alternate; }
+}
 .studio-sticker {
   position: absolute;
   z-index: 2;
