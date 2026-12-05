@@ -382,3 +382,19 @@ html[data-theme='dark'] .email-contact-overlay.email-contact-launchpad:not(.is-m
  .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .mo-send{min-height:42px;padding-inline:15px}
 }
 @media(min-width:721px) and (max-width:850px){.email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-frame{grid-template-rows:150px minmax(0,1fr);height:min(740px,calc(100dvh - 32px))}.email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-dialog{padding:22px 28px}}
+
+/* PC: a single film spans the composer and fades continuously under the form. */
+@media(min-width:721px){
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-frame{isolation:isolate}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-frame>.contact-launch-video-slot{position:absolute;inset:0;z-index:0;width:100%;height:100%;background:transparent;mask-image:none;-webkit-mask-image:none;pointer-events:none}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-video{width:65%;object-fit:cover;object-position:center 68%}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-video-slot::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--contact-page) 4%,transparent) 20%,color-mix(in srgb,var(--contact-page) 30%,transparent) 30%,color-mix(in srgb,var(--contact-page) 84%,transparent) 42%,color-mix(in srgb,var(--contact-page) 97%,transparent) 52%,var(--contact-page) 64%),linear-gradient(0deg,color-mix(in srgb,var(--contact-page) 96%,transparent),color-mix(in srgb,var(--contact-page) 30%,transparent) 38%,transparent 72%)}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-film{position:relative;z-index:1;background:transparent;overflow:visible}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .contact-launch-film-bottom{background:none}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-dialog{position:relative;z-index:1;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-content .email-contact-row label{background:color-mix(in srgb,var(--contact-page) 85%,var(--contact-surface))}
+ .email-contact-overlay.email-contact-launchpad:not(.is-morphing) .email-contact-row label:focus-within{background:var(--contact-page)}
+}
+
+/* Covered portfolio decoration need not compete with the desktop video. */
+@media(min-width:721px){html[data-desktop-composer=true] #root *,html[data-desktop-composer=true] #root *::before,html[data-desktop-composer=true] #root *::after{animation-play-state:paused!important}}

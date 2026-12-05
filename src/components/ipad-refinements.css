@@ -1,0 +1,79 @@
+/* iPad surface refinements: one clear home screen, independent apps and physical controls. */
+.bcv-home-grid{grid-template-columns:minmax(220px,.85fr) minmax(0,1.3fr);gap:28px}
+.bcv-app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px}
+.bcv-app-icon{width:68px;height:68px;border-radius:18px}
+.bcv-app-glyph{width:90%;height:90%}.bcv-app-name{font-size:11px}.bcv-app-badge{display:none}
+.bcv-app-icon-instagram{background:radial-gradient(circle at 25% 100%,#ffd776,#e5456d 43%,#773bba 85%);color:white}
+.bcv-app-icon-youtube{background:linear-gradient(#ff4256,#ec0024);color:white}
+.bcv-app-icon-x{background:linear-gradient(#303238,#050506);color:white}
+.bcv-app-icon-snapchat{background:#ffed00;color:#111}
+.bcv-os-dock{gap:9px;padding:9px 12px}.bcv-dock-app{width:42px;height:42px;border-radius:12px}
+.bcv-dock-app svg{width:88%;height:88%}
+.bcv-hardware-controls{position:absolute;inset:0;z-index:22;pointer-events:none}
+.bcv-hardware-controls button{pointer-events:auto;touch-action:manipulation}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hw-power,.bcv-ipad-section[data-desk3d=ready] .bcv-hw-vol{position:absolute;inset:0 auto auto 0;transform-origin:0 0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:5px;transition:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hw-power{width:80px;height:28px;transform:var(--bcv-power-matrix)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hw-vol{width:28px;height:80px}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hw-vol-up{transform:var(--bcv-vol-up-matrix)}
+.bcv-ipad-section[data-desk3d=ready] .bcv-hw-vol-down{transform:var(--bcv-vol-down-matrix)}
+.bcv-hardware-controls button:focus-visible{outline:2px solid #b8e498;outline-offset:3px}
+.bcv-hardware-controls button:hover{background:#d9edd11c!important}
+.bcv-volume-hud,.bcv-volume-hud.is-max,.bcv-volume-hud.is-muted{pointer-events:auto;animation:bcv-volume-enter .22s cubic-bezier(.23,1,.32,1) both;width:42px;padding:9px 6px;gap:6px;touch-action:none}
+@keyframes bcv-volume-enter{from{opacity:0;transform:translateX(12px) scale(.94)}to{opacity:1;transform:none}}
+.bcv-volume-track{width:28px;height:130px;background:#ffffff26;border-radius:10px}
+.bcv-volume-input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;z-index:2;writing-mode:vertical-lr;direction:rtl;cursor:ns-resize;touch-action:none}
+.bcv-volume-track:focus-within{outline:2px solid #fff;outline-offset:3px}
+.bcv-volume-fill{pointer-events:none;border-radius:0;transition:height .16s cubic-bezier(.23,1,.32,1)}
+.bcv-volume-track:active .bcv-volume-fill{transition:none}
+.bcv-smart-stack{position:relative;min-width:0;height:245px;outline-offset:5px;touch-action:pan-x;user-select:none;isolation:isolate}
+.bcv-stack-under{position:absolute;inset:8px 7px -6px;border-radius:24px;background:#cadbcc27;border:1px solid #ffffff20;z-index:-1}
+.bcv-stack-window{position:relative;isolation:isolate;height:100%;overflow:hidden;border-radius:24px;border:1px solid #ffffff35;background:linear-gradient(145deg,#58705e99,#263f3866);box-shadow:0 14px 35px #0002,inset 0 1px #ffffff30}
+.bcv-stack-page{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;gap:14px}
+.bcv-stack-art,.bcv-stack-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.bcv-stack-shade{background:linear-gradient(#09251c66,#0b1513e8);z-index:-1}
+.bcv-stack-page h3{font-size:29px;line-height:1.02;font-weight:650;letter-spacing:-.05em;margin:auto 0 0;color:#fff}
+.bcv-stack-page p{font-size:12px;line-height:1.45;color:#e2e8e0;margin:0}
+.bcv-stack-hint{font-size:10px;color:#c8d8c5}.bcv-stack-open{align-self:flex-start;border:1px solid #ffffff35;border-radius:20px;padding:6px 10px;background:#ffffff16;color:#fff;font-size:10px;cursor:pointer}
+.bcv-stack-dots{position:absolute;right:-17px;top:50%;transform:translateY(-50%);display:grid;gap:2px}.bcv-stack-dots button{width:16px;height:17px;border:0;padding:5px;background:none;cursor:pointer}.bcv-stack-dots span{display:block;width:5px;height:5px;border-radius:100%;background:#ffffff50}.bcv-stack-dots [aria-pressed=true] span{background:#fff;transform:scale(1.2)}
+.bcv-ios-app{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.bcv-ios-scroll{scrollbar-width:none;overscroll-behavior:contain}.bcv-ios-scroll::-webkit-scrollbar{display:none}
+.bcv-ios-scroll:has(.bcv-native-content){position:relative;display:block;padding:0;background:#151517}
+.bcv-native-content{padding:22px 24px 32px;animation:bcv-native-detail .24s cubic-bezier(.23,1,.32,1)}
+@keyframes bcv-native-detail{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bcv-native-content button,.bcv-native-content a{cursor:pointer}.bcv-native-heading{margin-bottom:22px}.bcv-native-heading>span,.bcv-native-eyebrow{font-size:9px;letter-spacing:.12em;font-weight:650;color:#aaaeb6}
+.bcv-native-heading h4{font-size:36px;letter-spacing:-.055em;margin:4px 0 7px;line-height:1.06}.bcv-native-heading p{font-size:13px;color:#aeb1bc;margin:0}
+.bcv-native-back{background:none;color:var(--ios-accent);padding:0 0 18px;border:0;font-size:12px;cursor:pointer}
+.bcv-app-sidebar-note{font-size:10px;line-height:1.6;padding:12px;color:#93969f;margin-top:auto}
+.bcv-native-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:24px 0 16px}.bcv-native-section-heading h4{font-size:21px;letter-spacing:-.035em;margin:0}.bcv-native-section-heading>span{font-size:10px;color:#969aa4}
+.bcv-album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;padding-bottom:70px}
+.bcv-album-card{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;color:inherit;text-align:left;min-width:0}
+.bcv-album-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;box-shadow:0 8px 18px #0003;margin-bottom:10px}.bcv-album-card strong{font-size:13px;font-weight:550;line-height:1.3}.bcv-album-card>span{font-size:11px;color:#92969f;margin-top:4px;line-height:1.4}
+.bcv-song-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}.bcv-song-art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 10px 25px #0005}.bcv-song-detail h4{font-size:30px;line-height:1.1;letter-spacing:-.04em;margin:9px 0}.bcv-song-artist{color:#fa6680;font-size:15px;margin:0 0 10px}.bcv-preview-label{font-size:10px;color:#9a9da7}
+.bcv-native-transport{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px 0}.bcv-native-transport button{background:none;border:0;color:#fff;font-size:20px}.bcv-native-transport .bcv-native-play{background:#fa345c;border-radius:50%;width:48px;height:48px;font-size:18px}
+.bcv-song-seek{width:100%;height:4px;accent-color:#fa4668;cursor:pointer}.bcv-seek-times{display:flex;justify-content:space-between;font-size:9px;color:#9699a4;margin-top:6px}.bcv-native-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.bcv-native-links a{color:#fa6680;font-size:11px;text-decoration:none}
+.bcv-song-note{margin:25px 0 65px;border-top:1px solid #ffffff17;padding-top:20px}.bcv-song-note p{font-size:13px;line-height:1.7;color:#bfc1ca}
+.bcv-native-mini-player{position:sticky;bottom:0;z-index:5;margin-top:-60px;padding:8px 14px;display:flex;align-items:center;gap:18px;background:#29292deF;border-top:1px solid #ffffff16}.bcv-native-mini-player button{background:none;border:0;color:white;font-size:16px;cursor:pointer}.bcv-mini-track{display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left}.bcv-mini-track img{width:38px;height:38px;object-fit:cover;border-radius:5px}.bcv-mini-track span{display:grid;gap:3px;min-width:0}.bcv-mini-track strong{font-size:11px;font-weight:600}.bcv-mini-track small{font-size:9px;color:#b5b7c0}
+.bcv-media-error{position:relative;z-index:6;font-size:11px;padding:10px 16px;background:#3a2430;color:#f5c5ce}
+.bcv-tv-feature,.bcv-store-feature{position:relative;display:block;width:100%;height:235px;border:0;border-radius:16px;overflow:hidden;padding:0;text-align:left;color:white;background:#171d24}
+.bcv-tv-feature>img,.bcv-store-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.bcv-feature-gradient{position:absolute;inset:0;background:linear-gradient(90deg,#05070ae8,#05070a33),linear-gradient(0deg,#06080bba,transparent 75%)}
+.bcv-feature-copy{position:absolute;inset:0;padding:25px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:9px}.bcv-feature-copy small{font-size:9px;letter-spacing:.14em}.bcv-feature-copy strong{font-size:32px;letter-spacing:-.045em;max-width:80%;line-height:1.05}.bcv-feature-copy>span{font-size:11px;opacity:.8}.bcv-feature-copy b{font-size:11px;border-radius:20px;background:#ffffff25;padding:7px 12px;margin-top:5px}
+.bcv-film-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}.bcv-film-card{padding:0;background:none;color:white;border:0;text-align:left;min-width:0}.bcv-film-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;margin-bottom:9px}.bcv-film-card>span{display:grid;gap:4px}.bcv-film-card strong{font-size:11px;font-weight:550;line-height:1.3}.bcv-film-card small{font-size:9px;color:#a4a7b1}
+.bcv-film-detail,.bcv-game-detail{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.2fr);gap:26px}.bcv-film-detail>img,.bcv-game-detail>img{width:100%;border-radius:12px;box-shadow:0 15px 30px #0004}.bcv-film-detail h4,.bcv-game-detail h4{font-size:31px;line-height:1.08;letter-spacing:-.04em;margin:12px 0}.bcv-film-detail p,.bcv-game-detail p{font-size:12px;color:#bfc3cb;line-height:1.65}.bcv-game-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-block:1px solid #ffffff1f;padding:16px 0;margin:20px 0}.bcv-game-facts div{min-width:0}.bcv-game-facts dt{font-size:9px;color:#999eaa;margin-bottom:7px}.bcv-game-facts dd{margin:0;font-size:10px;line-height:1.45}.bcv-native-primary{display:inline-flex;border-radius:24px;background:#f6f6f7;color:#111;padding:10px 18px;text-decoration:none;font-size:11px;font-weight:650}
+.bcv-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.bcv-store-card{display:flex;align-items:center;gap:12px;min-width:0;border:0;border-bottom:1px solid #ffffff17;padding:15px 0;background:none;color:white;text-align:left}.bcv-store-card>img{width:64px;height:64px;object-fit:cover;border-radius:14px}.bcv-store-card>span{display:grid;gap:5px;flex:1;min-width:0}.bcv-store-card strong{font-size:12px;line-height:1.3;font-weight:650}.bcv-store-card small{font-size:10px;color:#9ea2ad;line-height:1.3}.bcv-store-card>b{font-size:9px;letter-spacing:.02em;border-radius:20px;background:#272a32;color:#65a8ff;padding:7px 10px}.bcv-store-wordmark{font-size:11px;color:#999eaa}
+.bcv-game-detail{grid-template-columns:minmax(0,1fr)}.bcv-game-detail>img{width:100%;max-height:220px;object-fit:cover;object-position:50% 25%}.bcv-game-detail>div{max-width:620px}.bcv-game-detail .bcv-game-facts{margin-block:22px}.bcv-game-detail .bcv-native-primary{background:#2584ff;color:white}
+.bcv-social-profile{padding:0 0 35px;width:100%;min-width:0}.bcv-social-cover{height:160px;background:radial-gradient(at 0% 100%,#efad5e,#c65383 40%,#6556a2 90%);display:flex;align-items:center;justify-content:center;padding:30px}.bcv-social-cover>span{font:italic 32px/1.1 Georgia,serif;max-width:400px;text-align:center;color:#fff}.bcv-social-identity{position:relative;padding:0 30px;display:flex;align-items:flex-start;flex-direction:column;gap:10px}.bcv-social-avatar{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#27362e;border:4px solid #171a1c;color:white;font-size:23px;font-weight:650;margin-top:-32px}.bcv-social-identity h4{font-size:25px;letter-spacing:-.04em;margin:0}.bcv-social-identity>strong{font-size:13px}.bcv-social-identity p{font-size:13px;color:#a4aab4;line-height:1.6;margin:0 0 10px}.bcv-social-open{padding:10px 20px;border-radius:10px;background:#2187fb;color:white;text-decoration:none;font-size:12px;font-weight:600}.bcv-social-note{padding:25px 30px;margin-top:25px;border-top:1px solid #ffffff16}.bcv-social-note>span{font-size:9px;letter-spacing:.12em;color:#929aa7}.bcv-social-note p{font-size:15px}.bcv-social-youtube .bcv-social-cover{background:linear-gradient(135deg,#591521,#251013)}.bcv-social-youtube .bcv-social-open{background:#eee;color:#111;border-radius:25px}.bcv-social-x .bcv-social-cover{background:linear-gradient(135deg,#1b2833,#060b12)}.bcv-social-x .bcv-social-open{background:#eee;color:#111;border-radius:25px}.bcv-social-snapchat .bcv-social-cover{background:#ffed00}.bcv-social-snapchat .bcv-social-cover>span{color:#151515}.bcv-social-snapchat .bcv-social-open{background:#ffed00;color:#111;border-radius:25px}
+@media(max-width:600px){.bcv-home-grid{grid-template-columns:1fr;gap:24px}.bcv-homescreen{padding:16px 23px 8px;min-height:0}.bcv-smart-stack{height:166px;width:100%;max-width:360px;margin:auto}.bcv-stack-page{padding:16px 18px;gap:8px}.bcv-stack-page h3{font-size:25px}.bcv-stack-page p{font-size:11px}.bcv-stack-hint{font-size:9px}.bcv-app-grid{gap:14px 10px}.bcv-app-icon{width:57px;height:57px;border-radius:16px}.bcv-app-name{font-size:10px}.bcv-os-dock{gap:7px;padding:9px}.bcv-dock-app{width:33px;height:33px;border-radius:10px}.bcv-os-dock-wrap{padding-top:18px}.bcv-native-content{padding:18px 16px 30px}.bcv-ios-sidebar{display:none}.bcv-native-heading h4{font-size:30px}.bcv-album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.bcv-song-detail{grid-template-columns:1fr;gap:23px}.bcv-song-art{width:75%;margin:auto}.bcv-song-detail h4{font-size:28px}.bcv-native-transport{margin:20px 0}.bcv-song-detail>div{padding-inline:12px}.bcv-film-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px}.bcv-tv-feature,.bcv-store-feature{height:230px}.bcv-feature-copy{padding:20px}.bcv-feature-copy strong{font-size:29px}.bcv-store-grid{grid-template-columns:1fr}.bcv-film-detail{grid-template-columns:1fr}.bcv-film-detail>img{width:60%;margin:auto}.bcv-native-section-heading h4{font-size:20px}.bcv-store-wordmark{font-size:9px}.bcv-social-identity h4{font-size:22px}.bcv-ios-topbar{padding:10px}.bcv-native-mini-player{gap:12px}}
+@media(prefers-reduced-motion:reduce){.bcv-native-content,.bcv-volume-hud,.bcv-volume-hud.is-max,.bcv-volume-hud.is-muted{animation:none}.bcv-volume-fill{transition:none}}
+
+.bcv-ios-main:has(> .bcv-native-mini-player){grid-template-rows:auto minmax(0,1fr) auto}
+.bcv-ios-main>.bcv-native-mini-player{position:relative;bottom:auto;margin:0;min-height:54px}
+.bcv-music-native .bcv-album-grid{padding-bottom:10px}
+.bcv-music-native .bcv-song-note{margin-bottom:10px}
+
+/* Clock selection keeps time visible; only the small stopwatch opens the timer. */
+.bcv-clock-timer-shortcut{position:absolute;top:8px;right:9px;z-index:3;display:grid;place-items:center;width:28px;height:28px;padding:5px;border:1px solid #eee1b426;border-radius:50%;background:#eadcb910;color:#eadcb9;cursor:pointer}
+.bcv-clock-timer-shortcut svg{width:100%;height:100%}
+.bcv-clock-timer-shortcut:hover{background:#eadcb92b}
+.bcv-clock-timer-shortcut:focus-visible{outline:2px solid #f5e5b2;outline-offset:3px}
+
+.bcv-clock-timer-shortcut[data-active=true]{color:#c5ef94;border-color:#c5ef9477;background:#c5ef9420}

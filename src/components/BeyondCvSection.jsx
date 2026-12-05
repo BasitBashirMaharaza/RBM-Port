@@ -3,22 +3,26 @@ import {beyondBooks} from './beyondCvData.js';
 import {warmCollections,warmBook} from './beyondMediaCache.js';
 import {createBeyondBookSound} from './beyondBookSound.js';
 import BeyondIpadAppView from './BeyondIpadApps.jsx';
+import IpadSmartStack from './IpadSmartStack.jsx';
 import BeyondDeskAccessories,{GlassesExperience} from './BeyondDeskAccessories.jsx';
 import './beyond-ipad.css';
 import './beyond-ipad-exterior.css';
 import './beyond-desk-accessories.css';
 import './beyond-desk-3d.css';
+import './ipad-refinements.css';
 
-const coverFor=entry=>entry.cover||`/beyond-cv/social/mood-${entry.id}.svg`;
 const appMeta=[
  {short:'Photos',cls:'trails',label:'Trekking & camping'},
  {short:'Music',cls:'music',label:'Favourite songs'},
  {short:'TV',cls:'cinema',label:'Favourite movies'},
  {short:'Arcade',cls:'games',label:'Favourite games'},
- {short:'Contacts',cls:'socials',label:'Social media'},
+ ...beyondBooks[4].entries.map(profile=>({short:profile.title,cls:profile.id,label:profile.title,profile})),
 ];
 
+const bookFor=index=>index<4?beyondBooks[index]:{...beyondBooks[4],entries:[appMeta[index].profile],title:appMeta[index].short};
 function AppGlyph({index,className='bcv-app-glyph'}){
+ if(index>=4){const id=appMeta[index].cls;return <svg className={className} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">{id==='instagram'?<><rect x="12" y="12" width="40" height="40" rx="12"/><circle cx="32" cy="32" r="10"/><circle cx="45" cy="19" r="2" fill="currentColor" stroke="none"/></>:id==='youtube'?<><rect x="8" y="17" width="48" height="32" rx="10" fill="currentColor" stroke="none"/><path d="m27 25 14 8-14 8Z" fill="#ff243f" stroke="none"/></>:id==='x'?<><path d="m16 13 29 38h6L22 13Z" fill="currentColor" stroke="none"/><path d="M47 13 16 51" strokeWidth="3"/></>:<path d="M32 11c-9 0-13 6-13 15v8l-6 6 8 3 3 8 8-3 8 3 3-8 8-3-6-6v-8c0-9-4-15-13-15Z" fill="white" stroke="#111" strokeWidth="2"/>}</svg>;}
+
  if(index===0){
   const petals=['#ff5f56','#ff9f0a','#ffd60a','#30d158','#64d2ff','#0a84ff','#5e5ce6','#bf5af2'];
   return <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
@@ -58,8 +62,9 @@ export default memo(function BeyondCvSection(){
  const [unlocked,setUnlocked]=useState(false),[launching,setLaunching]=useState(null),[closing,setClosing]=useState(null),[collection,setCollection]=useState(null),[toast,setToast]=useState('');
  const [wakePhase,setWakePhase]=useState('idle');
  const [glassesState,setGlassesState]=useState('idle'),[glassesOrigin,setGlassesOrigin]=useState(null),[warm,setWarm]=useState(false);
- const [volume,setVolume]=useState(0.7),[volumeHud,setVolumeHud]=useState(false),[volPulse,setVolPulse]=useState(0);
+ const [volume,setVolume]=useState(0.7),[volumeHud,setVolumeHud]=useState(false);
  const [clock,setClock]=useState(()=>new Date());
+ useEffect(()=>{const node=root.current;const apply=()=>node.querySelectorAll('audio,video').forEach(media=>{media.volume=volume;});apply();node.addEventListener('play',apply,true);return()=>node.removeEventListener('play',apply,true);},[volume]);
  const [trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(0),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(beyondBooks[2].entries.length-1);
 
  useEffect(()=>{let cancelled=false,scene;const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();import('./beyondDeskScene.js').then(({createBeyondDeskScene})=>{if(cancelled)return;try{scene=createBeyondDeskScene(deskHost.current,root.current);deskScene.current=scene;}catch{root.current?.removeAttribute('data-desk3d');}});},{rootMargin:'800px'});observer.observe(root.current);return()=>{cancelled=true;observer.disconnect();scene?.dispose();deskScene.current=null;};},[]);
@@ -81,7 +86,6 @@ export default memo(function BeyondCvSection(){
   sound.current?.play('select');
   setVolume(prev=>Math.max(0,Math.min(1,Math.round((prev+delta)*10)/10)));
   setVolumeHud(true);
-  setVolPulse(p=>p+1);
   clearTimeout(volTimer.current);
   volTimer.current=setTimeout(()=>setVolumeHud(false),2100);
  };
@@ -141,7 +145,7 @@ export default memo(function BeyondCvSection(){
  };
 
  const openCollection=(index,triggerNode)=>{
-  warmBook(beyondBooks[index]);
+  warmBook(beyondBooks[Math.min(index,4)]);
   sound.current?.unlock();
   sound.current?.play('select');
   clearTimeout(closeTimer.current);
@@ -174,15 +178,6 @@ export default memo(function BeyondCvSection(){
   }
  };
 
- const featuredEntryFor=index=>{
-  const entries=beyondBooks[index].entries;
-  if(index===0)return entries[trailIndex]||entries[0];
-  if(index===1)return entries[musicIndex]||entries[0];
-  if(index===2)return entries[movieIndex]||entries[entries.length-1];
-  if(index===3)return entries[gameIndex]||entries[0];
-  return entries[0];
- };
-
  const timeLabel=clock.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 
  return <section id="beyond-cv" ref={root} className="bcv-ipad-section" data-sleeping={!unlocked} data-waking={wakePhase} aria-labelledby="beyond-cv-title">
@@ -190,6 +185,10 @@ export default memo(function BeyondCvSection(){
 
   <div className={`bcv-ipad-desk${unlocked?' is-unlocked':' is-sleeping'}`}>
    <BeyondDeskAccessories glassesState={glassesState} onRemove={()=>{const target=root.current.querySelector('.bcv-case-glasses');if(target)setGlassesOrigin(target.getBoundingClientRect());setGlassesState('taking-off');}} onWear={rect=>{setGlassesOrigin(rect);setGlassesState('putting-on');}}/>
+   <div className="bcv-hardware-controls" aria-label="iPad hardware controls">     <button type="button" className="bcv-hw-power" aria-label={unlocked?'Sleep iPad':'Wake iPad'} title={unlocked?'Sleep iPad':'Wake iPad'} onClick={()=>unlocked?lockIpad():unlockIpad()}/>
+     <button type="button" className="bcv-hw-vol bcv-hw-vol-up" aria-label="Volume up" onClick={()=>adjustVolume(0.1)}/>
+     <button type="button" className="bcv-hw-vol bcv-hw-vol-down" aria-label="Volume down" onClick={()=>adjustVolume(-0.1)}/>
+</div>
    <div className="bcv-ipad-stage-wrap">
     <div className="bcv-ground-plane" aria-hidden="true"/>
     <div className="bcv-ipad-aura" aria-hidden="true"/>
@@ -246,9 +245,6 @@ export default memo(function BeyondCvSection(){
     )}
 
     <div className="bcv-ipad-chassis">
-     <button type="button" className="bcv-hw-power" aria-label={unlocked?'Sleep iPad':'Wake iPad'} title={unlocked?'Sleep iPad':'Wake iPad'} onClick={()=>unlocked?lockIpad():unlockIpad()}/>
-     <button type="button" className="bcv-hw-vol bcv-hw-vol-up" aria-label="Volume up" onClick={()=>adjustVolume(0.1)}/>
-     <button type="button" className="bcv-hw-vol bcv-hw-vol-down" aria-label="Volume down" onClick={()=>adjustVolume(-0.1)}/>
      <span className="bcv-ipad-camera" aria-hidden="true"/>
 
      <div ref={screenRef} className={`bcv-ipad-screen${unlocked?' is-unlocked':' is-off'}`}>
@@ -274,8 +270,8 @@ export default memo(function BeyondCvSection(){
         {toast&&<div key={toast} className="bcv-os-toast" role="status" aria-live="polite"><i aria-hidden="true"/><span>{toast}</span></div>}
 
         {volumeHud&&(
-         <div key={volPulse} className={`bcv-volume-hud${volume===0?' is-muted':volume===1?' is-max':''}`} role="status" aria-live="polite" aria-label={`Volume ${Math.round(volume*100)}%`}>
-          <div className="bcv-volume-track">
+         <div className={`bcv-volume-hud${volume===0?' is-muted':volume===1?' is-max':''}`} aria-label={`Volume ${Math.round(volume*100)}%`} onPointerDown={()=>clearTimeout(volTimer.current)} onPointerUp={()=>{volTimer.current=setTimeout(()=>setVolumeHud(false),2600);}}>
+          <div className="bcv-volume-track"><input type="range" className="bcv-volume-input" aria-label="iPad volume" aria-orientation="vertical" min="0" max="1" step="0.01" value={volume} onChange={e=>{setVolume(Number(e.target.value));clearTimeout(volTimer.current);}} onBlur={()=>{volTimer.current=setTimeout(()=>setVolumeHud(false),2600);}}/>
            <span className="bcv-volume-fill" style={{height:`${Math.round(volume*100)}%`}}/>
           </div>
           <svg className="bcv-volume-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -305,7 +301,7 @@ export default memo(function BeyondCvSection(){
         {collection!==null?(
          <BeyondIpadAppView
           index={collection}
-          book={beyondBooks[collection]}
+          book={bookFor(collection)}
           trailIndex={trailIndex}
           setTrailIndex={setTrailIndex}
           musicIndex={musicIndex}
@@ -321,18 +317,14 @@ export default memo(function BeyondCvSection(){
         ):(
          <div className="bcv-homescreen">
           <div className="bcv-home-grid">
-           <aside className="bcv-os-widget" aria-label="Beyond the CV summary">
-            <div className="bcv-widget-kicker"><span>BASIT’S IPAD</span><span>5 APPS</span></div>
-            <h2 id="beyond-cv-title" className="sr-only">Beyond the CV</h2>
-            <h3>Beyond <em>the CV</em></h3>
-            <p>Tap any Apple app to explore trails, music previews, cinema, Arcade games, and socials.</p>
-            <div className="bcv-widget-pills"><span>Kashmir</span><span>57 items</span><span>iPadOS</span></div>
-           </aside>
+           <h2 id="beyond-cv-title" className="sr-only">Beyond the CV</h2>
+           <IpadSmartStack onOpen={openCollection}/>
+
 
            <div className="bcv-app-grid" role="group" aria-label="Beyond the CV apps">
-            {beyondBooks.map((book,index)=>{
-             const meta=appMeta[index];
-             return <button key={book.id} ref={node=>{appRefs.current[index]=node}} style={{'--app-order':index}} type="button" className="bcv-app-btn" aria-label={`Open ${meta.short} (${book.title})`} onClick={e=>openCollection(index,e.currentTarget)}>
+            {appMeta.map((meta,index)=>{
+             const book=bookFor(index);
+             return <button key={meta.short} ref={node=>{appRefs.current[index]=node}} style={{'--app-order':index}} type="button" className="bcv-app-btn" aria-label={`Open ${meta.short} (${book.title})`} onClick={e=>openCollection(index,e.currentTarget)}>
               <span className={`bcv-app-icon bcv-app-icon-${meta.cls}`}>
                <AppGlyph index={index}/>
               </span>
@@ -345,9 +337,9 @@ export default memo(function BeyondCvSection(){
 
           <div className="bcv-os-dock-wrap">
            <nav className="bcv-os-dock" aria-label="iPad dock">
-            {beyondBooks.map((book,index)=>{
-             const meta=appMeta[index];
-             return <button key={book.id} type="button" className={`bcv-dock-app bcv-app-icon-${meta.cls}`} aria-label={`Launch ${meta.short}`} title={book.title} onClick={e=>openCollection(index,e.currentTarget)}>
+            {appMeta.map((meta,index)=>{
+             const book=bookFor(index);
+             return <button key={meta.short} type="button" className={`bcv-dock-app bcv-app-icon-${meta.cls}`} aria-label={`Launch ${meta.short}`} title={book.title} onClick={e=>openCollection(index,e.currentTarget)}>
               <AppGlyph index={index}/>
              </button>;
             })}

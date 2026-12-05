@@ -20,11 +20,11 @@ export default function AuraBackground() {
         const w=Math.min(1100,Math.max(mobile?480:640,width));
         worker.postMessage({size:[w,Math.max(480,Math.round(w*innerHeight/width))]});
       };
-      const state=()=>worker.postMessage({light:document.documentElement.dataset.theme==='light',paused:document.documentElement.dataset.auraPaused==='true',visible:!document.hidden});
+      const state=()=>worker.postMessage({light:document.documentElement.dataset.theme==='light',paused:document.documentElement.dataset.auraPaused==='true',visible:!document.hidden&&document.documentElement.dataset.desktopComposer!=='true'});
       const move=event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')worker.postMessage({pointer:{x:event.clientX/innerWidth,y:event.clientY/innerHeight}});};
       worker.postMessage({canvas:surface},[surface]);resize();state();
       const observer=new MutationObserver(state);
-      observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-aura-paused']});
+      observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-aura-paused','data-desktop-composer']});
       window.addEventListener('resize',resize);window.addEventListener('pointermove',move,{passive:true});document.addEventListener('visibilitychange',state);
       return()=>{worker.terminate();canvas.remove();observer.disconnect();window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);document.removeEventListener('visibilitychange',state);};
     }
@@ -50,7 +50,7 @@ export default function AuraBackground() {
     window.addEventListener('pointermove', move, { passive: true });
     const paint = now => {
       frame = 0;
-      if (document.hidden) return;
+      if (document.hidden||document.documentElement.dataset.desktopComposer==='true') return;
       frame = requestAnimationFrame(paint);
       if(last && now-last<10.5) return;
       const dt=last ? Math.min((now-last)/1000,.05) : 1/90; last=now;
@@ -76,10 +76,11 @@ export default function AuraBackground() {
     frame=requestAnimationFrame(paint);
     const visibility = () => {
       cancelAnimationFrame(frame); frame = 0; last = 0;
-      if (!document.hidden) frame = requestAnimationFrame(paint);
+      if (!document.hidden&&document.documentElement.dataset.desktopComposer!=='true') frame = requestAnimationFrame(paint);
     };
     document.addEventListener('visibilitychange', visibility);
-    return ()=>{cancelAnimationFrame(frame);canvas.remove();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);};
+    const overlayObserver=new MutationObserver(visibility);overlayObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-desktop-composer']});
+    return ()=>{overlayObserver.disconnect();cancelAnimationFrame(frame);canvas.remove();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',move);};
   },[]);
   return <div className="aura-background" aria-hidden="true"><div ref={ref} style={{width:'100%',height:'100%'}} /></div>;
 }

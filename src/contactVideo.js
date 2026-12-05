@@ -1,10 +1,10 @@
-const CONTACT_VIDEO = '/contact-loop.mp4';
-let preparedVideo;
+const preparedVideos = new Map();
 
 export function prepareContactVideo() {
-  if (preparedVideo) return preparedVideo;
+  const source = matchMedia('(min-width:721px)').matches ? '/contact-desktop-loop.mp4' : '/contact-loop.mp4';
+  if (preparedVideos.has(source)) return preparedVideos.get(source);
   const video = document.createElement('video');
-  video.src = CONTACT_VIDEO;
+  video.src = source;
   video.preload = 'auto';
   video.muted = true;
   video.defaultMuted = true;
@@ -14,6 +14,6 @@ export function prepareContactVideo() {
   video.setAttribute('playsinline', '');
   video.setAttribute('aria-hidden', 'true');
   video.load();
-  preparedVideo = video;
+  preparedVideos.set(source, video);
   return video;
 }

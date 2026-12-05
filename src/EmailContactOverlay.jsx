@@ -31,6 +31,8 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
     closeTimer.current = window.setTimeout(onClosed, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 320);
   };
   useEffect(() => {
+    const previousDesktopComposer=document.documentElement.getAttribute('data-desktop-composer');
+    if(!mobile)document.documentElement.dataset.desktopComposer='true';
     const root = document.getElementById('root'); const wasInert = root?.inert; const bodyOverflow = document.body.style.overflow; const documentOverflow = document.documentElement.style.overflow;
     if (root) root.inert = true; document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';
     const focusTimer = window.setTimeout(() => (mobile?dialogRef.current:firstFieldRef.current)?.focus({ preventScroll: true }), 30);
@@ -44,7 +46,7 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     };
     document.addEventListener('keydown', onKey);
-    return () => { window.clearTimeout(focusTimer);window.clearTimeout(closeTimer.current);document.removeEventListener('keydown', onKey); abortRef.current?.abort(); if (root) root.inert = wasInert; document.body.style.overflow = bodyOverflow; document.documentElement.style.overflow = documentOverflow; requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true })); };
+    return () => { if(!mobile){if(previousDesktopComposer===null)document.documentElement.removeAttribute('data-desktop-composer');else document.documentElement.setAttribute('data-desktop-composer',previousDesktopComposer);}window.clearTimeout(focusTimer);window.clearTimeout(closeTimer.current);document.removeEventListener('keydown', onKey); abortRef.current?.abort(); if (root) root.inert = wasInert; document.body.style.overflow = bodyOverflow; document.documentElement.style.overflow = documentOverflow; requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true })); };
   }, []);
 
   const update = (key) => (event) => setFields((current) => ({ ...current, [key]: event.target.value }));
@@ -80,8 +82,8 @@ export default function EmailContactOverlay({ triggerRef, onClosed }) {
   return createPortal(<div className={`email-contact-overlay email-contact-orb-overlay email-contact-launchpad${closing ? ' is-closing' : ''}${immersive ? ' is-morphing' : ''}`} onPointerDown={(event) => { if (event.target === event.currentTarget && !sending) close(); }}>
     <div className="contact-launch-frame">
     {!immersive && <button className="email-contact-close" type="button" onClick={close} data-sound="silent" aria-label="Close message form"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>}
+    {!immersive&&<div className="contact-launch-video-slot" ref={videoSlotRef} aria-hidden="true"/>}
     {!immersive&&<section className="contact-launch-film" aria-label="A note travelling into a postbox">
-      <div className="contact-launch-video-slot" ref={videoSlotRef} />
       <div className="contact-launch-film-top"><span>BASIT BASHIR</span><span>OPEN INBOX</span></div>
       <div className="contact-launch-film-bottom"><span>A DIRECT LINE</span><h2>Good things<br/>begin with<br/>a conversation.</h2><small>Basit ↗</small></div>
     </section>}
