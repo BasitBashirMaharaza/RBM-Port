@@ -77,3 +77,58 @@
 .bcv-clock-timer-shortcut:focus-visible{outline:2px solid #f5e5b2;outline-offset:3px}
 
 .bcv-clock-timer-shortcut[data-active=true]{color:#c5ef94;border-color:#c5ef9477;background:#c5ef9420}
+
+/* Editorial TV posters and individual Arcade cards with quiet, tactile feedback. */
+.bcv-tv-native .bcv-native-heading h4{font-size:30px}
+.bcv-tv-feature{height:220px;background:radial-gradient(ellipse at 72% 40%,#3a394d,#13151d 68%);border:1px solid #ffffff10}
+.bcv-tv-feature>img{inset:12px 22px 12px auto;width:34%;height:calc(100% - 24px);object-fit:contain;border-radius:8px}
+.bcv-tv-feature .bcv-feature-gradient{background:linear-gradient(90deg,#11131bf0 0%,#11131ba0 42%,transparent 65%)}
+.bcv-tv-feature .bcv-feature-copy{width:66%;padding:26px;justify-content:center}
+.bcv-feature-copy strong{font-size:30px;max-width:100%}
+.bcv-feature-copy b{border:1px solid #ffffff1f;background:#ffffff12;font-weight:550}
+.bcv-film-grid{gap:20px 15px}
+.bcv-film-card{border-radius:12px;transition:transform .2s cubic-bezier(.23,1,.32,1);outline-offset:5px}
+.bcv-card-art{position:relative;display:block;overflow:hidden;border-radius:11px;background:linear-gradient(145deg,#242a31,#17191f);box-shadow:0 8px 18px #0003;isolation:isolate}
+.bcv-film-card .bcv-card-art{aspect-ratio:2/3;margin-bottom:10px;border:1px solid #ffffff18}
+.bcv-card-art img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;margin:0;border-radius:0;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.bcv-card-media-mark{position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#fff;background:#090e19b3;border:1px solid #ffffff35;font-size:10px;box-shadow:0 3px 9px #0003}
+.bcv-film-card strong{font-size:12px;letter-spacing:-.01em}.bcv-film-card small{color:#a5abb6}
+.bcv-film-card>span:last-child{padding-inline:2px}
+.bcv-store-feature{height:220px;background:radial-gradient(ellipse at 80% 40%,#39445c,#151e2e 70%);border:1px solid #ffffff1c;border-radius:18px}
+.bcv-store-feature .bcv-feature-copy{padding:25px;width:70%}.bcv-store-feature .bcv-feature-copy small{color:#a6c9ff}
+.bcv-store-grid{gap:16px}
+.bcv-store-card{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:hidden;padding:0;border:1px solid #ffffff13;border-radius:15px;background:linear-gradient(145deg,#242830,#1c2028);box-shadow:0 5px 15px #0002;transition:transform .2s cubic-bezier(.23,1,.32,1),border-color .2s ease}
+.bcv-store-card .bcv-card-art{aspect-ratio:16/10;border-radius:0;box-shadow:none}
+.bcv-store-card .bcv-card-art img{object-position:50% 24%}
+.bcv-store-card>span:not(.bcv-card-art){padding:13px 70px 15px 14px;gap:5px;min-height:92px}
+.bcv-store-card strong{font-size:13px;letter-spacing:-.02em;line-height:1.35}.bcv-store-card small{font-size:10px;line-height:1.4;color:#a5aebc}
+.bcv-store-card>b{position:absolute;right:12px;bottom:17px;padding:7px 10px;background:#3b80e72a;border:1px solid #6aa5ff33;color:#96c1ff}
+.bcv-store-card .bcv-card-media-mark{opacity:.9}
+.bcv-native-primary{transition:transform .15s ease,opacity .15s ease}
+.bcv-native-primary:active{transform:scale(.97)}
+.bcv-film-detail .bcv-game-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bcv-game-detail>img{max-height:200px;border-radius:14px}
+/* A compact, personal identity for each social app — no invented feeds or counts. */
+.bcv-social-profile{max-width:760px;margin:0 auto}
+.bcv-social-cover{position:relative;isolation:isolate;height:146px;overflow:hidden;padding:24px 80px;border-bottom:1px solid #ffffff16}
+.bcv-social-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 25% 20%,#ffffff35,transparent 55%),linear-gradient(120deg,transparent,#0003)}
+.bcv-social-cover .bcv-social-cover-caption{font:italic 26px/1.15 Georgia,serif;max-width:320px}
+.bcv-social-decorations{position:absolute;inset:0;pointer-events:none}
+.bcv-social-decorations>span{position:absolute;display:grid;place-items:center;width:40px;height:40px;font-size:25px;filter:drop-shadow(0 3px 3px #0002);transform:rotate(-10deg)}
+.bcv-social-decorations>span:nth-child(1){left:24px;top:24px}.bcv-social-decorations>span:nth-child(2){right:30px;top:17px;transform:rotate(12deg)}.bcv-social-decorations>span:nth-child(3){right:54px;bottom:16px;transform:rotate(-7deg);font-size:20px}
+.bcv-social-identity{padding:0 28px;gap:8px}.bcv-social-avatar{width:64px;height:64px;font-size:20px;margin-top:-25px}
+.bcv-social-identity h4{font-size:23px}.bcv-social-identity p{font-size:12px;max-width:440px;margin-bottom:6px}
+.bcv-social-open{padding:9px 16px;font-size:11px;border-radius:12px}
+.bcv-social-note{padding:19px 28px;margin-top:20px}.bcv-social-note p{font-size:13px;color:#c0c5cf;margin:10px 0 0}
+.bcv-social-interest-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.bcv-social-interest-chips>span{font-size:10px;line-height:1.3;border:1px solid #ffffff16;background:#ffffff08;color:#c3cad6;padding:6px 9px;border-radius:20px}
+@media(hover:hover) and (pointer:fine){.bcv-film-card:hover{transform:translateY(-3px)}.bcv-film-card:hover .bcv-card-art img,.bcv-store-card:hover .bcv-card-art img{transform:scale(1.035)}.bcv-store-card:hover{transform:translateY(-3px);border-color:#739eda66}.bcv-social-open:hover{filter:brightness(1.1)}}
+@media(max-width:600px){.bcv-tv-feature{height:210px}.bcv-tv-feature>img{right:12px;width:36%}.bcv-tv-feature .bcv-feature-copy{padding:18px;width:66%}.bcv-feature-copy strong{font-size:25px}.bcv-film-grid{gap:18px 12px}.bcv-film-card strong{font-size:11px}.bcv-film-card small{font-size:9px}.bcv-store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bcv-store-card>span:not(.bcv-card-art){padding:10px 10px 42px;min-height:120px}.bcv-store-card strong{font-size:11px}.bcv-store-card small{font-size:9px}.bcv-store-card>b{left:10px;right:auto;bottom:12px;padding:5px 9px}.bcv-store-card .bcv-card-art{aspect-ratio:1.15}.bcv-social-cover{height:130px;padding:22px 64px}.bcv-social-cover .bcv-social-cover-caption{font-size:23px}.bcv-social-decorations>span:nth-child(1){left:12px}.bcv-social-decorations>span:nth-child(2){right:10px}.bcv-social-decorations>span:nth-child(3){right:22px;bottom:9px}.bcv-social-identity,.bcv-social-note{padding-inline:22px}.bcv-social-identity h4{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.bcv-film-card,.bcv-store-card,.bcv-card-art img,.bcv-native-primary{transition:none}}
+
+/* Use the display's actual available height instead of the older fixed scroll cap. */
+.bcv-ios-scroll{max-height:none;min-height:0}
+.bcv-native-heading{margin-bottom:18px}
+.bcv-tv-feature{height:190px}
+.bcv-store-feature{height:205px}
+@media(max-width:600px){.bcv-tv-feature{height:190px}.bcv-store-feature{height:195px}}

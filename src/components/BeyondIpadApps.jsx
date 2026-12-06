@@ -1,5 +1,6 @@
 import {useMemo,useState} from 'react';
 import NativeIpadApps from './NativeIpadApps.jsx';
+import {thumbnailCover,warmEntry} from './beyondMediaCache.js';
 
 const coverFor=entry=>entry?.cover||`/beyond-cv/social/mood-${entry?.id}.svg`;
 
@@ -111,7 +112,7 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
     <div className="bcv-photos-detail">
      <button type="button" className="bcv-ios-pill-btn" onClick={()=>{setDetailIndex(null);setFullscreenOpen(false);}}>← All Photos</button>
      <div className="bcv-photos-detail-grid">
-      <div className="bcv-photos-media">
+      <div className="bcv-photos-media" style={{backgroundImage:`url(${thumbnailCover(active)})`,backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'center'}}>
        <button type="button" className="bcv-photos-media-trigger" onClick={()=>{setFullscreenOpen(true);setShowInfo(false);}} aria-label={`View ${active.title} full screen`}>
         {active.video?(
          <video src={active.video} poster={coverFor(active)} muted playsInline preload="metadata"/>
@@ -141,9 +142,9 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
        key={item.id||item.title}
        type="button"
        className={`bcv-photo-tile${item._idx===selectedIndex?' is-selected':''}`}
-       onClick={()=>{onSelectIndex(item._idx);setDetailIndex(item._idx);setFullscreenOpen(false);setShowInfo(false);}}
+       onClick={()=>{warmEntry(item);onSelectIndex(item._idx);setDetailIndex(item._idx);setFullscreenOpen(false);setShowInfo(false);}}
       >
-       <img src={coverFor(item)} alt={item.alt||item.title} loading="lazy" decoding="async"/>
+       <img src={thumbnailCover(item)} alt={item.alt||item.title} loading={item._idx<6?'eager':'lazy'} decoding="async" width="256" height="200"/>
        {item.video&&<span className="bcv-photo-badge">▶ Film</span>}
        <span className="bcv-photo-cap">
         <strong>{item.title}</strong>

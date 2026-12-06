@@ -1,10 +1,11 @@
 import {useEffect,useRef,useState} from 'react';
 import {AnimatePresence,motion} from 'motion/react';
 import {beyondBooks} from './beyondCvData.js';
+import {thumbnailCover} from './beyondMediaCache.js';
 
 export default function IpadSmartStack({onOpen}){
  const [page,setPage]=useState(0),root=useRef(null),lastWheel=useRef(0);
- const slides=[{title:'Beyond the CV',caption:'A little more of my world.',label:'BASIT’S IPAD',count:'8 APPS'},...beyondBooks.map((book,index)=>({title:book.title,caption:book.caption,label:book.kicker,count:`${book.entries.length} ${index===0?'MOMENTS':index===1?'SONGS':index===2?'TITLES':index===3?'GAMES':'PROFILES'}`,cover:book.entries[0].cover,index}))];
+ const slides=[{title:'Beyond the CV',caption:'A little more of my world.',label:'BASIT’S IPAD',count:'8 APPS'},...beyondBooks.map((book,index)=>({title:book.title,caption:book.caption,label:book.kicker,count:`${book.entries.length} ${index===0?'MOMENTS':index===1?'SONGS':index===2?'TITLES':index===3?'GAMES':'PROFILES'}`,cover:thumbnailCover(book.entries[0]),index}))];
  const step=direction=>setPage(p=>(p+direction+slides.length)%slides.length);
  useEffect(()=>{const node=root.current;const wheel=event=>{event.preventDefault();if(Math.abs(event.deltaY)<8||performance.now()-lastWheel.current<450)return;lastWheel.current=performance.now();setPage(p=>(p+(event.deltaY>0?1:-1)+6)%6);};node.addEventListener('wheel',wheel,{passive:false});return()=>node.removeEventListener('wheel',wheel);},[]);
  const slide=slides[page];

@@ -1,0 +1,23 @@
+/* Wired EarPods live on the same desk plane as the tablet. */
+.bcv-earpods-controls{position:absolute;left:15%;right:15%;top:calc(100% + 14px);height:58px;pointer-events:none}
+.bcv-earbud-handle,.bcv-earpods-volume{position:absolute;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;padding:0;cursor:pointer}
+.bcv-earbud-handle{width:38px;height:38px;top:5px;left:10%;border:0;background:none;border-radius:50%;cursor:grab}
+.bcv-earbud-handle[data-earbud='1']{left:20%}
+.bcv-earbud-handle[data-dragging=true]{cursor:grabbing}
+.bcv-earbud-fallback{display:block;width:22px;height:27px;border-radius:52% 48% 45% 55%;background:radial-gradient(ellipse at 40% 35%,#26352b 0 10%,transparent 12%),linear-gradient(135deg,#fff,#d8ded5);box-shadow:0 3px 5px #0003}
+.bcv-earpods-volume{left:46%;width:26px;height:26px;top:12px;border:1px solid #ced3c8;border-radius:9px;background:#edf0e9;color:#69746b;font:500 15px/1 system-ui}
+.bcv-earpods-volume:last-of-type{left:54%}
+.bcv-earbud-handle:focus-visible,.bcv-earpods-volume:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bcv-earbud-handle:focus-visible{background:#b7d69a16}
+.bcv-ipad-section[data-desk3d=ready] .bcv-earpods-controls{position:absolute;inset:0;left:0;right:auto;top:0;width:100%;height:100%;pointer-events:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-earbud-handle,.bcv-ipad-section[data-desk3d=ready] .bcv-earpods-volume{inset:0 auto auto 0;transform-origin:0 0;border:0;background:transparent;box-shadow:none}
+.bcv-ipad-section[data-desk3d=ready] .bcv-earbud-fallback,.bcv-ipad-section[data-desk3d=ready] .bcv-earpods-volume>span{visibility:hidden}
+.bcv-ipad-section[data-desk3d=ready] .bcv-earpods-volume:hover{background:#d8ebcc15}
+@media(max-width:600px){.bcv-earpods-controls{left:6%;right:6%;top:auto;bottom:80px}}
+
+@media(max-width:600px){.bcv-earbud-handle{width:32px;height:32px}}
+
+.bcv-ipad-section[data-desk3d=ready] .bcv-earpods-volume>span{visibility:visible;color:#687467;font:500 9px/1 system-ui;pointer-events:none}
+.bcv-earpods-volume:active>span{opacity:.65}
+
+.bcv-desk-objects .bcv-earbud-handle{touch-action:none}

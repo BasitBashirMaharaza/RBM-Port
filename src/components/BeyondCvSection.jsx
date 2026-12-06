@@ -1,6 +1,6 @@
 import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {beyondBooks} from './beyondCvData.js';
-import {warmCollections,warmBook} from './beyondMediaCache.js';
+import {warmCollections,warmBook,warmAppPreviews} from './beyondMediaCache.js';
 import {createBeyondBookSound} from './beyondBookSound.js';
 import BeyondIpadAppView from './BeyondIpadApps.jsx';
 import IpadSmartStack from './IpadSmartStack.jsx';
@@ -67,6 +67,7 @@ export default memo(function BeyondCvSection(){
  useEffect(()=>{const node=root.current;const apply=()=>node.querySelectorAll('audio,video').forEach(media=>{media.volume=volume;});apply();node.addEventListener('play',apply,true);return()=>node.removeEventListener('play',apply,true);},[volume]);
  const [trailIndex,setTrailIndex]=useState(0),[gameIndex,setGameIndex]=useState(0),[musicIndex,setMusicIndex]=useState(0),[movieIndex,setMovieIndex]=useState(beyondBooks[2].entries.length-1);
 
+ useEffect(()=>{const load=()=>warmAppPreviews(beyondBooks);if(window.requestIdleCallback){const id=requestIdleCallback(load,{timeout:1800});return()=>cancelIdleCallback(id);}const id=setTimeout(load,700);return()=>clearTimeout(id);},[]);
  useEffect(()=>{let cancelled=false,scene;const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();import('./beyondDeskScene.js').then(({createBeyondDeskScene})=>{if(cancelled)return;try{scene=createBeyondDeskScene(deskHost.current,root.current);deskScene.current=scene;}catch{root.current?.removeAttribute('data-desk3d');}});},{rootMargin:'800px'});observer.observe(root.current);return()=>{cancelled=true;observer.disconnect();scene?.dispose();deskScene.current=null;};},[]);
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){warmCollections(beyondBooks);observer.disconnect()}},{rootMargin:'900px 0px'});observer.observe(root.current);return()=>observer.disconnect()},[]);
  useEffect(()=>{const node=root.current,observer=new IntersectionObserver(([entry])=>{node.dataset.hologramVisible=String(entry.isIntersecting);},{threshold:0});observer.observe(node);return()=>observer.disconnect();},[]);
@@ -81,11 +82,10 @@ export default memo(function BeyondCvSection(){
  };
 
  const adjustVolume=delta=>{
-  if(!unlocked)return;
   sound.current?.unlock();
   sound.current?.play('select');
   setVolume(prev=>Math.max(0,Math.min(1,Math.round((prev+delta)*10)/10)));
-  setVolumeHud(true);
+  setVolumeHud(unlocked);
   clearTimeout(volTimer.current);
   volTimer.current=setTimeout(()=>setVolumeHud(false),2100);
  };
@@ -184,7 +184,7 @@ export default memo(function BeyondCvSection(){
   <div ref={deskHost} className="bcv-desk-3d-host" aria-hidden="true"/>
 
   <div className={`bcv-ipad-desk${unlocked?' is-unlocked':' is-sleeping'}`}>
-   <BeyondDeskAccessories glassesState={glassesState} onRemove={()=>{const target=root.current.querySelector('.bcv-case-glasses');if(target)setGlassesOrigin(target.getBoundingClientRect());setGlassesState('taking-off');}} onWear={rect=>{setGlassesOrigin(rect);setGlassesState('putting-on');}}/>
+   <BeyondDeskAccessories onVolumeChange={adjustVolume} volume={volume} glassesState={glassesState} onRemove={()=>{const target=root.current.querySelector('.bcv-case-glasses');if(target)setGlassesOrigin(target.getBoundingClientRect());setGlassesState('taking-off');}} onWear={rect=>{setGlassesOrigin(rect);setGlassesState('putting-on');}}/>
    <div className="bcv-hardware-controls" aria-label="iPad hardware controls">     <button type="button" className="bcv-hw-power" aria-label={unlocked?'Sleep iPad':'Wake iPad'} title={unlocked?'Sleep iPad':'Wake iPad'} onClick={()=>unlocked?lockIpad():unlockIpad()}/>
      <button type="button" className="bcv-hw-vol bcv-hw-vol-up" aria-label="Volume up" onClick={()=>adjustVolume(0.1)}/>
      <button type="button" className="bcv-hw-vol bcv-hw-vol-down" aria-label="Volume down" onClick={()=>adjustVolume(-0.1)}/>
