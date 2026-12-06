@@ -1,0 +1,63 @@
+/* The journal scene is the wallpaper itself: its SVG figures, cars, clouds and birds stay live. */
+#beyond-cv .bcv-journal-wallpaper{position:absolute;inset:0;overflow:hidden;background:#eeeae0!important;pointer-events:none;z-index:0}
+#beyond-cv .bcv-journal-wallpaper:before,#beyond-cv .bcv-journal-wallpaper:after{display:none}
+#beyond-cv .journal-wallpaper-scene{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0;background:#eeeae0;color:#4b5545;isolation:isolate}
+#beyond-cv .journal-wallpaper-scene .weather-study-caption{position:absolute;top:3%;left:4%;margin:0;font-size:19px;opacity:.65}
+#beyond-cv .journal-wallpaper-scene .weather-study-sky{inset:2% 0 auto;width:100%;height:44%;overflow:visible}
+#beyond-cv .journal-wallpaper-scene .weather-cloud{fill:#eeeae0}
+#beyond-cv .journal-wallpaper-scene .weather-study-building{left:0;right:0;bottom:3%;height:59%;animation:none;mix-blend-mode:multiply}
+#beyond-cv .journal-wallpaper-scene .weather-study-building>svg:first-child{display:block;width:100%;height:100%;filter:invert(1) grayscale(1) contrast(1.5);mix-blend-mode:multiply}
+#beyond-cv .journal-wallpaper-scene .weather-building-light{display:none}
+#beyond-cv .journal-wallpaper-scene .weather-study-footnote{bottom:1%;font-size:8px;opacity:.55}
+#beyond-cv .journal-wallpaper-scene[data-paused=true] *{animation-play-state:paused!important}
+#beyond-cv .bcv-sleep-journal-wallpaper{position:absolute;left:0;top:0;width:900px;height:620px;transform:var(--bcv-screen-matrix);transform-origin:0 0;z-index:1;pointer-events:none;border-radius:16px;overflow:hidden;isolation:isolate}
+#beyond-cv:not([data-desk3d=ready]) .bcv-sleep-journal-wallpaper{display:none}
+#beyond-cv .bcv-sleep-journal-wallpaper:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#ffffff35,transparent 45%,#53634712);pointer-events:none}
+#beyond-cv[data-app-open=false] .bcv-ipad-statusbar,#beyond-cv[data-app-open=false] .bcv-ipad-lock-btn{color:#203b2c;text-shadow:none}
+#beyond-cv[data-app-open=false] .bcv-ipad-lock-btn{border-color:#31563d55;background:#eeeae080}
+#beyond-cv .bcv-app-name{color:#193b2a;text-shadow:0 1px 2px #f4f0e3}
+#beyond-cv .bcv-os-dock{background:#f0e8d5cc;border-color:#ffffffc9;box-shadow:0 8px 20px #243f2a20,inset 0 1px 0 #fff9}
+#beyond-cv .bcv-dock-divider{background:#30503940}
+#beyond-cv[data-app-open=false] .bcv-ipad-homebar{background:#274430}
+#beyond-cv .bcv-stack-window{border-color:#fff9;background:#f2ebd7c7;box-shadow:0 10px 22px #293b2420,inset 0 1px 0 #ffffffb0;backdrop-filter:blur(12px)}
+#beyond-cv .bcv-stack-page:not(:has(.bcv-stack-art)) .bcv-stack-shade{background:linear-gradient(140deg,#faf4e16b,#e5dcc64d)}
+#beyond-cv .bcv-stack-page:not(:has(.bcv-stack-art)) h3,#beyond-cv .bcv-stack-page:not(:has(.bcv-stack-art)) p,#beyond-cv .bcv-stack-page:not(:has(.bcv-stack-art)) .bcv-stack-hint,#beyond-cv .bcv-stack-page:not(:has(.bcv-stack-art)) .bcv-widget-kicker{color:#24402d;text-shadow:none}
+#beyond-cv .bcv-stack-under{background:#d4ddc480;border-color:#fff7}
+#beyond-cv .bcv-stack-dots span{background:#31563d55}
+#beyond-cv .bcv-stack-dots [aria-pressed=true] span{background:#284a31}
+@media(max-width:600px){#beyond-cv .bcv-sleep-journal-wallpaper{width:430px;height:670px}#beyond-cv .journal-wallpaper-scene .weather-study-caption{font-size:14px;top:4%}#beyond-cv .journal-wallpaper-scene .weather-study-building{height:46%;bottom:5%}#beyond-cv .journal-wallpaper-scene .weather-study-sky{height:42%;top:4%}}
+/* Wallpaper copy never competes with the iPad status bar or home indicator. */
+#beyond-cv .journal-wallpaper-scene .weather-study-caption,#beyond-cv .journal-wallpaper-scene .weather-study-footnote{display:none}
+#beyond-cv .bcv-app-name{padding:2px 5px;border-radius:5px;background:#f1ebddbf;backdrop-filter:blur(3px);text-shadow:none}
+#beyond-cv[data-sleeping=true] .bcv-reference-wake{color:#24402d;text-shadow:0 1px 3px #fff;background:#f3eddcc9;padding:6px 10px;border-radius:20px}
+
+/* The display reaches the fine metal rim; there is no dark inset bezel. */
+#beyond-cv[data-desk3d=ready] .bcv-ipad-screen,#beyond-cv .bcv-sleep-journal-wallpaper{border-radius:28px}
+#beyond-cv:not([data-desk3d=ready]) .bcv-ipad-chassis{padding:3px}
+/* Open apps share a continuous native surface through the display edges. */
+#beyond-cv[data-app-open=true] .bcv-ipad-screen{background:#1c1e20}
+#beyond-cv[data-app-open=true] .bcv-journal-wallpaper{visibility:hidden}
+#beyond-cv[data-app-open=true] .bcv-ios-app{margin:0;border:0;border-radius:0;background:#1c1e20;backdrop-filter:none;-webkit-backdrop-filter:none}
+#beyond-cv[data-app-open=true] .bcv-ipad-statusbar,#beyond-cv[data-app-open=true] .bcv-ipad-lock-btn{color:#f1f3ec}
+#beyond-cv[data-app-open=true] .bcv-ipad-lock-btn{background:transparent;border-color:#ffffff40}
+#beyond-cv[data-app-open=true] .bcv-ipad-homebar{background:#e3e8dcaa}
+/* A personal section heading replaces the projected light treatment. */
+#beyond-cv .bcv-projected-title{left:50%;top:24%;max-width:90%;text-align:center}
+#beyond-cv .bcv-hologram-content{gap:10px;justify-items:center}
+#beyond-cv .bcv-hologram-title{margin:0;font-size:clamp(46px,5.4vw,86px);line-height:1.05;letter-spacing:-.025em}
+#beyond-cv .bcv-hologram-kicker{font-size:clamp(8px,.75vw,11px);letter-spacing:.14em;color:var(--accent)}
+#beyond-cv .bcv-personal-caption{display:block;font:400 clamp(11px,.95vw,15px)/1.6 Manrope,sans-serif;color:var(--muted);letter-spacing:.01em}
+#beyond-cv[data-waking=opening] .bcv-hologram-stage{opacity:0;pointer-events:none;animation:none}
+#beyond-cv .bcv-reference-scene .bcv-reference-beams,#beyond-cv .bcv-wake-radiance{display:none}
+@media(max-width:600px){#beyond-cv .bcv-projected-title{top:23%;max-width:94%}#beyond-cv .bcv-hologram-title{font-size:clamp(36px,10vw,46px)}#beyond-cv .bcv-hologram-kicker{font-size:6px;letter-spacing:.1em}#beyond-cv .bcv-personal-caption{font-size:10px;max-width:235px}}
+
+/* An ink-like sweep preserves the handwritten letterforms without splitting cursive letters. */
+#beyond-cv[data-title-reveal] .bcv-title-ink{display:inline-block;opacity:0;clip-path:inset(-20% 105% -20% -5%);transform:translateY(9px)}
+#beyond-cv[data-title-reveal=visible] .bcv-title-ink{animation:bcv-title-ink-reveal 650ms cubic-bezier(.23,1,.32,1) 80ms both}
+#beyond-cv[data-title-reveal=visible] em.bcv-title-ink{animation-delay:210ms}
+#beyond-cv[data-title-reveal] .bcv-hologram-kicker,#beyond-cv[data-title-reveal] .bcv-personal-caption{opacity:0}
+#beyond-cv[data-title-reveal=visible] .bcv-hologram-kicker{animation:bcv-title-quiet-reveal 300ms ease-out both}
+#beyond-cv[data-title-reveal=visible] .bcv-personal-caption{animation:bcv-title-quiet-reveal 400ms ease-out 260ms both}
+@keyframes bcv-title-ink-reveal{from{opacity:0;clip-path:inset(-20% 105% -20% -5%);transform:translateY(9px)}to{opacity:1;clip-path:inset(-20% -5% -20% -5%);transform:none}}
+@keyframes bcv-title-quiet-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#beyond-cv[data-title-reveal] .bcv-title-ink,#beyond-cv[data-title-reveal] .bcv-hologram-kicker,#beyond-cv[data-title-reveal] .bcv-personal-caption{animation:none;opacity:1;clip-path:none;transform:none}}

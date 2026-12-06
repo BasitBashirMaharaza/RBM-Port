@@ -41,3 +41,12 @@
  .wa-picker-main>button{justify-content:center;text-align:center}
  .wa-picker-main .wa-mobile-open{justify-self:center}
 }
+
+/* Phone-only opaque reading surfaces and stronger archive labels. */
+@media(max-width:700px){
+ .wa-project-picker{color:#25412e}.wa-picker-main>span{color:#4e604e}.wa-picker-main>button{color:#25412e;font-weight:600}.wa-picker-main .wa-mobile-open{background:#25412e;color:#f4f3e7;border-color:#25412e;font-weight:600}
+ .wa-dialog{--wa-paper:#f3f0e5;--wa-text:#203528;--wa-subtext:#4a5c4d;--wa-line:#bcc7b4}
+ :root[data-theme=dark] .wa-project-picker,:root[data-theme=dark] .wa-picker-main>button{color:#e7edcf}:root[data-theme=dark] .wa-picker-main>span{color:#b9c7ac}:root[data-theme=dark] .wa-picker-main .wa-mobile-open{background:#c0d598;color:#18291b;border-color:#c0d598}
+ :root[data-theme=dark] .wa-dialog{--wa-paper:#142019;--wa-text:#f1f2e6;--wa-subtext:#c1cbbd;--wa-line:#52634d}
+ :root[data-theme=light] .wa-dialog{--wa-paper:#f3f0e5;--wa-text:#203528;--wa-subtext:#4a5c4d;--wa-line:#bcc7b4}
+}

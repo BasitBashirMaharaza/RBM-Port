@@ -40,7 +40,7 @@ export default function BeyondDeskAccessories({onWear,onRemove,glassesState,onVo
   <div className="bcv-case-base" aria-hidden="true"><span className="bcv-case-lining"/></div>
   <button className="bcv-case-glasses" aria-label="Put on blue-light glasses" type="button" disabled={!open||glassesState!=='idle'} onClick={wear}><GlassesArt/></button>
   {open&&(glassesState==='wearing'||glassesState==='putting-on')&&<div className="bcv-case-return"><button type="button" className="bcv-case-remove" onClick={onRemove}>Remove glasses</button></div>}
-  <button className="bcv-case-lid" type="button" aria-label={open?'Close glasses case':'Open glasses case'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="bcv-case-stitch"/><span className="bcv-case-emblem" aria-hidden="true">BB</span><span className="bcv-case-piping" aria-hidden="true"/></button>
+  <button className="bcv-case-lid" type="button" aria-label={open?'Close glasses case':'Open glasses case'} aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span className="bcv-case-stitch"/><span className="bcv-case-emblem" aria-hidden="true">✦</span><span className="bcv-case-piping" aria-hidden="true"/></button>
   <span className="bcv-case-hint">{open?'Put on the glasses':'Open the case'}</span>
  </div><DeskEarPods onVolumeChange={onVolumeChange} volume={volume}/></div></>;
 }

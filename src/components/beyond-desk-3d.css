@@ -84,3 +84,17 @@
 @media(max-width:600px){
  #beyond-cv .bcv-desk-clock,#beyond-cv .bcv-desk-stylus{display:none!important}
 }
+
+/* Fill the physical clock glass with sharp, readable live typography. */
+@media(min-width:601px){
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-display-button{padding:9px 8px;gap:6px;justify-content:center}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-time{font-size:88px;font-weight:500;letter-spacing:-.055em;line-height:1;text-shadow:none}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-time small{font-size:.27em;font-weight:500;margin-left:5px;vertical-align:top;line-height:1.5}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-desk-clock:not([data-alarm=true]) .bcv-clock-eyebrow{font-size:12px;opacity:1;color:#d3dfca;letter-spacing:.12em}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-date{font-size:21px;line-height:1.15;color:#ffebc5;letter-spacing:.035em}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-weather{font-size:18px;line-height:1.25;gap:8px;color:#e0e8d7;white-space:nowrap}
+ .bcv-ipad-section[data-desk3d=ready] .bcv-clock-weather small{font-size:16px;color:inherit}
+}
+
+/* Projected controls must never scroll the physical tabletop when focused. */
+.bcv-ipad-section[data-desk3d=ready]{overflow:clip!important}

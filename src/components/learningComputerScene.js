@@ -33,6 +33,37 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  box(housing,4.5,4.7,2.35,.17,shell,0,2.7,0);
  box(housing,4.16,4.1,.8,.25,edge,0,2.72,-1.37);
  box(housing,4.22,.18,2.28,.06,edge,0,.3,.04);
+ // A real paper note on the right wall, with just its curled lip visible head-on.
+ const thoughtCanvas=document.createElement('canvas');thoughtCanvas.width=1200;thoughtCanvas.height=1440;
+ const thoughtInk=thoughtCanvas.getContext('2d');
+ // Rich paper, generous lettering and saturated printed accents stay readable in either theme.
+ thoughtInk.fillStyle='#f8edcf';thoughtInk.beginPath();thoughtInk.roundRect(18,18,1164,1404,72);thoughtInk.fill();
+ thoughtInk.strokeStyle='#dcb47b';thoughtInk.lineWidth=5;thoughtInk.stroke();
+ thoughtInk.fillStyle='#254b40';thoughtInk.beginPath();thoughtInk.roundRect(80,85,580,95,46);thoughtInk.fill();thoughtInk.fillStyle='#fff4d9';thoughtInk.font='600 36px Arial';thoughtInk.fillText('A SMALL REMINDER',125,147);
+ thoughtInk.save();thoughtInk.translate(995,195);thoughtInk.rotate(.15);thoughtInk.fillStyle='#ec8465';thoughtInk.beginPath();for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?112:134;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?thoughtInk.lineTo(x,y):thoughtInk.moveTo(x,y);}thoughtInk.closePath();thoughtInk.fill();thoughtInk.font='88px "Segoe UI Emoji"';thoughtInk.textAlign='center';thoughtInk.fillText('☀️',0,30);thoughtInk.restore();
+ thoughtInk.fillStyle='#193c32';thoughtInk.font='bold 112px Georgia';
+ ['Stay curious.','Make useful','things.'].forEach((line,i)=>thoughtInk.fillText(line,90,400+i*143));
+ thoughtInk.fillStyle='#b64b40';thoughtInk.font='italic bold 98px Georgia';thoughtInk.fillText('Leave a little room',90,900);thoughtInk.fillText('for wonder.',90,1022);
+ thoughtInk.strokeStyle='#537fac';thoughtInk.lineWidth=14;thoughtInk.lineCap='round';thoughtInk.beginPath();thoughtInk.moveTo(95,1085);thoughtInk.bezierCurveTo(350,1068,650,1090,890,1075);thoughtInk.stroke();
+ thoughtInk.font='90px "Segoe UI Emoji"';thoughtInk.fillText('🌿',975,1110);thoughtInk.fillText('✨',930,1290);
+ thoughtInk.fillStyle='#345245';thoughtInk.font='600 38px Arial';thoughtInk.fillText('A THOUGHT I KEEP CLOSE',90,1240);thoughtInk.font='italic 40px Georgia';thoughtInk.fillText('curiosity • care • a little joy',90,1310);
+ // Small lifted corner, drawn into the texture as well as the curved paper mesh.
+ const fold=thoughtInk.createLinearGradient(1090,20,1170,120);fold.addColorStop(0,'#dcbf91');fold.addColorStop(1,'#fff7e6');thoughtInk.fillStyle=fold;thoughtInk.beginPath();thoughtInk.moveTo(1070,20);thoughtInk.lineTo(1180,130);thoughtInk.lineTo(1070,105);thoughtInk.closePath();thoughtInk.fill();
+ const thoughtTexture=new THREE.CanvasTexture(thoughtCanvas);thoughtTexture.colorSpace=THREE.SRGBColorSpace;thoughtTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());resources.add(thoughtTexture);
+ const thoughtMaterial=new THREE.MeshBasicMaterial({map:thoughtTexture,transparent:true,alphaTest:.1,toneMapped:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});resources.add(thoughtMaterial);
+ const thoughtGeometry=new THREE.PlaneGeometry(1.6,1.92,24,24);resources.add(thoughtGeometry);const noteVertices=thoughtGeometry.attributes.position;for(let i=0;i<noteVertices.count;i++){const x=noteVertices.getX(i),y=noteVertices.getY(i);noteVertices.setZ(i,.045*Math.pow(Math.max(0,(x+.2)/1),5)*Math.pow(Math.max(0,(y+.2)/1.16),3));}thoughtGeometry.computeVertexNormals();
+ const sideThought=new THREE.Mesh(thoughtGeometry,thoughtMaterial);sideThought.rotation.y=Math.PI/2;sideThought.position.set(2.265,3.48,.22);sideThought.visible=false;sideThought.name='personal-side-note';housing.add(sideThought);
+ // A flush enamel ornament marks the thought tucked onto the monitor's side.
+ const peek=new THREE.Group();peek.name='monitor-enamel-ornament';peek.visible=false;housing.add(peek);
+ const ornamentGold=new THREE.MeshPhysicalMaterial({color:'#c5a465',metalness:.85,roughness:.23,clearcoat:.4});resources.add(ornamentGold);
+ const enamelBlue=new THREE.MeshPhysicalMaterial({color:'#6099b0',metalness:.12,roughness:.21,clearcoat:1,clearcoatRoughness:.12}),enamelSage=new THREE.MeshPhysicalMaterial({color:'#7eaa8b',metalness:.1,roughness:.24,clearcoat:1,clearcoatRoughness:.12}),enamelSun=new THREE.MeshPhysicalMaterial({color:'#e3ab65',metalness:.2,roughness:.22,clearcoat:.8});[enamelBlue,enamelSage,enamelSun].forEach(m=>resources.add(m));
+ const vinePoints=[[2.08,3.39,1.197],[2.09,3.53,1.197],[2.055,3.67,1.197],[2.095,3.83,1.197],[2.08,3.98,1.197]].map(p=>new THREE.Vector3(...p));const vineGeometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(vinePoints),48,.008,10,false);resources.add(vineGeometry);peek.add(new THREE.Mesh(vineGeometry,ornamentGold));
+ const leafShape=new THREE.Shape();leafShape.moveTo(0,-.075);leafShape.bezierCurveTo(-.066,-.025,-.055,.055,0,.084);leafShape.bezierCurveTo(.055,.055,.066,-.025,0,-.075);const leafGeometry=new THREE.ExtrudeGeometry(leafShape,{depth:.009,bevelEnabled:true,bevelSize:.003,bevelThickness:.003,bevelSegments:3,curveSegments:16});resources.add(leafGeometry);
+ for(const [x,y,angle,material]of[[2.025,3.52,.78,enamelBlue],[2.145,3.65,-.76,enamelSage],[2.023,3.79,.75,enamelBlue]]){const leaf=new THREE.Group();leaf.position.set(x,y,1.205);leaf.rotation.z=angle;const rim=new THREE.Mesh(leafGeometry,ornamentGold);rim.scale.set(1.18,1.12,1);leaf.add(rim);const face=new THREE.Mesh(leafGeometry,material);face.position.z=.006;leaf.add(face);peek.add(leaf);}
+ const sunGeometry=new THREE.SphereGeometry(.052,28,16);resources.add(sunGeometry);const sun=new THREE.Mesh(sunGeometry,enamelSun);sun.scale.z=.25;sun.position.set(2.08,4.015,1.213);peek.add(sun);
+ const haloGeometry=new THREE.TorusGeometry(.061,.007,10,48);resources.add(haloGeometry);const halo=new THREE.Mesh(haloGeometry,ornamentGold);halo.position.copy(sun.position);peek.add(halo);
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,rayGeometry=new THREE.SphereGeometry(.008,10,8);resources.add(rayGeometry);const ray=new THREE.Mesh(rayGeometry,ornamentGold);ray.position.set(2.08+Math.cos(a)*.082,4.015+Math.sin(a)*.082,1.213);peek.add(ray);}
+ for(let i=0;i<8;i++)box(housing,.014,1.25,.027,.007,edge,2.254,3.55,-.48-i*.072);
  const face=part(.3,[0,0,7]);
  box(face,3.95,3.4,.17,.2,edge,0,3.15,1.2);
  box(face,3.56,3,.16,.25,bezel,0,3.2,1.3);
@@ -135,6 +166,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  const photo=introduction?.querySelector('img');photo?.addEventListener('load',drawScreen);
  const themeObserver=new MutationObserver(syncWallpaper);themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  document.fonts.ready.then(()=>{if(!screenDisposed)drawScreen();});drawScreen();
+ let sideNoteActive=false,sideNoteBlend=0,sideNoteFrame=0,sideNoteMotion=null;
  let keyboardActive=false,keyboardBlend=0,notebookActive=false,notebookBlend=0,cameraFrame=0,cameraMotion=null;
  let width=1,height=1,frame=0,elapsed=instant?7.82:0,last=0,disposed=false,visible=false,completed=false,previousPhase='load';
  const section=host.closest('#education');let accessoryFrame=0,accessoryLast=0,accessoryEnabled=true;
@@ -172,7 +204,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  }else accessories?.command(event.detail.action,event.detail);if(event.detail.action==='jug-start'){jugDragOrigin=accessories?.getJugPoint();jugHovering=false;}if(event.detail.action==='jug-drop'){jugDragOrigin=null;jugHovering=false;section.dispatchEvent(new CustomEvent('workspace:water-hover',{detail:{pouring:false}}));}if(event.detail.action==='book-open')setNotebookView(Boolean(event.detail.open));if(event.detail.action==='height'||event.detail.action==='arm')publishAccessories();wakeAccessories();};
  section.addEventListener('workspace:command',accessoryCommand);
 
- const resize=()=>{width=host.clientWidth;height=host.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;renderer.shadowMap.enabled=width>600;key.castShadow=width>600;if(width>600&&!accessories)accessories=makeAccessories();accessories?.layout(width);accessories?.setVisible(completed&&accessoryEnabled&&!keyboardActive&&width>600);keyboard.scale.x=width<=600?.77:1;mouse.scale.set(width<=600?.67:1,1,1);if(completed){keyboard.position.x=width<=600?-.16:0;mouse.position.x=width<=600?.10:0;}toys.forEach(toy=>{toy.bounds=null});camera.updateProjectionMatrix();drawScreen();if(completed){pose(1);applyKeyboardCamera();accessories?.update(performance.now(),reduced.matches);applyNotebookCamera();renderer.render(scene,camera);if(!keyboardActive)publishScreen();}};const ro=new ResizeObserver(resize);ro.observe(host);resize();
+ const resize=()=>{width=host.clientWidth;height=host.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;renderer.shadowMap.enabled=width>600;key.castShadow=width>600;if(width>600&&!accessories)accessories=makeAccessories();accessories?.layout(width);accessories?.setVisible(completed&&accessoryEnabled&&!keyboardActive&&width>600);sideThought.visible=peek.visible=completed&&width>600;host.dataset.sideNoteVisible=String(sideThought.visible);keyboard.scale.x=width<=600?.77:1;mouse.scale.set(width<=600?.67:1,1,1);if(completed){keyboard.position.x=width<=600?-.16:0;mouse.position.x=width<=600?.10:0;}toys.forEach(toy=>{toy.bounds=null});camera.updateProjectionMatrix();drawScreen();if(completed){pose(1);applyKeyboardCamera();accessories?.update(performance.now(),reduced.matches);applyNotebookCamera();renderer.render(scene,camera);if(!keyboardActive)publishScreen();}};const ro=new ResizeObserver(resize);ro.observe(host);resize();
  const syncFraming=()=>{const nextVisible=isLearningFramed(host.closest('#education'));if(nextVisible!==visible){visible=nextVisible;last=0;}if(completed)wakeAccessories();if(!visible){stopLearningSound();cancelAnimationFrame(frame);frame=0;}else wake();};
  let framingFrame=0;
  const scheduleFraming=()=>{if(!framingFrame)framingFrame=requestAnimationFrame(()=>{framingFrame=0;syncFraming();});};
@@ -185,7 +217,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
   const target=new THREE.Vector3(width<=600?.12:0,2.2+zoom*(width<=600?-.25:.2),1.1+zoom*.2);
   const desktopDistance=frontDistance();
   const distance=Math.max(21,15/camera.aspect)*(1-zoom)+desktopDistance*zoom;
-  camera.position.set(target.x+Math.sin(az)*Math.cos(elevation)*distance,target.y+Math.sin(elevation)*distance,target.z+Math.cos(az)*Math.cos(elevation)*distance);camera.lookAt(target);camera.updateMatrixWorld();
+  camera.position.set(target.x+Math.sin(az)*Math.cos(elevation)*distance,target.y+Math.sin(elevation)*distance,target.z+Math.cos(az)*Math.cos(elevation)*distance);camera.lookAt(target);camera.updateMatrixWorld();applySideNoteCamera();
  }
  // Move the existing camera, never replace the computer with a second keyboard UI.
  function applyKeyboardCamera(){
@@ -203,6 +235,33 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
   const distance=Math.max((book.height/2+.36)/Math.tan(Math.PI/12),(book.width/2+.48)/(Math.tan(Math.PI/12)*camera.aspect));
   const eye=target.clone().add(new THREE.Vector3(0,distance,.001));camera.position.lerp(eye,t);camera.lookAt(new THREE.Vector3(0,2.4,1.3).lerp(target,t));camera.updateMatrixWorld();
  }
+ function applySideNoteCamera(){
+  if(!sideNoteBlend)return;
+  const t=sideNoteBlend,focus=new THREE.Vector3(0,2.4,1.3).lerp(new THREE.Vector3(.8,2.8,.3),t),distance=frontDistance();
+  const eye=new THREE.Vector3(.76,.10,.65).normalize().multiplyScalar(distance*.94).add(new THREE.Vector3(.8,2.8,.3));
+  camera.position.lerp(eye,t);camera.lookAt(focus);camera.updateMatrixWorld();
+ }
+ function publishSideNote(){
+  if(!completed)return;scene.updateMatrixWorld(true);const project=p=>{p.project(camera);return{x:(p.x*.5+.5)*width,y:(-.5*p.y+.5)*height}},point=project(new THREE.Vector3(2.08,3.72,1.21).applyMatrix4(housing.matrixWorld));
+  section.style.setProperty('--side-note-x',point.x+'px');section.style.setProperty('--side-note-y',point.y+'px');
+  if(!sideNoteActive&&!sideNoteBlend)return;
+  const stage=section.querySelector('.ld-computer-stage');if(!stage)return;const w=stage.offsetWidth,h=stage.offsetHeight;
+  const [p0,p1,p2,p3]=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,y])=>project(new THREE.Vector3(x*screenWidth/2,screenCenter.y+y*screenHeight/2,screenCenter.z)));
+  const dx1=p1.x-p2.x,dx2=p3.x-p2.x,dx3=p0.x-p1.x+p2.x-p3.x,dy1=p1.y-p2.y,dy2=p3.y-p2.y,dy3=p0.y-p1.y+p2.y-p3.y,den=dx1*dy2-dx2*dy1;
+  const g=Math.abs(den)<1e-8?0:(dx3*dy2-dx2*dy3)/den,k=Math.abs(den)<1e-8?0:(dx1*dy3-dx3*dy1)/den;
+  section.style.setProperty('--side-monitor-matrix',`matrix3d(${[(p1.x-p0.x+g*p1.x)/w,(p1.y-p0.y+g*p1.y)/w,0,g/w,(p3.x-p0.x+k*p3.x)/h,(p3.y-p0.y+k*p3.y)/h,0,k/h,0,0,1,0,p0.x,p0.y,0,1].join(',')})`);
+ }
+ function setSideNote(value){
+  if(width<=600||!completed||keyboardActive||notebookActive||sideNoteActive===value)return;
+  sideNoteActive=value;section.dataset.sideNoteCamera='true';section.dataset.sideNote=String(value);section.dispatchEvent(new CustomEvent('workspace:side-note-state',{detail:{active:value}}));hideLiveMonitor();cancelAnimationFrame(sideNoteFrame);
+  sideNoteMotion={from:sideNoteBlend,to:value?1:0,at:performance.now()};host.dataset.cameraView=value?'to-side-note':'to-computer';
+  const run=now=>{if(disposed)return;const progress=reduced.matches?1:clamp((now-sideNoteMotion.at)/1000);sideNoteBlend=THREE.MathUtils.lerp(sideNoteMotion.from,sideNoteMotion.to,quart(progress));accessories?.setDeskBlend(sideNoteBlend);pose(1);renderer.render(scene,camera);publishSideNote();
+   if(progress<1){sideNoteFrame=requestAnimationFrame(run);return;}sideNoteFrame=0;sideNoteMotion=null;host.dataset.cameraView=value?'side-note':'computer';if(!value){delete section.dataset.sideNoteCamera;publishScreen();section.querySelector('.ld-computer-stage')?.style.removeProperty('visibility');section.querySelector('.ld-side-note-peek')?.focus({preventScroll:true});}}
+  sideNoteFrame=requestAnimationFrame(run);
+ }
+ const dismissSideNote=event=>{if(!sideNoteActive||event.target.closest?.('.ld-side-note-peek'))return;event.preventDefault();event.stopPropagation();setSideNote(false);};document.addEventListener('click',dismissSideNote,true);
+ const sideNoteCommand=event=>setSideNote(Boolean(event.detail?.active));section.addEventListener('workspace:side-note',sideNoteCommand);
+ const sideNoteEscape=event=>{if(event.key==='Escape'&&sideNoteActive){event.preventDefault();event.stopPropagation();setSideNote(false);}};document.addEventListener('keydown',sideNoteEscape,true);
  function hideLiveMonitor(){cancelAnimationFrame(monitorRestoreFrame);monitorRestoreFrame=0;const stage=section.querySelector('.ld-computer-stage');if(stage)stage.style.visibility='hidden';}
  function restoreLiveMonitor(){
   cancelAnimationFrame(monitorRestoreFrame);
@@ -235,7 +294,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
   cameraFrame=requestAnimationFrame(cameraTick);
  }
  function publishScreen(){
-  publishAccessories();if(!onScreenFrame||notebookBlend>0)return;
+  publishSideNote();publishAccessories();if(!onScreenFrame||notebookBlend>0||sideNoteBlend>0)return;
   const project=(x,y,z)=>{const p=new THREE.Vector3(x,y,z).project(camera);return{x:(p.x*.5+.5)*width,y:(-.5*p.y+.5)*height}};
   const a=project(-screenWidth/2,screenCenter.y+screenHeight/2,screenCenter.z),b=project(screenWidth/2,screenCenter.y-screenHeight/2,screenCenter.z),powerPoint=project(1.55,1,1.3),ledPoint=project(1.3,1,1.26);
   if(![a.x,a.y,b.x,b.y,powerPoint.x,powerPoint.y,ledPoint.x,ledPoint.y].every(Number.isFinite))return;
@@ -243,7 +302,7 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
  }
  const raycaster=new THREE.Raycaster(),intersection=new THREE.Vector3();
  const toyAt=event=>{
-  if(!completed||notebookActive||notebookBlend>0)return null;const r=renderer.domElement.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1),camera);
+  if(!completed||sideNoteActive||sideNoteBlend>0||notebookActive||notebookBlend>0)return null;const r=renderer.domElement.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1),camera);
   let result=null,closest=Infinity;for(const toy of toys){toy.bounds||=new THREE.Box3().setFromObject(toy.body).expandByScalar(toy.kind==='mouse'?.008:.025);const hit=raycaster.ray.intersectBox(toy.bounds,intersection);if(hit){const d=hit.distanceToSquared(raycaster.ray.origin);if(d<closest){closest=d;result=toy}}}return result;
  };
  const resetToys=()=>{cancelAnimationFrame(toyFrame);toyFrame=0;for(const[toy,pulse]of pulses){toy.object.position.y=toy.restY;toy.object.rotation.z=0;updateKeyLabels(toy);toy.body.material=pulse.material;pulse.glow.dispose();}pulses.clear()};
@@ -281,10 +340,10 @@ export function createComputerEntrance(host,onComplete,{onScreenFrame,onKeyboard
   beam.visible=phase==='power';beamMat.opacity=power>0?1:0;beam.scale.set(Math.min(1,power/.22),.008+.992*smooth((power-.22)/.7),1);
   screenMaterial.opacity=boot;shadowMat.opacity=1-zoom*.65;
   renderer.render(scene,camera);
-  if(elapsed>=7.82&&!completed){completed=true;accessories?.setVisible(accessoryEnabled&&width>600);accessories?.update(performance.now(),reduced.matches);renderer.render(scene,camera);publishScreen();onComplete();wakeAccessories();return;}wake();
+  if(elapsed>=7.82&&!completed){completed=true;sideThought.visible=peek.visible=width>600;host.dataset.sideNoteVisible=String(sideThought.visible);accessories?.setVisible(accessoryEnabled&&width>600);accessories?.update(performance.now(),reduced.matches);renderer.render(scene,camera);publishScreen();onComplete();wakeAccessories();return;}wake();
  }
  wake();
- const dispose=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(monitorRestoreFrame);const liveStage=section.querySelector('.ld-computer-stage');if(liveStage)liveStage.style.visibility='';cancelAnimationFrame(accessoryFrame);section.removeEventListener('workspace:command',accessoryCommand);accessories?.dispose();cancelAnimationFrame(cameraFrame);resetToys();cancelAnimationFrame(hoverFrame);renderer.domElement.removeEventListener('pointerdown',toyPointer);renderer.domElement.removeEventListener('pointermove',toyHover);renderer.domElement.removeEventListener('contextmenu',toyContext);renderer.domElement.removeEventListener('keydown',toyKeyboard);document.removeEventListener('visibilitychange',toyVisibility);document.removeEventListener('visibilitychange',wakeAccessories);stopLearningSound();cancelAnimationFrame(frame);cancelAnimationFrame(framingFrame);ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('scroll',scheduleFraming);window.removeEventListener('resize',scheduleFraming);screenDisposed=true;themeObserver.disconnect();photo?.removeEventListener('load',drawScreen);wallpaperImage.removeEventListener('load',drawScreen);resources.forEach(r=>r.dispose());renderer.dispose();renderer.domElement.remove();};
+ const dispose=()=>{if(disposed)return;disposed=true;cancelAnimationFrame(sideNoteFrame);section.removeEventListener('workspace:side-note',sideNoteCommand);document.removeEventListener('keydown',sideNoteEscape,true);document.removeEventListener('click',dismissSideNote,true);delete section.dataset.sideNote;delete section.dataset.sideNoteCamera;cancelAnimationFrame(monitorRestoreFrame);const liveStage=section.querySelector('.ld-computer-stage');if(liveStage)liveStage.style.visibility='';cancelAnimationFrame(accessoryFrame);section.removeEventListener('workspace:command',accessoryCommand);accessories?.dispose();cancelAnimationFrame(cameraFrame);resetToys();cancelAnimationFrame(hoverFrame);renderer.domElement.removeEventListener('pointerdown',toyPointer);renderer.domElement.removeEventListener('pointermove',toyHover);renderer.domElement.removeEventListener('contextmenu',toyContext);renderer.domElement.removeEventListener('keydown',toyKeyboard);document.removeEventListener('visibilitychange',toyVisibility);document.removeEventListener('visibilitychange',wakeAccessories);stopLearningSound();cancelAnimationFrame(frame);cancelAnimationFrame(framingFrame);ro.disconnect();io.disconnect();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('scroll',scheduleFraming);window.removeEventListener('resize',scheduleFraming);screenDisposed=true;themeObserver.disconnect();photo?.removeEventListener('load',drawScreen);wallpaperImage.removeEventListener('load',drawScreen);resources.forEach(r=>r.dispose());renderer.dispose();renderer.domElement.remove();};
  dispose.setKeyboardView=setKeyboardView;
  dispose.setStandby=value=>{ledMat.color.set(value?0xff6d68:0x8df5a6);host.dataset.led=value?'red':'green';if(completed&&!disposed)renderer.render(scene,camera)};
  dispose.finish=()=>{if(disposed||completed)return;elapsed=7.82;last=0;cancelAnimationFrame(frame);frame=0;visible=true;tick(performance.now());};

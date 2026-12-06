@@ -132,3 +132,10 @@
 .bcv-tv-feature{height:190px}
 .bcv-store-feature{height:205px}
 @media(max-width:600px){.bcv-tv-feature{height:190px}.bcv-store-feature{height:195px}}
+
+/* Vector app glyphs stay sharp at every screen density. */
+.bcv-ipad-section .bcv-app-icon{width:60px;height:60px;border-radius:16px}
+.bcv-ipad-section .bcv-app-icon svg{shape-rendering:geometricPrecision}
+.bcv-ipad-section .bcv-native-content,.bcv-ipad-section .bcv-ios-surface{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.bcv-ipad-section .bcv-native-content img{image-rendering:auto;backface-visibility:visible}
+@media(max-width:600px){.bcv-ipad-section .bcv-app-icon{width:51px;height:51px;border-radius:14px}}

@@ -9,26 +9,26 @@ const mixColor=(a,b,amount)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),amou
 function cardTexture(project,index,light,selected,palette,quality){
  const canvas=document.createElement('canvas');canvas.width=1200*quality.scale;canvas.height=840*quality.scale;
  const ctx=canvas.getContext('2d');ctx.scale(quality.scale,quality.scale);const ink=light?archiveLightColors[index]:selected?archiveColors[index]:'#e0ebbc';
- ctx.fillStyle=light?mixColor(palette.surface,archiveColors[index],selected?.16:.1):(selected?'#100e18':'#0a1007');ctx.fillRect(0,0,1200,840);
+ ctx.fillStyle=quality.mobile?(light?'#f0eddd':'#101c14'):light?mixColor(palette.surface,archiveColors[index],selected?.16:.1):(selected?'#100e18':'#0a1007');ctx.fillRect(0,0,1200,840);
  const glow=ctx.createRadialGradient(900,70,0,900,70,650);glow.addColorStop(0,selected?ink+'32':ink+'1a');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(0,0,1200,840);
  ctx.strokeStyle=ink+'0a';ctx.lineWidth=1;for(let x=32;x<1200;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,840);ctx.stroke();}
  ctx.strokeStyle=ink+'65';ctx.lineWidth=1;ctx.strokeRect(18,18,1164,804);if(light){ctx.fillStyle=ink;ctx.fillRect(18,18,5,804);}
- const textInk=light?palette.text:selected?archiveColors[index]:'#a5c562';
- ctx.fillStyle=textInk;ctx.font=selected?'500 28px monospace':'500 22px monospace';ctx.fillText(project.number,56,63);ctx.font=selected?'500 32px sans-serif':'500 25px sans-serif';
- let line='',textY=63;for(const word of project.title.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>850){ctx.fillText(line,115,textY);line=word;textY+=selected?43:34;}else line=next;}ctx.fillText(line,115,textY);ctx.fillText('↗︎',1125,63);
+ const textInk=quality.mobile?(light?'#203b2b':'#f1f4dc'):light?palette.text:selected?archiveColors[index]:'#a5c562';
+ ctx.fillStyle=textInk;ctx.font=quality.mobile?'600 38px monospace':selected?'500 28px monospace':'500 22px monospace';ctx.fillText(project.number,56,63);ctx.font=quality.mobile?'700 68px sans-serif':selected?'500 32px sans-serif':'500 25px sans-serif';
+ let line='',textY=63;for(const word of project.title.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>850){ctx.fillText(line,quality.mobile?145:115,textY);line=word;textY+=quality.mobile?78:selected?43:34;}else line=next;}ctx.fillText(line,quality.mobile?145:115,textY);ctx.fillText('↗︎',1125,63);
  // Keep the mark placement independent of the restored, smaller lettering.
  ctx.font='650 90px sans-serif';let markLine='',markY=196;for(const word of project.title.split(' ')){const next=markLine?markLine+' '+word:word;if(ctx.measureText(next).width>1040){markLine=word;markY+=104;}else markLine=next;}
  ctx.save();ctx.translate(72,Math.max(256,markY-19));ctx.scale(4.6,4.6);ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.lineJoin='round';archiveMarks[index].forEach(path=>ctx.stroke(new Path2D(path)));ctx.restore();
- ctx.font=selected?'400 23px monospace':'400 18px monospace';ctx.fillStyle=textInk+'ba';ctx.fillText(project.eyebrow.toUpperCase(),70,675);ctx.font=selected?'400 18px monospace':'400 14px monospace';ctx.fillText('BASIT BASHIR / PROJECT ARCHIVE',70,760);
+ ctx.font=quality.mobile?'500 34px monospace':selected?'400 23px monospace':'400 18px monospace';ctx.fillStyle=quality.mobile?textInk:textInk+'ba';ctx.fillText(project.eyebrow.toUpperCase(),70,675);ctx.font=quality.mobile?'500 27px monospace':selected?'400 18px monospace':'400 14px monospace';ctx.fillText('BASIT BASHIR / PROJECT ARCHIVE',70,760);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=quality.anisotropy;return texture;
 }
 function inscription(text,light,palette,quality){
- const canvas=document.createElement('canvas');canvas.width=1800*quality.scale;canvas.height=180*quality.scale;const ctx=canvas.getContext('2d');ctx.scale(quality.scale,quality.scale);ctx.font='500 48px monospace';ctx.fillStyle=light?palette.text:'#e2edc1';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,900,90);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=quality.anisotropy;return texture;
+ const canvas=document.createElement('canvas');canvas.width=1800*quality.scale;canvas.height=180*quality.scale;const ctx=canvas.getContext('2d');ctx.scale(quality.scale,quality.scale);ctx.font=quality.mobile?'600 68px monospace':'500 48px monospace';ctx.fillStyle=light?palette.text:'#e2edc1';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,900,90);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=quality.anisotropy;return texture;
 }
 
 export function createArchiveScene(host,projects,{onHover,onOpen,onReady,onError,onLidMotion,onContributions}){
  let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch{onError();return null;}
- const quality={scale:innerWidth>700?.75:.6,anisotropy:Math.min(renderer.capabilities.getMaxAnisotropy(),4)};
+ const quality={mobile:innerWidth<=700,scale:.75,anisotropy:Math.min(renderer.capabilities.getMaxAnisotropy(),4)};
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover: hover) and (pointer: fine)');
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0,0);renderer.shadowMap.enabled=innerWidth>760;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.domElement.setAttribute('aria-hidden','true');host.prepend(renderer.domElement);
  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-8,8,6,-6,.1,100);camera.position.set(10,9.5,13);camera.lookAt(0,2.4,0);
@@ -136,7 +136,7 @@ export function createArchiveScene(host,projects,{onHover,onOpen,onReady,onError
  };
  const wake=()=>{if(!frame&&!disposed&&visible&&!document.hidden){previous=0;frame=requestAnimationFrame(tick);}};
  let hostBounds=null;
- const resize=()=>{scrollDirty=true;hostBounds=null;width=host.clientWidth;height=host.clientHeight;const pixelRatio=innerWidth<=700?Math.min(devicePixelRatio||1,1.25):Math.min(devicePixelRatio||1,1.5);renderer.setPixelRatio(pixelRatio);renderer.setSize(width,height);const aspect=width/Math.max(1,height);const span=aspect<.85?13.8/aspect:12.2;camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.zoom=1.1;camera.updateProjectionMatrix();wake();};
+ const resize=()=>{const nextMobile=innerWidth<=700;if(quality.mobile!==nextMobile){quality.mobile=nextMobile;setTheme();}scrollDirty=true;hostBounds=null;width=host.clientWidth;height=host.clientHeight;const pixelRatio=innerWidth<=700?Math.min(devicePixelRatio||1,1.75):Math.min(devicePixelRatio||1,1.5);renderer.setPixelRatio(pixelRatio);renderer.setSize(width,height);const aspect=width/Math.max(1,height);const span=aspect<.85?13.8/aspect:12.2;camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.zoom=1.1;camera.updateProjectionMatrix();wake();};
  window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);
  const setTheme=()=>{
   light=document.documentElement.dataset.theme==='light';
@@ -150,8 +150,10 @@ export function createArchiveScene(host,projects,{onHover,onOpen,onReady,onError
   hemisphere.color.set(light?palette.surface:'#e5e9d8');hemisphere.groundColor.set(light?palette.muted:'#111808');hemisphere.intensity=light?1.25:1.1;
   key.color.set(light?'#ffffff':'#f6f5e8');key.intensity=light?2:3.3;rim.color.set(light?palette.surface:'#c9e0b6');rim.intensity=light?1.2:2.4;
   glow.color.set(light?palette.accent:'#c3f56b');glow.intensity=light?.3:7;shadow.material.opacity=light?.075:.12;contactMaterial.opacity=light?.4:.55;
+  if(quality.mobile){outer.color.set(light?'#768768':'#26372c');outer.metalness=.28;outer.roughness=.44;inner.color.set(light?'#dce4cd':'#142018');trim.color.set(light?'#516c3c':'#aec783');trim.emissiveIntensity=light?0:.12;}
   cards.forEach(card=>{
    card.bodyMaterial.color.set(light?mixColor(palette.surface2,archiveColors[card.index],.55):'#7a8f4f');card.bodyMaterial.metalness=light?.35:.65;card.bodyMaterial.roughness=light?.34:.26;card.bodyMaterial.clearcoat=light?.4:.7;
+   if(quality.mobile){card.bodyMaterial.color.set(light?'#7d9864':'#6c8b4c');card.bodyMaterial.metalness=.25;card.bodyMaterial.roughness=.4;}
    card.faceMaterial.map?.dispose();card.activeMaterial.map?.dispose();card.faceMaterial.map=cardTexture(projects[card.index],card.index,light,false,palette,quality);card.activeMaterial.map=cardTexture(projects[card.index],card.index,light,true,palette,quality);card.faceMaterial.needsUpdate=true;card.activeMaterial.needsUpdate=true;
   });
   labelMaterial.map?.dispose();labelMaterial.map=inscription('BASIT BASHIR / SELECTED WORK',light,palette,quality);labelMaterial.needsUpdate=true;renderer.shadowMap.needsUpdate=true;wake();

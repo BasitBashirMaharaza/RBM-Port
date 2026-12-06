@@ -5,40 +5,8 @@ import { createJournalSound } from './journalSound.js';
 import JournalAtmosphere from './JournalAtmosphere.jsx';
 import useJournalScrollFloat from './useJournalScrollFloat.js';
 import MobileExperienceJournal from './MobileExperienceJournal.jsx';
+import PerspectiveScene from './JournalPerspectiveScene.jsx';
 
-function PerspectiveScene() {
-  return (
-    <div className="journal-weather-study" role="img" aria-label="Hand-drawn architectural study with drifting clouds, a complete sun and birds flying toward it">
-      <p className="weather-study-caption">A little sunshine. A wider perspective.</p>
-      <svg className="weather-study-sky" viewBox="0 0 526 300" fill="none" aria-hidden="true">
-        <g className="weather-sun" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-          <circle cx="380" cy="137" r="35" />
-          <g className="weather-sun-rays">
-            {Array.from({length:12},(_,index)=>{const angle=index*Math.PI/6;return <line key={index} x1={380+Math.sin(angle)*47} y1={137-Math.cos(angle)*47} x2={380+Math.sin(angle)*61} y2={137-Math.cos(angle)*61}/>;})}
-          </g>
-        </g>
-        <path className="weather-cloud weather-cloud-near" d="M278 177c-13-13-1-38 16-40 14-3 25 3 31 16 8-13 20-10 24 0 7-16 20-17 25-2 9-16 29-15 37 1 10 20-1 32-18 32h-91c-10 3-19 1-24-7Z" />
-        <path className="weather-cloud weather-cloud-far" d="M35 220c-3-17 15-33 29-22l8 9c6-10 16-9 22-1 11-16 29-11 30 6 3 13-4 17-13 17H48c-7 3-11-2-13-9Z" />
-        <path className="weather-cloud weather-cloud-middle" d="M172 87c-8-13 1-29 14-29 9 0 15 4 18 11 7-8 16-6 20 1 8-11 21-7 23 5 3 10-3 16-14 16h-43c-8 2-14 1-18-4Z" />
-        <path className="weather-cloud weather-cloud-low" d="M345 251c-7-11 2-24 12-24 8 0 14 4 17 10 6-7 14-6 18 0 8-9 20-5 21 5 2 9-4 13-12 13h-41c-7 1-12 0-15-4Z" />
-        <path className="weather-cloud weather-cloud-wisp" d="M66 125c-5-8 1-19 10-18 6 0 10 3 12 7 5-5 11-4 14 1 6-8 15-5 17 3 1 7-3 11-10 11H79c-6 1-10 0-13-4Z" />
-        <g className="weather-birds" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          {[{x:86,y:187,delay:'0s',scale:1},{x:112,y:209,delay:'-6s',scale:.8},{x:62,y:219,delay:'-12s',scale:.65}].map((bird,index)=><g key={index} className="weather-bird-flight" style={{'--bird-delay':bird.delay}}><g transform={`translate(${bird.x} ${bird.y}) scale(${bird.scale})`}><path className="weather-bird-wing wing-left" d="M0 0Q-7-9-14-5"/><path className="weather-bird-wing wing-right" d="M0 0Q6-9 13-7"/></g></g>)}
-        </g>
-      </svg>
-      <div className="weather-study-building" aria-hidden="true">
-        <svg viewBox="0 300 526 288" fill="none">
-          <image href="/journal/architectural-reference.png" width="526" height="619" />
-        </svg>
-        <svg className="weather-building-light" viewBox="0 0 526 288" fill="none">
-          <path className="building-ink-trace" d="M27 242h471M150 230l44-25h131l48 25M235 135v-53q27-37 53 0v53M45 231v-91h74m291 91v-91h72" />
-          <g className="building-window-light"><path d="M248 162v16m14-16v16m14-16v16M139 182v11m13-11v11m221-11v11m13-11v11" /></g>
-        </svg>
-      </div>
-      <span className="weather-study-footnote">A pause between the pages.</span>
-    </div>
-  );
-}
 
 function JournalSignature() {
   const [replay, setReplay] = useState(0);

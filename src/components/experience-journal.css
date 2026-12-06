@@ -97,7 +97,7 @@ html[data-theme='dark'] .experience-journal {
 @keyframes journal-end-out { from { transform:translateX(0); } to { transform:translateX(-25%); } }
 @keyframes journal-end-in { from { transform:translateX(-25%); } to { transform:translateX(0); } }
 @media(hover:hover) and (pointer:fine) {
- .journal-cover-button:hover .journal-note-small { transform:rotate(3deg) translateY(-2px); }
+
  .journal-note-small { transition:transform 200ms ease; }
  .journal-side-arrow:hover:not(:disabled) { color:var(--accent); }
 }
@@ -319,12 +319,12 @@ html[data-theme='dark'] .journal-sky-sun { background:#e6dab9;border-color:#d1c5
 .journal-right[data-chapter='1'] .journal-method-note p { color:#445f4c; }
 .journal-right[data-chapter='2'] .journal-impact-note:first-child { background:#e5d8ae; }
 @media(hover:hover) and (pointer:fine) {
-  .journal-cover-button:hover .journal-note-main { transform:rotate(-2deg) translateY(-3px);outline-color:#a99669;box-shadow:3px 9px 13px #0004; }
-  .journal-cover-button:hover .journal-cover-stamp { transform:rotate(-11deg) translateY(-2px);outline-color:#b0c99d; }
-  .journal-note-list:hover { transform:rotate(1deg) translateY(-3px);outline-color:#9c7d9c;box-shadow:3px 8px 12px #0003; }
-  .journal-summary-note:hover { transform:rotate(0deg) translateY(-3px);outline-color:#9b9175;box-shadow:2px 9px 16px #3e392922; }
-  .journal-impact-note:hover { transform:rotate(0deg) translateY(-3px);outline-color:#8f9271;box-shadow:2px 8px 12px #39302224; }
-  .journal-method-note:hover,.journal-final-note:hover { transform:rotate(0deg) translateY(-3px);outline-color:#a38f69;box-shadow:2px 9px 16px #39302225; }
+  .journal-cover-button:hover .journal-note-main { outline-color:#a99669;box-shadow:3px 9px 13px #0004; }
+  .journal-cover-button:hover .journal-cover-stamp { outline-color:#b0c99d; }
+  .journal-note-list:hover { outline-color:#9c7d9c;box-shadow:3px 8px 12px #0003; }
+  .journal-summary-note:hover { outline-color:#9b9175;box-shadow:2px 9px 16px #3e392922; }
+  .journal-impact-note:hover { outline-color:#8f9271;box-shadow:2px 8px 12px #39302224; }
+  .journal-method-note:hover,.journal-final-note:hover { outline-color:#a38f69;box-shadow:2px 9px 16px #39302225; }
   .journal-cover-stamp:hover { outline-color:#b0c99d; }
 }
 .journal-gesture-hint { opacity:0;transition:opacity 200ms ease; }
@@ -1156,19 +1156,19 @@ html[data-theme='dark'] .journal-contribution-window {
 }
 @media(hover:hover) and (pointer:fine) {
   .journal-cover-interactive .journal-note-main:hover {
-    transform:perspective(700px) rotate(-1deg) rotateY(-5deg) translateY(-5px);
+
     box-shadow:4px 13px 15px #0004;
   }
   .journal-cover-interactive .journal-note-small:hover {
-    transform:rotate(1deg) translate(2px,-5px);
+
     box-shadow:3px 10px 12px #0003;
   }
   .journal-cover-interactive .journal-note-list:hover {
-    transform:rotate(-1deg) translateY(-4px);
+
     box-shadow:3px 10px 13px #0003;
   }
   .journal-cover-interactive .journal-cover-stamp:hover {
-    transform:rotate(-4deg) scale(1.07);
+
     filter:brightness(1.2);
   }
 }
@@ -1441,7 +1441,7 @@ html[data-theme='dark'] .folio-fold {
 }
 @media(hover:hover) and (pointer:fine) {
   .journal-reflection-note:hover {
-    transform:translateY(-3px);
+
     box-shadow:0 10px 22px #3d51301f;
     background-color:#faf8e9;
   }
@@ -1556,7 +1556,7 @@ html[data-theme='dark'] .care-cover-reflection .journal-eyebrow { color:#c2cdb1;
 .journal-mobile-signature { display:none; }
 @keyframes journal-signature-ink { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 @media(hover:hover) and (pointer:fine) {
- .care-cover-reflection .journal-reflection-note:hover { background:none;box-shadow:none;transform:translateY(-2px); }
+ .care-cover-reflection .journal-reflection-note:hover { background:none;box-shadow:none; }
  .journal-signature { transition:transform 240ms cubic-bezier(.23,1,.32,1),color 240ms ease; }
  .journal-signature:hover { transform:rotate(-8deg);color:#786440; }
 }
@@ -1610,10 +1610,10 @@ html[data-theme='light'] .cover-material-ribbon { background:linear-gradient(100
 @keyframes cover-engraving-flow { from { transform:translate(-8px,6px); } to { transform:translate(10px,-8px); } }
 @keyframes cover-satin-pass { from { transform:translateX(-18%) rotate(-22deg);opacity:.45; } to { transform:translateX(24%) rotate(-16deg);opacity:.9; } }
 @media(hover:hover) and (pointer:fine) {
- .journal-cover-interactive.journal-front-art .journal-note-main:hover { transform:rotate(-1.5deg) translateY(-3px);box-shadow:3px 12px 18px #101b2433; }
- .journal-cover-interactive.journal-front-art .journal-note-small:hover { transform:rotate(-1deg) translateY(-3px); }
- .journal-cover-interactive.journal-front-art .journal-note-list:hover { transform:rotate(0deg) translateY(-3px); }
- .journal-cover-interactive.journal-front-art .journal-cover-stamp:hover { transform:rotate(-8deg) scale(1.035);filter:brightness(1.08); }
+ .journal-cover-interactive.journal-front-art .journal-note-main:hover { box-shadow:3px 12px 18px #101b2433; }
+
+
+ .journal-cover-interactive.journal-front-art .journal-cover-stamp:hover { filter:brightness(1.08); }
 }
 
 /* A single pharmacy identity card, split precisely at the journal's physical hinge. */

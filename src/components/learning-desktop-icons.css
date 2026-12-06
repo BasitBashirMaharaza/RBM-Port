@@ -1,0 +1,31 @@
+/* Ivory paper, forest leather and fine brass: shared desktop materials. */
+.ld-desktop .ld-file-art{display:block;position:relative;width:64px;height:70px;filter:drop-shadow(0 4px 3px #101d2540);transition:transform .18s ease}
+.ld-desktop .ld-file-art>svg{display:block;width:100%;height:100%;overflow:visible}
+.ld-desktop .ld-file-art>img{position:absolute;left:32%;top:17%;width:36%;height:31%;object-fit:contain;mix-blend-mode:multiply}
+.ld-desktop .ld-desktop-file{gap:0;justify-content:center;padding:5px;border-radius:10px}
+.ld-desktop .ld-desktop-file.is-selected{background:#f5edcf24;box-shadow:inset 0 0 0 1px #e4d89e9c}
+.ld-desktop .ld-desktop-menubar{background:linear-gradient(#f2f0df,#dcdfcc);color:#294632;border-bottom:1px solid #a7ad8e;box-shadow:inset 0 1px #fff8;letter-spacing:.025em}
+.ld-desktop .ld-desktop-taskbar{background:linear-gradient(#efeddbf5,#d8ddc8f5);color:#294632;border-top:1px solid #a6ae8c;box-shadow:inset 0 1px #fff9}
+.ld-desktop .ld-desktop-taskbar button{color:inherit}
+.ld-skill-shortcuts{display:flex;gap:3px;flex:1;min-width:0}
+.ld-desktop .ld-skill-shortcuts button{padding:3px 5px;min-width:0;font-size:7px;font-weight:600;background:#4e6e4210;border:1px solid #aeb7986b;border-radius:4px;line-height:1.2}
+[data-theme=dark] .ld-desktop .ld-desktop-menubar,[data-theme=dark] .ld-desktop .ld-desktop-taskbar{background:linear-gradient(#293d30,#1b2c23);color:#e9e6ce;border-color:#82906a66}
+@media(hover:hover){.ld-desktop-file:hover .ld-file-art{transform:translateY(-2px)}}
+@media(max-width:600px){.ld-desktop .ld-file-art{width:51px;height:56px}.ld-desktop .ld-skill-shortcuts button{font-size:6px;padding:3px}.ld-desktop .ld-taskbar-online{display:none}}
+@media(prefers-reduced-motion:reduce){.ld-desktop .ld-file-art{transition:none}}
+
+.ld-side-note-return{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:20;border:1px solid #71806065;border-radius:24px;background:#eee8d9eb;color:#294531;padding:12px 20px;cursor:pointer;font-size:12px;box-shadow:0 5px 20px #26312212}
+#education[data-side-note=true] .workspace-accessory-controls{visibility:hidden;pointer-events:none}
+#education[data-side-note=true] .ld-side-note-peek{visibility:hidden}
+@media(max-width:600px){.ld-side-note-peek,.ld-side-note-return{display:none}}
+
+#education[data-side-note-camera=true] .ld-computer-stage{left:0!important;top:0!important;visibility:visible!important;transform:var(--side-monitor-matrix);transform-origin:0 0;pointer-events:none;transition:none!important}
+#education[data-side-note-camera=true] .workspace-accessory-controls{visibility:hidden;pointer-events:none}
+
+/* Keep the physical tabletop continuous behind the return control. */
+@media(min-width:601px){.learning-desktop-section .ld-hardware-scene{bottom:0}}
+
+/* The invisible click target stays still over the physically wrapped paper. */
+.ld-wrapped-note-trigger{position:absolute;left:var(--side-note-x,-100px);top:var(--side-note-y,-100px);width:34px;height:86px;transform:translate(-50%,-50%);z-index:15;border:0;padding:0;background:none!important;box-shadow:none!important;cursor:pointer;border-radius:4px}
+.ld-wrapped-note-trigger:focus-visible{outline:2px solid #879e74;outline-offset:3px}
+@media(max-width:600px){.ld-wrapped-note-trigger{display:none}}
