@@ -174,6 +174,7 @@ export default memo(function BeyondCvSection(){
  return <section id="beyond-cv" ref={root} className="bcv-ipad-section" data-sleeping={!unlocked} data-waking={wakePhase} data-app-open={collection!==null} aria-labelledby="beyond-cv-title">
   <div ref={deskHost} className="bcv-desk-3d-host" aria-hidden="true"/>
   {!unlocked&&<div className="bcv-sleep-journal-wallpaper" aria-hidden="true"><PerspectiveScene wallpaper/></div>}
+  <div className="bcv-section-header"><span className="section-label">BEYOND THE CV</span></div>
 
   <div className={`bcv-ipad-desk${unlocked?' is-unlocked':' is-sleeping'}`}>
    <BeyondDeskAccessories onVolumeChange={adjustVolume} volume={volume} glassesState={glassesState} onRemove={()=>{const target=root.current.querySelector('.bcv-case-glasses');if(target)setGlassesOrigin(target.getBoundingClientRect());setGlassesState('taking-off');}} onWear={rect=>{setGlassesOrigin(rect);setGlassesState('putting-on');}}/>

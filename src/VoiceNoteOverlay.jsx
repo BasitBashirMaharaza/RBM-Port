@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import './voice-note-overlay.css';
 
 const VOICE_NOTE_SRC = '/voice-note.m4a';
+const BAR_HEIGHTS = [28,46,72,54,88,64,96,76,44,82,94,58,70,40,86,68,92,50,74,60,84,48,66,38,52,30];
 const formatTime=value=>Number.isFinite(value)?`${String(Math.floor(value/60)).padStart(2,'0')}:${String(Math.floor(value%60)).padStart(2,'0')}`:'00:00';
 
 export default function VoiceNoteOverlay({ origin, onClosed }) {
@@ -76,25 +77,40 @@ export default function VoiceNoteOverlay({ origin, onClosed }) {
     audio.currentTime=next;setCurrentTime(next);
   };
 
+  const progress=duration?Math.min(100,Math.max(0,currentTime/duration*100)):0;
+
   return createPortal(
     <div className={`voice-note-overlay${closing ? ' is-closing' : ''}`} style={{ '--voice-origin-x': `${origin?.x ?? innerWidth / 2}px`, '--voice-origin-y': `${origin?.y ?? innerHeight / 2}px` }} onPointerDown={(event) => { if (event.target === event.currentTarget) close(); }}>
       <div ref={dialogRef} className="voice-note-dialog" role="dialog" tabIndex={-1} aria-modal="true" aria-labelledby="voice-note-title" aria-describedby="voice-note-status">
         <div className="voice-note-player" data-playing={playing}>
-          <button className="voice-vinyl-close" type="button" onClick={close} aria-label="Close voice note" data-sound="silent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 7 6 6m0-6-6 6"/></svg></button>
-          <div className="voice-vinyl-deck" aria-hidden="true"><div className="voice-vinyl-record"><span className="voice-vinyl-label"/><span className="voice-vinyl-spindle"/></div><svg className="voice-vinyl-tonearm" viewBox="0 0 190 150" fill="none"><circle cx="159" cy="16" r="7"/><path d="M159 16v54l-24 29"/><path d="m131 95 8 7-6 7-8-7Z"/></svg><i className="voice-vinyl-led"/></div>
-          <h2 id="voice-note-title">Meet Basit</h2>
-          <p id="voice-note-status" className="voice-vinyl-sr" role="status">{error || (!ready ? 'Loading recording' : playing ? 'Playing' : 'Paused')}</p>
-          <div className="voice-note-track">
-            <span>{formatTime(currentTime)}</span>
-            <input type="range" aria-label="Seek voice note" aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`} min="0" max={duration || 1} step=".1" value={currentTime} disabled={!ready || closing || !duration} onChange={event=>seek(Number(event.target.value))} style={{'--progress':`${duration?currentTime/duration*100:0}%`}}/>
-            <span>{formatTime(duration)}</span>
+          <div className="vn-aura" aria-hidden="true"/>
+          <div className="vn-topbar">
+            <span className="vn-badge"><i aria-hidden="true"/>VOICE NOTE</span>
+            <button className="voice-vinyl-close" type="button" onClick={close} aria-label="Close voice note" data-sound="silent"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 7 6 6m0-6-6 6"/></svg></button>
           </div>
+
+          <div className="vn-header">
+            <h2 id="voice-note-title">Meet <em>Basit</em></h2>
+            <p className="vn-subtitle">Anantnag, Kashmir</p>
+          </div>
+          <p id="voice-note-status" className="voice-vinyl-sr" role="status">{error || (!ready ? 'Loading recording' : playing ? 'Playing' : 'Paused')}</p>
+
+          <div className="vn-visualizer" style={{'--progress':`${progress}%`}}>
+            <div className="vn-bars" aria-hidden="true">
+              {BAR_HEIGHTS.map((h,i)=>{
+                const pct=(i/(BAR_HEIGHTS.length-1))*100;
+                return <span key={i} className={pct<=progress?'is-played':''} style={{'--h':`${h}%`,'--i':i}}/>;
+              })}
+            </div>
+            <svg className="vn-waves" viewBox="0 0 320 48" preserveAspectRatio="none" aria-hidden="true">
+              <path className="vn-wave-lime" d="M0 24 Q20 6 40 24 T80 24 T120 24 T160 24 T200 24 T240 24 T280 24 T320 24"/>
+              <path className="vn-wave-lavender" d="M0 24 Q20 40 40 24 T80 24 T120 24 T160 24 T200 24 T240 24 T280 24 T320 24"/>
+            </svg>
+            <input type="range" aria-label="Seek voice note" aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`} min="0" max={duration || 1} step=".1" value={currentTime} disabled={!ready || closing || !duration} onChange={event=>seek(Number(event.target.value))}/>
+          </div>
+
           <div className="voice-vinyl-controls">
-            <button type="button" onClick={()=>seek(0)} disabled={!ready || closing} aria-label="Restart voice note" data-sound="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12m12-12-9 6 9 6Z"/></svg></button>
-            <button type="button" onClick={()=>seek((audioRef.current?.currentTime||0)-10)} disabled={!ready || closing} aria-label="Rewind 10 seconds" data-sound="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v5h5M7 9a7 7 0 1 1-1 8"/></svg></button>
             <button className="voice-note-play" type="button" onClick={togglePlayback} disabled={!ready || closing} aria-label={playing ? 'Pause voice note' : 'Play voice note'} data-sound="silent"><svg viewBox="0 0 24 24" aria-hidden="true">{playing ? <path d="M8 6h3v12H8zm5 0h3v12h-3z"/> : <path d="m8 5 11 7-11 7z"/>}</svg></button>
-            <button type="button" onClick={()=>seek((audioRef.current?.currentTime||0)+10)} disabled={!ready || closing} aria-label="Forward 10 seconds" data-sound="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v5h-5m5 0a7 7 0 1 0 1 8"/></svg></button>
-            <button type="button" onClick={()=>setRepeat(value=>!value)} disabled={!ready || closing} aria-label="Repeat voice note" aria-pressed={repeat} data-sound="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg></button>
           </div>
         </div>
         <audio ref={audioRef} src={VOICE_NOTE_SRC} preload="metadata" loop={repeat} onLoadedMetadata={(event) => { event.currentTarget.volume=.8;setDuration(Number.isFinite(event.currentTarget.duration)?event.currentTarget.duration:0);setReady(true); }} onDurationChange={event=>setDuration(Number.isFinite(event.currentTarget.duration)?event.currentTarget.duration:0)} onTimeUpdate={event=>setCurrentTime(event.currentTarget.currentTime)} onPlay={event=>{if(closingRef.current)event.currentTarget.pause();else setPlaying(true);}} onPause={()=>setPlaying(false)} onEnded={close} onError={() => { setReady(false); setPlaying(false); setError('Recording unavailable. Please try again later.'); }} />

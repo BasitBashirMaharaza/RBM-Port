@@ -898,6 +898,7 @@ function App() {
         <HeroProfileTransition compact direction="reverse" topic="contact" />
         <div className="contact-studio-panel">
           <div className="contact-studio-topline"><span>Let’s build something useful.</span><a href="#home" aria-label="Back to top"><svg className="contact-return-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg><small className="contact-return-monogram" aria-hidden="true">BB</small></a></div>
+          <div className="contact-section-header"><p className="section-label">CONTACT</p></div>
           <div className="contact-studio-columns">
             <div className="contact-studio-column"><span className="contact-studio-tag">What I do</span><h2>AI & data science<br /><em>for real-world care.</em></h2><p>Thoughtful systems shaped by data, engineering, and frontline healthcare experience.</p></div>
             <div className="contact-studio-column"><span className="contact-studio-tag">Based in</span><address>Anantnag,<br /><em>Jammu & Kashmir</em></address><p>India · Onsite & remote<br />Open to opportunities</p></div>

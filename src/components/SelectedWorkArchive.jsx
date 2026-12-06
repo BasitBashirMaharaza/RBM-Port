@@ -34,7 +34,7 @@ export default function SelectedWorkArchive({projects,githubUrl}){
  const choose=index=>{audio.current?.unlock();setSelected(index);scene.current?.setHover(index);audio.current?.play('click',index);};
  const featured=hover>=0?hover:selected;
  return <section ref={section} id="work" className="wa-section" aria-label="Selected work" onPointerOver={event=>{if(event.pointerType!=='mouse')return;const button=event.target.closest('button');if(button&&!button.contains(event.relatedTarget))audio.current?.play('hover',featured);}}>
-  <div className="wa-heading"><div><span className="wa-overline">SELECTED WORK</span><h2><SectionTextReveal>A collection of <em>systems.</em></SectionTextReveal></h2></div><p><SectionTextReveal>AI, data & healthcare.<br/>Five projects, filed for exploration.</SectionTextReveal></p></div>
+  <div className="wa-heading"><div><span className="wa-overline section-label">SELECTED WORK</span><h2><SectionTextReveal>A collection of <em>systems.</em></SectionTextReveal></h2></div><p><SectionTextReveal>AI, data & healthcare.<br/>Five projects, filed for exploration.</SectionTextReveal></p></div>
   <div className={`wa-stage${fallback?' has-fallback':''}${ready?' is-ready':''}`} ref={host}>
    {!ready&&!fallback&&<div className="wa-loading">Opening the archive<span> · · ·</span></div>}
    <div className="wa-stage-instruction" aria-hidden="true">HOVER TO EXPLORE · CLICK TO OPEN</div>

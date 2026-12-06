@@ -206,8 +206,8 @@ html[data-theme='light'] .about .about-profile-arrows { stroke: #695cb1; }
 }
 
 /* Profile-only typography and motion; annotation anchors remain unchanged. */
-.about .section-heading { display:flex;flex-direction:column;align-items:flex-start;gap:16px; }
-.about .section-heading > .section-label { margin:0; }
+.about .section-heading { display:flex;flex-direction:column;align-items:flex-start;gap:12px; }
+.about .section-heading > .section-label { margin:0;padding:0; }
 .about .section-heading h2 { max-width:100%;font-size:clamp(23px,5.2vw,72px); }
 .about .profile-tagline { display:inline-flex;flex-direction:row;align-items:center;flex-wrap:nowrap;max-width:100%;gap:.18em;white-space:nowrap; }
 .about .profile-tagline > span:first-child { white-space:nowrap; }
@@ -252,7 +252,7 @@ html[data-theme='light'] .about .about-copy > p strong { background-image:url("d
 /* Bring the skills ribbon into the profile composition without crowding its text. */
 @media(min-width:821px){
  #about.about{padding-bottom:64px}
- #about .section-heading{margin-bottom:32px}
+ #about .section-heading{margin-bottom:clamp(24px,3vh,34px)}
  #about .profile-skills-loop{margin-top:36px}
 }
 @media(min-width:821px) and (max-height:800px){
