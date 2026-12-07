@@ -27,7 +27,9 @@ function AppChrome({title,accent,onHome,rightSlot,sidebar,closingStyle,fullscree
 function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
  const [tab,setTab]=useState('all');
  const [detailIndex,setDetailIndex]=useState(null);
+ const [detailClosing,setDetailClosing]=useState(false);
  const [fullscreenOpen,setFullscreenOpen]=useState(false);
+ const [fullscreenClosing,setFullscreenClosing]=useState(false);
  const [showInfo,setShowInfo]=useState(false);
  const items=useMemo(()=>book.entries.map((entry,idx)=>({...entry,_idx:idx})).filter(item=>{
   if(tab==='all')return true;
@@ -39,6 +41,20 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
  const activePos=detailIndex!==null?items.findIndex(item=>item._idx===detailIndex):-1;
  const active=activePos>=0?items[activePos]:null;
 
+ const closeDetail=()=>{
+  if(detailClosing)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){setDetailIndex(null);setFullscreenOpen(false);return;}
+  setDetailClosing(true);
+  setTimeout(()=>{setDetailIndex(null);setDetailClosing(false);setFullscreenOpen(false);setFullscreenClosing(false);},190);
+ };
+
+ const closeFullscreen=()=>{
+  if(fullscreenClosing)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){setFullscreenOpen(false);setShowInfo(false);return;}
+  setFullscreenClosing(true);
+  setTimeout(()=>{setFullscreenOpen(false);setFullscreenClosing(false);setShowInfo(false);},200);
+ };
+
  const stepPhoto=dir=>{
   if(!items.length||activePos<0)return;
   const next=items[(activePos+dir+items.length)%items.length];
@@ -47,17 +63,17 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
  };
 
  const fullscreenViewer=active&&fullscreenOpen?(
-  <div className="bcv-photos-fullscreen" role="dialog" aria-label={active.title}>
-   <div className="bcv-photos-fs-media">
+  <div className={`bcv-photos-fullscreen${fullscreenClosing?' is-closing':''}`} role="dialog" aria-label={active.title}>
+   <div className="bcv-photos-fs-media" key={active.id||active.title}>
     {active.video?(
      <video key={active.video} src={active.video} poster={coverFor(active)} controls autoPlay playsInline preload="metadata"/>
     ):(
-     <img src={coverFor(active)} alt={active.alt||active.title} onClick={()=>setFullscreenOpen(false)}/>
+     <img src={coverFor(active)} alt={active.alt||active.title} onClick={closeFullscreen}/>
     )}
    </div>
 
    <div className="bcv-photos-fs-hud">
-    <button type="button" className="bcv-fs-pill" onClick={()=>{setFullscreenOpen(false);setShowInfo(false);}}>
+    <button type="button" className="bcv-fs-pill" onClick={closeFullscreen}>
      ← Back
     </button>
     <div className="bcv-fs-title">
@@ -91,7 +107,7 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
  return (
   <AppChrome
    title="Photos"
-   accent="#3b82f6"
+   accent="var(--bcv-ios-blue)"
    onHome={onHome}
    closingStyle={closingStyle}
    fullscreen={fullscreenViewer}
@@ -109,11 +125,11 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
    }
   >
    {active?(
-    <div className="bcv-photos-detail">
-     <button type="button" className="bcv-ios-pill-btn" onClick={()=>{setDetailIndex(null);setFullscreenOpen(false);}}>← All Photos</button>
+    <div className={`bcv-photos-detail${detailClosing?' is-closing':''}`} key={`detail-${active.id||active._idx}`}>
+     <button type="button" className="bcv-ios-pill-btn" onClick={closeDetail}>← All Photos</button>
      <div className="bcv-photos-detail-grid">
       <div className="bcv-photos-media" style={{backgroundImage:`url(${thumbnailCover(active)})`,backgroundSize:'contain',backgroundRepeat:'no-repeat',backgroundPosition:'center'}}>
-       <button type="button" className="bcv-photos-media-trigger" onClick={()=>{setFullscreenOpen(true);setShowInfo(false);}} aria-label={`View ${active.title} full screen`}>
+       <button type="button" className="bcv-photos-media-trigger" onClick={()=>{setFullscreenClosing(false);setFullscreenOpen(true);setShowInfo(false);}} aria-label={`View ${active.title} full screen`}>
         {active.video?(
          <video src={active.video} poster={coverFor(active)} muted playsInline preload="metadata"/>
         ):(
@@ -136,16 +152,25 @@ function PhotosApp({book,selectedIndex,onSelectIndex,onHome,closingStyle}){
      </div>
     </div>
    ):(
-    <div className="bcv-photos-grid">
-     {items.map(item=>(
+    <div className="bcv-photos-grid" key={`grid-${tab}`}>
+     {items.map((item,i)=>(
       <button
        key={item.id||item.title}
        type="button"
+       style={{'--item-i':Math.min(i,11)}}
        className={`bcv-photo-tile${item._idx===selectedIndex?' is-selected':''}`}
-       onClick={()=>{warmEntry(item);onSelectIndex(item._idx);setDetailIndex(item._idx);setFullscreenOpen(false);setShowInfo(false);}}
+       onClick={()=>{warmEntry(item);onSelectIndex(item._idx);setDetailClosing(false);setDetailIndex(item._idx);setFullscreenOpen(false);setShowInfo(false);}}
       >
        <img src={thumbnailCover(item)} alt={item.alt||item.title} loading={item._idx<6?'eager':'lazy'} decoding="async" width="256" height="200"/>
-       {item.video&&<span className="bcv-photo-badge">▶ Film</span>}
+       {item.video&&(
+        <span className="bcv-photo-badge">
+         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <rect x="1.5" y="3" width="13" height="10" rx="2.4" stroke="currentColor" strokeWidth="1.35"/>
+          <path d="M6.6 5.65v4.7L10.7 8 6.6 5.65Z" fill="currentColor"/>
+         </svg>
+         <span>Film</span>
+        </span>
+       )}
        <span className="bcv-photo-cap">
         <strong>{item.title}</strong>
         <small>{item.region||item.tag}</small>

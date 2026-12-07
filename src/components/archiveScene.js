@@ -13,13 +13,18 @@ function cardTexture(project,index,light,selected,palette,quality){
  const glow=ctx.createRadialGradient(900,70,0,900,70,650);glow.addColorStop(0,selected?ink+'32':ink+'1a');glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(0,0,1200,840);
  ctx.strokeStyle=ink+'0a';ctx.lineWidth=1;for(let x=32;x<1200;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,840);ctx.stroke();}
  ctx.strokeStyle=ink+'65';ctx.lineWidth=1;ctx.strokeRect(18,18,1164,804);if(light){ctx.fillStyle=ink;ctx.fillRect(18,18,5,804);}
- const textInk=quality.mobile?(light?'#203b2b':'#f1f4dc'):light?palette.text:selected?archiveColors[index]:'#a5c562';
- ctx.fillStyle=textInk;ctx.font=quality.mobile?'600 38px monospace':selected?'500 28px monospace':'500 22px monospace';ctx.fillText(project.number,56,63);ctx.font=quality.mobile?'700 68px sans-serif':selected?'500 32px sans-serif':'500 25px sans-serif';
- let line='',textY=63;for(const word of project.title.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>850){ctx.fillText(line,quality.mobile?145:115,textY);line=word;textY+=quality.mobile?78:selected?43:34;}else line=next;}ctx.fillText(line,quality.mobile?145:115,textY);ctx.fillText('↗︎',1125,63);
+ if(!quality.mobile){
+  const textInk=light?palette.text:selected?archiveColors[index]:'#a5c562';
+  ctx.fillStyle=textInk;ctx.font=selected?'500 28px monospace':'500 22px monospace';ctx.fillText(project.number,56,63);ctx.font=selected?'500 32px sans-serif':'500 25px sans-serif';
+  let line='',textY=63;for(const word of project.title.split(' ')){const next=line?line+' '+word:word;if(ctx.measureText(next).width>850){ctx.fillText(line,115,textY);line=word;textY+=selected?43:34;}else line=next;}ctx.fillText(line,115,textY);ctx.fillText('↗︎',1125,63);
+ }
  // Keep the mark placement independent of the restored, smaller lettering.
  ctx.font='650 90px sans-serif';let markLine='',markY=196;for(const word of project.title.split(' ')){const next=markLine?markLine+' '+word:word;if(ctx.measureText(next).width>1040){markLine=word;markY+=104;}else markLine=next;}
- ctx.save();ctx.translate(72,Math.max(256,markY-19));ctx.scale(4.6,4.6);ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.lineJoin='round';archiveMarks[index].forEach(path=>ctx.stroke(new Path2D(path)));ctx.restore();
- ctx.font=quality.mobile?'500 34px monospace':selected?'400 23px monospace':'400 18px monospace';ctx.fillStyle=quality.mobile?textInk:textInk+'ba';ctx.fillText(project.eyebrow.toUpperCase(),70,675);ctx.font=quality.mobile?'500 27px monospace':selected?'400 18px monospace':'400 14px monospace';ctx.fillText('BASIT BASHIR / PROJECT ARCHIVE',70,760);
+ ctx.save();ctx.translate(72,quality.mobile?280:Math.max(256,markY-19));ctx.scale(4.6,4.6);ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.lineJoin='round';archiveMarks[index].forEach(path=>ctx.stroke(new Path2D(path)));ctx.restore();
+ if(!quality.mobile){
+  const textInk=light?palette.text:selected?archiveColors[index]:'#a5c562';
+  ctx.font=selected?'400 23px monospace':'400 18px monospace';ctx.fillStyle=textInk+'ba';ctx.fillText(project.eyebrow.toUpperCase(),70,675);ctx.font=selected?'400 18px monospace':'400 14px monospace';ctx.fillText('BASIT BASHIR / PROJECT ARCHIVE',70,760);
+ }
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=quality.anisotropy;return texture;
 }
 function inscription(text,light,palette,quality){

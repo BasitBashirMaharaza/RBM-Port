@@ -4,6 +4,70 @@
   --bcv-screen-muted: rgba(244, 245, 242, 0.72);
   --bcv-pill-accent: #b8f56f;
   --bcv-pill-ink: #0e130b;
+
+  /* iPad Apps Dark Mode Semantic Tokens */
+  --bcv-app-bg: #151517;
+  --bcv-app-screen-bg: #1c1e20;
+  --bcv-app-chrome-bg: rgba(18, 20, 22, 0.88);
+  --bcv-app-sidebar-bg: rgba(28, 30, 34, 0.72);
+  --bcv-app-topbar-bg: rgba(22, 24, 27, 0.72);
+  --bcv-app-ink: #f5f6f4;
+  --bcv-app-soft: rgba(245, 246, 244, 0.82);
+  --bcv-app-muted: rgba(245, 246, 244, 0.64);
+  --bcv-app-quiet: rgba(245, 246, 244, 0.48);
+  --bcv-app-surface: rgba(255, 255, 255, 0.05);
+  --bcv-app-surface-hover: rgba(255, 255, 255, 0.08);
+  --bcv-app-pill: rgba(255, 255, 255, 0.09);
+  --bcv-app-pill-hover: rgba(255, 255, 255, 0.16);
+  --bcv-app-border: rgba(255, 255, 255, 0.13);
+  --bcv-app-border-subtle: rgba(255, 255, 255, 0.08);
+  --bcv-app-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  --bcv-card-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+  --bcv-app-statusbar-ink: #f1f3ec;
+  --bcv-app-lock-bg: rgba(255, 255, 255, 0.04);
+  --bcv-app-lock-border: rgba(255, 255, 255, 0.25);
+  --bcv-app-homebar: rgba(227, 232, 220, 0.67);
+  --bcv-app-homebar-hover: #ffffff;
+
+  --bcv-ios-blue: #3b82f6;
+  --bcv-ios-blue-soft: rgba(59, 128, 231, 0.18);
+  --bcv-ios-blue-ink: #96c1ff;
+  --bcv-ios-red: #fa243c;
+  --bcv-ios-music: #fa4668;
+  --bcv-ios-arcade: #ff453a;
+  --bcv-ios-arcade-ink: #ff6961;
+  --bcv-ios-ink-accent: #ffffff;
+  --bcv-ios-route: #b8f56f;
+  --bcv-ios-snap-accent: #ffef00;
+  --bcv-ios-btn-primary-bg: #f2f3f5;
+  --bcv-ios-btn-primary-hover: #ffffff;
+  --bcv-ios-btn-primary-ink: #191c23;
+
+  --bcv-music-hero-bg: linear-gradient(135deg, rgba(250, 36, 60, 0.16), rgba(255, 255, 255, 0.04));
+  --bcv-music-active-row: rgba(250, 36, 60, 0.16);
+  --bcv-music-mini-bg: rgba(41, 41, 45, 0.94);
+  --bcv-seg-active-bg: rgba(255, 255, 255, 0.18);
+  --bcv-card-art-bg: linear-gradient(145deg, #242a31, #17191f);
+  --bcv-store-card-bg: linear-gradient(145deg, #242830, #1c2028);
+  --bcv-spotlight-bg: linear-gradient(125deg, #21252d, #16181d);
+  --bcv-spotlight-art-bg: #0c1015;
+  --bcv-spotlight-cinema-bg: linear-gradient(115deg, #282a35, #17191f);
+  --bcv-spotlight-cinema-art-bg: linear-gradient(145deg, #343743, #151820);
+  --bcv-feature-scrim: linear-gradient(90deg, #11131bf0 0%, #11131ba0 42%, transparent 65%);
+  --bcv-arcade-hero-bg: linear-gradient(135deg, rgba(255, 69, 58, 0.22), rgba(24, 24, 28, 0.9) 62%);
+  --bcv-arcade-marquee-bg: linear-gradient(155deg, rgba(255, 69, 58, 0.14), rgba(18, 20, 24, 0.85) 55%);
+  --bcv-social-backdrop: radial-gradient(ellipse at 50% 20%, #25292f, #17191c 70%);
+  --bcv-error-bg: #3a2430;
+  --bcv-error-ink: #f5c5ce;
+  --bcv-fs-bg: #000000;
+  --bcv-fs-hud-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 65%, transparent 100%);
+  --bcv-fs-pill-bg: rgba(18, 20, 22, 0.62);
+  --bcv-fs-info-bg: rgba(14, 16, 18, 0.82);
+  --bcv-fs-title-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  --bcv-hud-bg: rgba(28, 30, 34, 0.72);
+  --bcv-hud-track: rgba(255, 255, 255, 0.22);
+  --bcv-hud-fill: #ffffff;
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -11,6 +75,70 @@
   border-top: 1px solid var(--line);
   background: transparent;
   color: var(--text);
+}
+
+html[data-theme='light'] .bcv-ipad-section {
+  --bcv-app-bg: #f6f6f3;
+  --bcv-app-screen-bg: #f6f6f3;
+  --bcv-app-chrome-bg: rgba(246, 246, 243, 0.94);
+  --bcv-app-sidebar-bg: rgba(235, 236, 230, 0.92);
+  --bcv-app-topbar-bg: rgba(246, 246, 243, 0.88);
+  --bcv-app-ink: #171b16;
+  --bcv-app-soft: #313630;
+  --bcv-app-muted: #5a6159;
+  --bcv-app-quiet: #747b72;
+  --bcv-app-surface: rgba(255, 255, 255, 0.82);
+  --bcv-app-surface-hover: rgba(23, 27, 22, 0.055);
+  --bcv-app-pill: rgba(23, 27, 22, 0.065);
+  --bcv-app-pill-hover: rgba(23, 27, 22, 0.115);
+  --bcv-app-border: rgba(23, 27, 22, 0.11);
+  --bcv-app-border-subtle: rgba(23, 27, 22, 0.075);
+  --bcv-app-shadow: 0 10px 24px rgba(23, 27, 22, 0.11);
+  --bcv-card-shadow: 0 8px 22px rgba(23, 27, 22, 0.08);
+  --bcv-app-statusbar-ink: #171b16;
+  --bcv-app-lock-bg: rgba(23, 27, 22, 0.045);
+  --bcv-app-lock-border: rgba(23, 27, 22, 0.18);
+  --bcv-app-homebar: rgba(23, 27, 22, 0.34);
+  --bcv-app-homebar-hover: rgba(23, 27, 22, 0.65);
+
+  --bcv-ios-blue: #0066dc;
+  --bcv-ios-blue-soft: rgba(0, 102, 220, 0.1);
+  --bcv-ios-blue-ink: #0058c4;
+  --bcv-ios-red: #d91b34;
+  --bcv-ios-music: #d61b3c;
+  --bcv-ios-arcade: #d92b21;
+  --bcv-ios-arcade-ink: #c8231a;
+  --bcv-ios-ink-accent: #171b16;
+  --bcv-ios-route: #3b6e20;
+  --bcv-ios-snap-accent: #9a7400;
+  --bcv-ios-btn-primary-bg: #171b16;
+  --bcv-ios-btn-primary-hover: #2c322a;
+  --bcv-ios-btn-primary-ink: #ffffff;
+
+  --bcv-music-hero-bg: linear-gradient(135deg, rgba(217, 27, 61, 0.1), rgba(255, 255, 255, 0.9));
+  --bcv-music-active-row: rgba(217, 27, 61, 0.1);
+  --bcv-music-mini-bg: rgba(255, 255, 255, 0.92);
+  --bcv-seg-active-bg: #ffffff;
+  --bcv-card-art-bg: linear-gradient(145deg, #eaebe5, #dfe2d9);
+  --bcv-store-card-bg: #ffffff;
+  --bcv-spotlight-bg: linear-gradient(125deg, #ffffff, #eceee8);
+  --bcv-spotlight-art-bg: #e8eae3;
+  --bcv-spotlight-cinema-bg: linear-gradient(115deg, #ffffff, #ebede7);
+  --bcv-spotlight-cinema-art-bg: linear-gradient(145deg, #ebede7, #dfe2da);
+  --bcv-feature-scrim: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 45%, transparent 72%);
+  --bcv-arcade-hero-bg: linear-gradient(135deg, rgba(224, 46, 36, 0.1), rgba(255, 255, 255, 0.95) 62%);
+  --bcv-arcade-marquee-bg: linear-gradient(155deg, rgba(224, 46, 36, 0.08), rgba(255, 255, 255, 0.9) 55%);
+  --bcv-social-backdrop: radial-gradient(ellipse at 50% 20%, #ffffff, #eaebe5 74%);
+  --bcv-error-bg: #fdecee;
+  --bcv-error-ink: #9f1c31;
+  --bcv-fs-bg: #f6f6f3;
+  --bcv-fs-hud-bg: linear-gradient(180deg, rgba(246, 246, 243, 0.92) 0%, rgba(246, 246, 243, 0.42) 65%, transparent 100%);
+  --bcv-fs-pill-bg: rgba(255, 255, 255, 0.82);
+  --bcv-fs-info-bg: rgba(255, 255, 255, 0.92);
+  --bcv-fs-title-shadow: none;
+  --bcv-hud-bg: rgba(255, 255, 255, 0.86);
+  --bcv-hud-track: rgba(23, 27, 22, 0.14);
+  --bcv-hud-fill: #171b16;
 }
 
 .bcv-ipad-topline {
@@ -1056,8 +1184,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   z-index: 12;
   display: grid;
   place-items: center;
-  background: #0c0e0d;
-  color: #fff;
+  background: var(--bcv-app-bg);
+  color: var(--bcv-app-ink);
   pointer-events: none;
   animation: bcv-app-expand 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1308,11 +1436,11 @@ html[data-theme='light'] .bcv-live-wallpaper {
   margin: 0 10px 4px;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(18, 20, 22, 0.88);
+  border: 1px solid var(--bcv-app-border);
+  background: var(--bcv-app-chrome-bg);
   backdrop-filter: blur(28px) saturate(150%);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
-  color: #f5f6f4;
+  color: var(--bcv-app-ink);
   animation: bcv-ios-app-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -1322,21 +1450,45 @@ html[data-theme='light'] .bcv-live-wallpaper {
 }
 
 .bcv-ios-app.is-closing {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
   pointer-events: none;
-  animation: bcv-app-collapse 230ms cubic-bezier(0.32, 0, 0.67, 0) both;
+  transform-origin: center center;
+  animation: bcv-app-collapse 310ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 @keyframes bcv-app-collapse {
-  from {
+  0% {
     opacity: 1;
     transform: translate(0, 0) scale(1);
     border-radius: 16px;
   }
-  to {
-    opacity: 0;
-    transform: translate(var(--close-x, 0px), var(--close-y, 0px)) scale(0.14);
-    border-radius: 26%;
+  72% {
+    opacity: 0.94;
   }
+  100% {
+    opacity: 0;
+    transform: translate(var(--close-x, 0px), var(--close-y, 0px)) scale(0.12);
+    border-radius: 28%;
+  }
+}
+
+.bcv-homescreen.is-returning {
+  animation: bcv-homescreen-return 310ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.bcv-homescreen.is-settled .bcv-app-btn,
+.bcv-homescreen.is-settled .bcv-os-widget,
+.bcv-homescreen.is-settled .bcv-os-dock-wrap,
+.bcv-homescreen.is-returning .bcv-app-btn,
+.bcv-homescreen.is-returning .bcv-os-widget,
+.bcv-homescreen.is-returning .bcv-os-dock-wrap {
+  animation: none;
+}
+
+@keyframes bcv-homescreen-return {
+  from { opacity: 0.45; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .bcv-ios-app:not(:has(.bcv-ios-sidebar)) {
@@ -1348,8 +1500,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   flex-direction: column;
   gap: 16px;
   padding: 16px 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(28, 30, 34, 0.72);
+  border-right: 1px solid var(--bcv-app-border-subtle);
+  background: var(--bcv-app-sidebar-bg);
 }
 
 .bcv-ios-side-brand {
@@ -1365,8 +1517,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #fa243c;
-  box-shadow: 0 0 10px rgba(250, 36, 60, 0.65);
+  background: var(--bcv-ios-red);
+  box-shadow: 0 0 10px rgba(250, 36, 60, 0.5);
 }
 
 .bcv-ios-side-group {
@@ -1380,7 +1532,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   font: 600 9px/1.3 'DM Mono', monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(245, 246, 244, 0.45);
+  color: var(--bcv-app-quiet);
 }
 
 .bcv-ios-side-group button {
@@ -1388,15 +1540,15 @@ html[data-theme='light'] .bcv-live-wallpaper {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: rgba(245, 246, 244, 0.8);
+  color: var(--bcv-app-soft);
   font: 500 12px/1.2 Manrope, sans-serif;
   text-align: left;
   cursor: pointer;
 }
 
 .bcv-ios-side-group button.is-active {
-  background: color-mix(in srgb, var(--ios-accent, #3b82f6) 22%, rgba(255, 255, 255, 0.08));
-  color: #fff;
+  background: color-mix(in srgb, var(--ios-accent, var(--bcv-ios-blue)) 18%, var(--bcv-app-surface-hover));
+  color: var(--bcv-app-ink);
   font-weight: 600;
 }
 
@@ -1413,8 +1565,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(22, 24, 27, 0.7);
+  border-bottom: 1px solid var(--bcv-app-border-subtle);
+  background: var(--bcv-app-topbar-bg);
 }
 
 .bcv-ios-back {
@@ -1424,8 +1576,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   padding: 5px 10px 5px 6px;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--ios-accent, #60a5fa);
+  background: var(--bcv-app-pill);
+  color: var(--ios-accent, var(--bcv-ios-blue));
   font: 600 11.5px/1 Manrope, sans-serif;
   cursor: pointer;
 }
@@ -1439,7 +1591,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
 
 .bcv-ios-count {
   font: 500 10px/1 'DM Mono', monospace;
-  color: rgba(245, 246, 244, 0.56);
+  color: var(--bcv-app-quiet);
 }
 
 .bcv-ios-scroll {
@@ -1455,19 +1607,19 @@ html[data-theme='light'] .bcv-live-wallpaper {
   font: 600 9.5px/1.2 'DM Mono', monospace;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ios-accent, #b8f56f);
+  color: var(--ios-accent, var(--bcv-ios-blue));
 }
 
 .bcv-ios-sub {
   margin: 2px 0 0;
   font: 500 12px/1.4 Manrope, sans-serif;
-  color: rgba(245, 246, 244, 0.7);
+  color: var(--bcv-app-muted);
 }
 
 .bcv-ios-desc {
   margin: 6px 0 0;
   font: 400 12px/1.55 Manrope, sans-serif;
-  color: rgba(245, 246, 244, 0.82);
+  color: var(--bcv-app-soft);
 }
 
 .bcv-ios-pill-btn,
@@ -1477,10 +1629,10 @@ html[data-theme='light'] .bcv-live-wallpaper {
   gap: 5px;
   width: fit-content;
   padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--bcv-app-border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--bcv-app-pill);
+  color: var(--bcv-app-ink);
   font: 500 11px/1.2 Manrope, sans-serif;
   text-decoration: none;
   cursor: pointer;
@@ -1500,23 +1652,49 @@ html[data-theme='light'] .bcv-live-wallpaper {
   border: 0;
   border-radius: 10px;
   overflow: hidden;
-  background: #141716;
+  background: var(--bcv-card-art-bg);
   cursor: pointer;
   text-align: left;
+  animation: bcv-ipad-card-in 360ms cubic-bezier(0.32, 0.72, 0, 1) calc(var(--item-i, 0) * 20ms) both;
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
 }
-.bcv-photo-tile.is-selected { outline: 2px solid #3b82f6; outline-offset: 2px; }
-.bcv-photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 260ms ease; }
+.bcv-photo-tile:active { transform: scale(0.96); }
+.bcv-photo-tile.is-selected { outline: 2px solid var(--bcv-ios-blue); outline-offset: 2px; }
+.bcv-photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1); }
 .bcv-photo-tile:hover img { transform: scale(1.05); }
 
 .bcv-photo-badge {
   position: absolute;
   top: 7px;
   right: 7px;
-  padding: 3px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(16, 18, 22, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
   color: #fff;
   font: 600 9px/1 Manrope, sans-serif;
+  letter-spacing: 0.02em;
+}
+.bcv-photo-badge svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+}
+
+.bcv-photos-detail {
+  display: grid;
+  gap: 14px;
+  animation: bcv-ipad-push-in 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.bcv-photos-detail.is-closing {
+  pointer-events: none;
+  animation: bcv-ipad-pop-out 190ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .bcv-photo-cap {
@@ -1548,7 +1726,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
 }
 
 .bcv-photos-meta h4 { margin: 4px 0 0; font: 600 20px/1.15 Manrope, sans-serif; }
-.bcv-ios-route { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font: 500 10px/1.3 'DM Mono', monospace; color: #b8f56f; }
+.bcv-ios-route { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font: 500 10px/1.3 'DM Mono', monospace; color: var(--bcv-ios-route); }
 .bcv-photos-meta .bcv-ios-ext-link { margin-top: 12px; }
 
 /* Official Apple Music */
@@ -1559,19 +1737,19 @@ html[data-theme='light'] .bcv-live-wallpaper {
   align-items: center;
   padding: 12px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(250, 36, 60, 0.16), rgba(255, 255, 255, 0.04));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bcv-music-hero-bg);
+  border: 1px solid var(--bcv-app-border);
 }
-.bcv-music-hero img { width: 112px; height: 112px; border-radius: 10px; object-fit: cover; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38); }
+.bcv-music-hero img { width: 112px; height: 112px; border-radius: 10px; object-fit: cover; box-shadow: var(--bcv-app-shadow); }
 .bcv-music-hero-meta h4 { margin: 4px 0 2px; font: 700 18px/1.2 Manrope, sans-serif; }
-.bcv-music-hero-meta p { margin: 0 0 10px; font: 500 12px/1.3 Manrope, sans-serif; color: rgba(245, 246, 244, 0.72); }
+.bcv-music-hero-meta p { margin: 0 0 10px; font: 500 12px/1.3 Manrope, sans-serif; color: var(--bcv-app-muted); }
 .bcv-music-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .bcv-music-play-btn {
   padding: 7px 14px;
   border: 0;
   border-radius: 999px;
-  background: #fa243c;
+  background: var(--bcv-ios-red);
   color: #fff;
   font: 600 11.5px/1.2 Manrope, sans-serif;
   cursor: pointer;
@@ -1587,19 +1765,19 @@ html[data-theme='light'] .bcv-live-wallpaper {
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #fff;
+  color: var(--bcv-app-ink);
   text-align: left;
   cursor: pointer;
 }
-.bcv-music-row:hover { background: rgba(255, 255, 255, 0.06); }
-.bcv-music-row.is-active { background: rgba(250, 36, 60, 0.16); }
-.bcv-music-num { font: 500 10px/1 'DM Mono', monospace; color: rgba(255, 255, 255, 0.55); text-align: center; }
-.bcv-music-row.is-active .bcv-music-num { color: #fa243c; }
+.bcv-music-row:hover { background: var(--bcv-app-surface-hover); }
+.bcv-music-row.is-active { background: var(--bcv-music-active-row); }
+.bcv-music-num { font: 500 10px/1 'DM Mono', monospace; color: var(--bcv-app-quiet); text-align: center; }
+.bcv-music-row.is-active .bcv-music-num { color: var(--bcv-ios-red); }
 .bcv-music-row img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
 .bcv-music-row-text { display: grid; min-width: 0; }
 .bcv-music-row-text strong { font: 600 12px/1.25 Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bcv-music-row-text small { font: 400 10.5px/1.2 Manrope, sans-serif; color: rgba(255, 255, 255, 0.62); }
-.bcv-music-row-action { font: 500 10px/1 Manrope, sans-serif; color: rgba(255, 255, 255, 0.52); }
+.bcv-music-row-text small { font: 400 10.5px/1.2 Manrope, sans-serif; color: var(--bcv-app-muted); }
+.bcv-music-row-action { font: 500 10px/1 Manrope, sans-serif; color: var(--bcv-app-quiet); }
 
 .bcv-music-nowplaying {
   position: sticky;
@@ -1610,23 +1788,23 @@ html[data-theme='light'] .bcv-live-wallpaper {
   gap: 10px;
   padding: 8px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(28, 28, 32, 0.92);
+  border: 1px solid var(--bcv-app-border);
+  background: var(--bcv-music-mini-bg);
   backdrop-filter: blur(18px);
 }
 .bcv-music-nowplaying img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
 .bcv-music-np-text { display: grid; gap: 2px; min-width: 0; }
 .bcv-music-np-text strong { font: 600 11.5px/1.2 Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bcv-music-np-text small { font: 400 10px/1.2 Manrope, sans-serif; color: rgba(255, 255, 255, 0.65); }
-.bcv-music-progress { height: 2.5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-top: 2px; }
-.bcv-music-progress span { display: block; height: 100%; background: #fa243c; }
+.bcv-music-np-text small { font: 400 10px/1.2 Manrope, sans-serif; color: var(--bcv-app-muted); }
+.bcv-music-progress { height: 2.5px; border-radius: 999px; background: var(--bcv-app-pill); overflow: hidden; margin-top: 2px; }
+.bcv-music-progress span { display: block; height: 100%; background: var(--bcv-ios-red); }
 .bcv-music-np-btns { display: flex; gap: 6px; }
-.bcv-music-np-btns button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; font-size: 11px; }
+.bcv-music-np-btns button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--bcv-app-pill); color: var(--bcv-app-ink); cursor: pointer; font-size: 11px; }
 
 /* Official Apple TV (Cinema) */
-.bcv-ios-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); }
-.bcv-ios-seg button { padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: rgba(255, 255, 255, 0.65); font: 500 11px/1.2 Manrope, sans-serif; cursor: pointer; }
-.bcv-ios-seg button.is-active { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.bcv-ios-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--bcv-app-pill); }
+.bcv-ios-seg button { padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--bcv-app-muted); font: 500 11px/1.2 Manrope, sans-serif; cursor: pointer; }
+.bcv-ios-seg button.is-active { background: var(--bcv-seg-active-bg); color: var(--bcv-app-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 
 .bcv-tv-spotlight {
   display: grid;
@@ -1635,7 +1813,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   align-items: center;
   padding: 12px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  background: var(--bcv-spotlight-cinema-bg);
+  border: 1px solid var(--bcv-app-border);
 }
 .bcv-tv-spotlight img { width: 118px; height: 168px; object-fit: cover; border-radius: 10px; }
 .bcv-tv-spotlight-info h4 { margin: 4px 0 0; font: 700 20px/1.15 Manrope, sans-serif; }
@@ -1644,8 +1823,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   margin-top: 10px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: #fff;
-  color: #111;
+  background: var(--bcv-ios-btn-primary-bg);
+  color: var(--bcv-ios-btn-primary-ink);
   font: 600 11px/1.2 Manrope, sans-serif;
   text-decoration: none;
 }
@@ -1661,31 +1840,31 @@ html[data-theme='light'] .bcv-live-wallpaper {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: var(--bcv-app-ink);
   text-align: left;
   cursor: pointer;
 }
 .bcv-tv-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; opacity: 0.85; transition: opacity 180ms ease, transform 180ms ease; }
 .bcv-tv-poster.is-active img,
-.bcv-tv-poster:hover img { opacity: 1; transform: translateY(-2px); outline: 2px solid rgba(255, 255, 255, 0.72); }
+.bcv-tv-poster:hover img { opacity: 1; transform: translateY(-2px); outline: 2px solid var(--bcv-app-ink); }
 .bcv-tv-poster span { font: 600 10.5px/1.2 Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bcv-tv-poster small { font: 400 9.5px/1 'DM Mono', monospace; color: rgba(255, 255, 255, 0.55); }
+.bcv-tv-poster small { font: 400 9.5px/1 'DM Mono', monospace; color: var(--bcv-app-quiet); }
 
 /* Official Apple Arcade (Games) */
 .bcv-arcade-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff453a;
-  box-shadow: 0 0 10px rgba(255, 69, 58, 0.7);
+  background: var(--bcv-ios-arcade);
+  box-shadow: 0 0 10px rgba(255, 69, 58, 0.5);
 }
 
 .bcv-arcade-pill-brand {
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 69, 58, 0.16);
+  background: rgba(255, 69, 58, 0.14);
   border: 1px solid rgba(255, 69, 58, 0.35);
-  color: #ff6961;
+  color: var(--bcv-ios-arcade-ink);
   font: 600 10.5px/1.2 Manrope, sans-serif;
 }
 
@@ -1698,19 +1877,19 @@ html[data-theme='light'] .bcv-live-wallpaper {
   padding: 14px;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(135deg, rgba(255, 69, 58, 0.22), rgba(24, 24, 28, 0.9) 62%);
+  border: 1px solid var(--bcv-app-border);
+  background: var(--bcv-arcade-hero-bg);
 }
-.bcv-arcade-hero img { width: 196px; height: 114px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
-.bcv-arcade-kicker { font: 700 9.5px/1.2 'DM Mono', monospace; letter-spacing: 0.1em; color: #ff6961; }
+.bcv-arcade-hero img { width: 196px; height: 114px; object-fit: cover; border-radius: 12px; box-shadow: var(--bcv-app-shadow); }
+.bcv-arcade-kicker { font: 700 9.5px/1.2 'DM Mono', monospace; letter-spacing: 0.1em; color: var(--bcv-ios-arcade-ink); }
 .bcv-arcade-hero-info h4 { margin: 4px 0 0; font: 700 19px/1.15 Manrope, sans-serif; }
 .bcv-arcade-hero-actions { margin-top: 10px; }
 .bcv-arcade-get-btn {
   display: inline-flex;
   padding: 6px 15px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #ff3b30;
+  background: var(--bcv-ios-btn-primary-bg);
+  color: var(--bcv-ios-arcade);
   font: 700 11px/1.2 Manrope, sans-serif;
   text-decoration: none;
 }
@@ -1721,7 +1900,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   align-items: center;
 }
 .bcv-arcade-section-head h5 { margin: 0; font: 700 13.5px/1.2 Manrope, sans-serif; }
-.bcv-arcade-section-head span { font: 500 10px/1 'DM Mono', monospace; color: rgba(245, 246, 244, 0.55); }
+.bcv-arcade-section-head span { font: 500 10px/1 'DM Mono', monospace; color: var(--bcv-app-quiet); }
 
 .bcv-arcade-grid {
   display: grid;
@@ -1734,28 +1913,28 @@ html[data-theme='light'] .bcv-live-wallpaper {
   align-items: center;
   gap: 10px;
   padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--bcv-app-border-subtle);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
+  background: var(--bcv-app-surface);
+  color: var(--bcv-app-ink);
   text-align: left;
   cursor: pointer;
 }
-.bcv-arcade-card.is-active { border-color: rgba(255, 69, 58, 0.75); background: rgba(255, 69, 58, 0.14); }
+.bcv-arcade-card.is-active { border-color: rgba(255, 69, 58, 0.75); background: rgba(255, 69, 58, 0.12); }
 .bcv-arcade-card img { width: 52px; height: 42px; object-fit: cover; border-radius: 9px; }
 .bcv-arcade-card-text { display: grid; min-width: 0; }
 .bcv-arcade-card-text strong { font: 600 11.5px/1.2 Manrope, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bcv-arcade-card-text small { font: 400 10px/1.2 Manrope, sans-serif; color: rgba(255, 255, 255, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bcv-arcade-card-text small { font: 400 10px/1.2 Manrope, sans-serif; color: var(--bcv-app-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bcv-arcade-open-chip {
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #60a5fa;
+  background: var(--bcv-ios-blue-soft);
+  color: var(--bcv-ios-blue-ink);
   font: 700 9.5px/1 Manrope, sans-serif;
   letter-spacing: 0.04em;
 }
 .bcv-arcade-card.is-active .bcv-arcade-open-chip {
-  background: #ff453a;
+  background: var(--bcv-ios-arcade);
   color: #fff;
 }
 
@@ -1779,7 +1958,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   margin-bottom: 6px;
 }
 .bcv-contact-card h4 { margin: 2px 0 0; font: 700 22px/1.15 Manrope, sans-serif; }
-.bcv-contact-handle { margin: 0; font: 500 12.5px/1.3 'DM Mono', monospace; color: rgba(255, 255, 255, 0.72); }
+.bcv-contact-handle { margin: 0; font: 500 12.5px/1.3 'DM Mono', monospace; color: var(--bcv-app-muted); }
 .bcv-contact-actions { display: flex; gap: 10px; margin-top: 12px; }
 .bcv-contact-primary {
   padding: 8px 16px;
@@ -1819,13 +1998,27 @@ html[data-theme='light'] .bcv-live-wallpaper {
   position: absolute;
   inset: 0;
   z-index: 25;
-  background: #000;
+  background: var(--bcv-fs-bg);
   overflow: hidden;
-  animation: bcv-fs-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: bcv-fs-in 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.bcv-photos-fullscreen.is-closing {
+  pointer-events: none;
+  animation: bcv-fs-out 200ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 @keyframes bcv-fs-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bcv-fs-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.92); }
+}
+
+@keyframes bcv-fs-media-in {
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
 }
 
@@ -1838,7 +2031,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: #000;
+  background: var(--bcv-fs-bg);
 }
 
 .bcv-photos-fs-media img,
@@ -1849,7 +2042,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   height: auto;
   object-fit: contain;
   display: block;
-  background: #000;
+  background: var(--bcv-fs-bg);
+  animation: bcv-fs-media-in 240ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .bcv-photos-fs-hud {
@@ -1861,8 +2055,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   align-items: center;
   gap: 12px;
   padding: 12px 16px 24px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 65%, transparent 100%);
-  color: #fff;
+  background: var(--bcv-fs-hud-bg);
+  color: var(--bcv-app-ink);
 }
 
 .bcv-fs-pill,
@@ -1873,12 +2067,12 @@ html[data-theme='light'] .bcv-live-wallpaper {
   gap: 5px;
   height: 30px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--bcv-app-border);
   border-radius: 999px;
-  background: rgba(18, 20, 22, 0.62);
+  background: var(--bcv-fs-pill-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  color: #fff;
+  color: var(--bcv-app-ink);
   font: 600 11px/1 Manrope, sans-serif;
   cursor: pointer;
 }
@@ -1890,8 +2084,9 @@ html[data-theme='light'] .bcv-live-wallpaper {
 }
 
 .bcv-fs-pill.is-active {
-  background: #3b82f6;
-  border-color: #60a5fa;
+  background: var(--bcv-ios-blue);
+  border-color: var(--bcv-ios-blue);
+  color: #fff;
 }
 
 .bcv-fs-title {
@@ -1903,12 +2098,12 @@ html[data-theme='light'] .bcv-live-wallpaper {
 
 .bcv-fs-title strong {
   font: 600 13px/1.2 Manrope, sans-serif;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  text-shadow: var(--bcv-fs-title-shadow);
 }
 
 .bcv-fs-title span {
   font: 400 10.5px/1.2 Manrope, sans-serif;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--bcv-app-muted);
 }
 
 .bcv-fs-actions {
@@ -1924,17 +2119,23 @@ html[data-theme='light'] .bcv-live-wallpaper {
   max-width: 460px;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(14, 16, 18, 0.82);
+  border: 1px solid var(--bcv-app-border);
+  background: var(--bcv-fs-info-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  color: #f5f6f4;
+  color: var(--bcv-app-ink);
   display: grid;
   gap: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bcv-photos-fullscreen { animation: none; }
+  .bcv-photos-fullscreen,
+  .bcv-photos-fullscreen.is-closing,
+  .bcv-photos-fs-media img,
+  .bcv-photos-fs-media video,
+  .bcv-photo-tile,
+  .bcv-photos-detail,
+  .bcv-photos-detail.is-closing { animation: none; }
 }
 
 
@@ -1946,7 +2147,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   border: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #000;
+  background: var(--bcv-card-art-bg);
   cursor: zoom-in;
 }
 
@@ -1984,12 +2185,12 @@ html[data-theme='light'] .bcv-live-wallpaper {
   width: 34px;
   padding: 9px 7px 8px;
   border-radius: 17px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(28, 30, 34, 0.72);
+  border: 1px solid var(--bcv-app-border);
+  background: var(--bcv-hud-bg);
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  box-shadow: var(--bcv-card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: var(--bcv-app-ink);
   pointer-events: none;
   animation: bcv-vol-hud-life 2100ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -2036,7 +2237,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   width: 10px;
   height: 112px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--bcv-hud-track);
   overflow: hidden;
   display: flex;
   align-items: flex-end;
@@ -2046,15 +2247,15 @@ html[data-theme='light'] .bcv-live-wallpaper {
   display: block;
   width: 100%;
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+  background: var(--bcv-hud-fill);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
   transition: height 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bcv-volume-icon {
   width: 15px;
   height: 15px;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--bcv-app-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2070,8 +2271,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   gap: 8px;
   padding: 12px 0 14px;
   border-radius: 16px;
-  background: linear-gradient(155deg, rgba(255, 69, 58, 0.14), rgba(18, 20, 24, 0.85) 55%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bcv-arcade-marquee-bg);
+  border: 1px solid var(--bcv-app-border);
   overflow: hidden;
 }
 
@@ -2175,7 +2376,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
   border-radius: 14px;
   overflow: hidden;
   max-height: 195px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--bcv-app-border);
 }
 
 .bcv-arcade-detail-banner img {
@@ -2197,8 +2398,8 @@ html[data-theme='light'] .bcv-live-wallpaper {
   height: 58px;
   border-radius: 14px;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--bcv-app-border);
+  box-shadow: var(--bcv-card-shadow);
 }
 
 .bcv-arcade-detail-title h4 {
@@ -2209,7 +2410,7 @@ html[data-theme='light'] .bcv-live-wallpaper {
 .bcv-arcade-detail-title p {
   margin: 2px 0 0;
   font: 500 11.5px/1.2 Manrope, sans-serif;
-  color: rgba(245, 246, 244, 0.68);
+  color: var(--bcv-app-muted);
 }
 
 .bcv-arcade-specs {
@@ -2218,15 +2419,15 @@ html[data-theme='light'] .bcv-live-wallpaper {
   gap: 8px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--bcv-app-surface);
+  border: 1px solid var(--bcv-app-border-subtle);
 }
 
 .bcv-arcade-specs span {
   display: block;
   font: 600 8.5px/1.2 'DM Mono', monospace;
   letter-spacing: 0.08em;
-  color: rgba(245, 246, 244, 0.5);
+  color: var(--bcv-app-quiet);
 }
 
 .bcv-arcade-specs strong {

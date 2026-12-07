@@ -44,6 +44,165 @@
   border-radius: 26px;
 }
 
+.voice-note-dialog.gmv-dialog {
+  width: min(100%, 440px);
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 28px;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.56);
+  animation: voice-content-in 0.5s cubic-bezier(0.2, 0.74, 0.25, 1) both;
+}
+
+.voice-note-overlay.is-closing .voice-note-dialog.gmv-dialog {
+  animation: voice-content-out 0.36s cubic-bezier(0.2, 0.74, 0.25, 1) both;
+}
+
+.gmv-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 0;
+  color: #f4f4f4;
+}
+
+.gmv-dialog-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gmv-dialog-meta h2 {
+  margin: 0;
+  font: 600 18px/1.15 Manrope, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: #f4f4f4;
+}
+
+.gmv-dialog-meta h2 em {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.gmv-dialog-meta span {
+  font: 500 10px/1 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+/* Tailwind-compatible fallback utilities for GlyphMoundVoiceInput */
+.gmv-stage.gmv-overlay-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: 136px !important;
+  background: transparent;
+}
+
+.gmv-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gmv-caption-box {
+  position: absolute;
+  user-select: none;
+}
+
+.gmv-placeholder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  color: var(--color-muted-foreground, #8a8a8a);
+}
+
+.gmv-words {
+  position: relative;
+  margin: 0;
+}
+
+.gmv-words span {
+  display: inline-block;
+}
+
+.gmv-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.gmv-status-pill {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-muted-foreground, #8a8a8a);
+  transition: opacity 300ms ease;
+}
+
+.gmv-status-pill.is-live {
+  opacity: 1;
+}
+
+.gmv-dot {
+  display: block;
+  border-radius: 999px;
+}
+
+.gmv-action-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 200ms ease, transform 140ms ease;
+}
+
+.gmv-action-btn:active {
+  transform: scale(0.95);
+}
+
+.gmv-icon-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.gmv-icon-layer.is-on {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 200ms;
+  transition-delay: 120ms;
+}
+
+.gmv-icon-layer.is-off {
+  opacity: 0;
+  transform: scale(0.75);
+  transition-duration: 140ms;
+  transition-delay: 0ms;
+}
+
+.gmv-icon-layer .block { display: block; }
+.gmv-icon-layer .flex { display: flex; gap: 3px; }
+
 .voice-note-overlay .voice-note-dialog:focus-visible { outline: none; }
 
 .voice-note-player {

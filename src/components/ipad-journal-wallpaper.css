@@ -32,15 +32,17 @@
 #beyond-cv[data-sleeping=true] .bcv-reference-wake{color:#24402d;text-shadow:0 1px 3px #fff;background:#f3eddcc9;padding:6px 10px;border-radius:20px}
 
 /* The display reaches the fine metal rim; there is no dark inset bezel. */
-#beyond-cv[data-desk3d=ready] .bcv-ipad-screen,#beyond-cv .bcv-sleep-journal-wallpaper{border-radius:28px}
+#beyond-cv[data-desk3d=ready] .bcv-ipad-screen,#beyond-cv .bcv-sleep-journal-wallpaper{border-radius:21px;border:0}
+@media(max-width:600px){#beyond-cv[data-desk3d=ready] .bcv-ipad-screen,#beyond-cv .bcv-sleep-journal-wallpaper{border-radius:11px;border:0}}
 #beyond-cv:not([data-desk3d=ready]) .bcv-ipad-chassis{padding:3px}
-/* Open apps share a continuous native surface through the display edges. */
-#beyond-cv[data-app-open=true] .bcv-ipad-screen{background:#1c1e20}
-#beyond-cv[data-app-open=true] .bcv-journal-wallpaper{visibility:hidden}
-#beyond-cv[data-app-open=true] .bcv-ios-app{margin:0;border:0;border-radius:0;background:#1c1e20;backdrop-filter:none;-webkit-backdrop-filter:none}
-#beyond-cv[data-app-open=true] .bcv-ipad-statusbar,#beyond-cv[data-app-open=true] .bcv-ipad-lock-btn{color:#f1f3ec}
-#beyond-cv[data-app-open=true] .bcv-ipad-lock-btn{background:transparent;border-color:#ffffff40}
-#beyond-cv[data-app-open=true] .bcv-ipad-homebar{background:#e3e8dcaa}
+/* Open apps share a continuous native surface through the display edges and follow Dark/Light mode. */
+#beyond-cv[data-app-open=true] .bcv-ipad-screen{background:var(--bcv-app-screen-bg)}
+#beyond-cv[data-app-open=true]:not([data-app-closing=true]) .bcv-journal-wallpaper{visibility:hidden}
+#beyond-cv[data-app-open=true] .bcv-ios-app{margin:0;border:0;border-radius:0;background:var(--bcv-app-bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+#beyond-cv[data-app-open=true] .bcv-ipad-statusbar,#beyond-cv[data-app-open=true] .bcv-ipad-lock-btn{color:var(--bcv-app-statusbar-ink);text-shadow:none}
+#beyond-cv[data-app-open=true] .bcv-ipad-lock-btn{background:var(--bcv-app-lock-bg);border-color:var(--bcv-app-lock-border)}
+#beyond-cv[data-app-open=true] .bcv-ipad-homebar{background:var(--bcv-app-homebar)}
+#beyond-cv[data-app-open=true] .bcv-ipad-homebar-btn:hover .bcv-ipad-homebar{background:var(--bcv-app-homebar-hover)}
 /* A personal section heading replaces the projected light treatment. */
 #beyond-cv .bcv-projected-title{left:50%;top:24%;max-width:90%;text-align:center}
 #beyond-cv .bcv-hologram-content{gap:10px;justify-items:center}

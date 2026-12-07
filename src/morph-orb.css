@@ -1,7 +1,27 @@
 @keyframes delivery-ellipsis { 0%, 20% { opacity: .18; } 55% { opacity: 1; } 100% { opacity: .18; } }
-@keyframes delivery-card-in { from { opacity: 0; transform: scale(.94) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes delivery-card-in {
+  0% { opacity: 0; transform: translateY(16px) scale(.92); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
 @keyframes delivery-signal { 0%, 100% { opacity: .3; transform: scale(.75); } 50% { opacity: 1; transform: scale(1); } }
-@keyframes delivery-route { from { transform: translateX(-12px); opacity: .15; } 50% { opacity: 1; } to { transform: translateX(12px); opacity: .15; } }
+@keyframes delivery-orbit-spin { to { transform: rotate(360deg) scale(1); } }
+@keyframes delivery-orbit-spin-rev { to { transform: rotate(-360deg) scale(1); } }
+@keyframes delivery-aurora-breathe {
+  0%, 100% { opacity: .45; transform: scale(.96); }
+  50% { opacity: .78; transform: scale(1.06); }
+}
+@keyframes delivery-track-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes delivery-check-draw {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes delivery-ring-ripple {
+  0% { opacity: .75; transform: scale(.78); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
 @keyframes mo-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 
 .mo-root { position: relative; min-height: 48px; margin-top: 24px; }
@@ -13,20 +33,234 @@
 .mo-send { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 38px; min-height: 38px; padding: 0; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 50%; background: var(--accent); color: var(--accent-ink); cursor: pointer; transition: transform 160ms cubic-bezier(.23,1,.32,1), filter 160ms ease; }
 .mo-send svg { width: 16px; }.mo-send:hover:not(:disabled) { filter: brightness(1.04); }.mo-send:active:not(:disabled) { transform: scale(.97); }.mo-send:disabled { cursor: wait; opacity: .7; }
 
-.delivery-stage { position: fixed; z-index: 100001; inset: 0; display: grid; place-items: center; overflow: hidden; background: var(--bg); color: var(--text); isolation: isolate; }
-.delivery-stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%); }
-.delivery-sphere-canvas { position: relative; z-index: 1; transform: translateZ(0); }
-.delivery-status { position: absolute; z-index: 2; top: calc(50% + min(19vw, 148px)); display: inline-flex; align-items: center; gap: 9px; margin: 0; color: var(--muted); font: 500 10px/1 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
-.delivery-status span { display: inline-block; animation: delivery-ellipsis 1.15s ease-in-out infinite; }
-.delivery-status > i { display: inline-flex; gap: 3px; }.delivery-status b { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--delivery-highlight); animation: delivery-signal .85s ease-in-out infinite; }.delivery-status b:nth-child(2) { animation-delay: .12s; }.delivery-status b:nth-child(3) { animation-delay: .24s; }
-.delivery-success-card { position: absolute; z-index: 3; width: min(calc(100% - 40px), 380px); display: grid; justify-items: center; gap: 10px; padding: 24px 28px 22px; border: 1px solid var(--line-strong); border-radius: 16px; background: color-mix(in srgb, var(--surface) 95%, var(--bg)); color: var(--text); text-align: center; box-shadow: 0 18px 52px rgba(0,0,0,.12), inset 0 1px 0 color-mix(in srgb, white 16%, transparent); animation: delivery-card-in 360ms cubic-bezier(.23,1,.32,1) both; }
-.delivery-message-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid color-mix(in srgb, var(--accent) 68%, transparent); border-radius: 12px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }.delivery-message-mark svg { width: 20px; }
-.delivery-route { display: flex; gap: 5px; height: 5px; }.delivery-route i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: delivery-route 1.3s ease-in-out infinite; }.delivery-route i:nth-child(2) { animation-delay: .16s; }.delivery-route i:nth-child(3) { animation-delay: .32s; }
-.delivery-success-card small { color: var(--accent); font: 500 15px/1 Caveat, cursive; }
-.delivery-success-card h3 { margin: 0; font-size: 24px; letter-spacing: -.04em; }.delivery-success-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.delivery-success-card button { min-height: 42px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 11px/1 inherit; cursor: pointer; transition: transform 160ms cubic-bezier(.23,1,.32,1), filter 160ms ease; }
-.delivery-success-card button:hover { filter: brightness(1.04); }.delivery-success-card button:active { transform: scale(.97); }
-.delivery-success-card .delivery-dismiss { min-height: 28px; padding: 0; border: 0; background: transparent; color: var(--muted); }.delivery-dismiss span { color: var(--accent); }
+.delivery-stage {
+  position: fixed;
+  z-index: 100001;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  color: var(--text);
+  isolation: isolate;
+}
 
-@media (max-width: 520px) { .mo-send { width: 40px; min-height: 40px; }.email-contact-content .mo-input { min-height: 50px; }.mo-field { height: 38px; font-size: 16px; }.delivery-status { top: calc(50% + min(28vw, 124px)); } }
-@media (prefers-reduced-motion: reduce) { .delivery-status span, .delivery-status b, .delivery-route i, .delivery-success-card, .mo-root.is-shaking .mo-input { animation: none; }.delivery-success-card { transition: opacity 150ms ease; }.delivery-sphere-canvas { opacity: .9; } }
+.delivery-aurora {
+  position: absolute;
+  width: min(560px, 90vw);
+  height: min(560px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 42%, transparent 72%);
+  filter: blur(42px);
+  pointer-events: none;
+  animation: delivery-aurora-breathe 3.6s ease-in-out infinite;
+}
+
+.delivery-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent) 26%, var(--line));
+  pointer-events: none;
+  transition: opacity 420ms ease, transform 520ms cubic-bezier(.32,.72,0,1);
+}
+.delivery-orbit-outer {
+  width: min(320px, 74vw);
+  height: min(320px, 74vw);
+  animation: delivery-orbit-spin 22s linear infinite;
+}
+.delivery-orbit-inner {
+  width: min(244px, 56vw);
+  height: min(244px, 56vw);
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent) transparent color-mix(in srgb, var(--text) 16%, transparent) transparent;
+  animation: delivery-orbit-spin-rev 14s linear infinite;
+}
+.mo-root[data-phase='success'] .delivery-orbit {
+  opacity: 0;
+  transform: scale(.6);
+}
+
+.delivery-sphere-canvas { position: absolute; z-index: 1; transform: translateZ(0); pointer-events: none; }
+
+.delivery-telemetry {
+  position: absolute;
+  z-index: 2;
+  top: calc(50% + min(22vw, 168px));
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.delivery-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--muted);
+  font: 500 10.5px/1 'DM Mono', monospace;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.delivery-status > i { display: inline-flex; gap: 3px; }
+.delivery-status b { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); animation: delivery-signal .85s ease-in-out infinite; }
+.delivery-status b:nth-child(2) { animation-delay: .12s; }
+.delivery-status b:nth-child(3) { animation-delay: .24s; }
+
+.delivery-progress-track {
+  width: 148px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.delivery-progress-track span {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: delivery-track-sweep 1.35s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+.delivery-success-card {
+  position: relative;
+  z-index: 3;
+  width: min(calc(100% - 36px), 400px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 30px 28px 26px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line-strong));
+  border-radius: 24px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--bg-soft) 96%, transparent));
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, .24), inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+  animation: delivery-card-in 440ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.delivery-badge-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 2px;
+}
+.delivery-badge-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: delivery-ring-ripple 950ms cubic-bezier(.22, 1, .36, 1) 120ms both;
+}
+.delivery-message-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+.delivery-message-mark svg { width: 22px; height: 22px; }
+.delivery-check-path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: delivery-check-draw 380ms cubic-bezier(.32, .72, 0, 1) 180ms forwards;
+}
+
+.delivery-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font: 500 9.5px/1 'DM Mono', monospace;
+  letter-spacing: .14em;
+}
+.delivery-pill-tag i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.delivery-success-card h3 {
+  margin: 2px 0 0;
+  font: 600 28px/1.05 Manrope, system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.delivery-success-card h3 em {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.delivery-success-card p {
+  margin: 0;
+  max-width: 300px;
+  color: var(--muted);
+  font: 400 12.5px/1.6 Manrope, sans-serif;
+}
+
+.delivery-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.delivery-success-card button {
+  min-height: 42px;
+  padding: 0 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 11.5px/1 Manrope, sans-serif;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(.23,1,.32,1), filter 160ms ease;
+}
+.delivery-success-card button:hover { filter: brightness(1.06); }
+.delivery-success-card button:active { transform: scale(.97); }
+.delivery-success-card .delivery-dismiss {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+.delivery-dismiss span { color: var(--accent); }
+
+@media (max-width: 520px) {
+  .mo-send { width: 40px; min-height: 40px; }
+  .email-contact-content .mo-input { min-height: 50px; }
+  .mo-field { height: 38px; font-size: 16px; }
+  .delivery-telemetry { top: calc(50% + min(28vw, 134px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-aurora,
+  .delivery-orbit,
+  .delivery-status b,
+  .delivery-progress-track span,
+  .delivery-badge-ring,
+  .delivery-check-path,
+  .delivery-success-card,
+  .mo-root.is-shaking .mo-input { animation: none; }
+  .delivery-check-path { stroke-dashoffset: 0; }
+  .delivery-success-card { transition: opacity 150ms ease; }
+  .delivery-sphere-canvas { opacity: .9; }
+}

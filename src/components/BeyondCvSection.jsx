@@ -61,8 +61,8 @@ function AppGlyph({index,className='bcv-app-glyph'}){
 
 export default memo(function BeyondCvSection(){
  const deskScene=useRef(null),deskHost=useRef(null);
- const root=useRef(null),screenRef=useRef(null),appRefs=useRef([]),sound=useRef(null),toastTimer=useRef(0),launchTimer=useRef(0),closeTimer=useRef(0),volTimer=useRef(0),wakeTimer=useRef(0),wakeRun=useRef(null),wakeOrigin=useRef(null),wakeBusy=useRef(false),wakeFocus=useRef(false);
- const [unlocked,setUnlocked]=useState(false),[launching,setLaunching]=useState(null),[closing,setClosing]=useState(null),[collection,setCollection]=useState(null),[toast,setToast]=useState('');
+ const root=useRef(null),screenRef=useRef(null),appRefs=useRef([]),iconOriginRef=useRef(null),sound=useRef(null),toastTimer=useRef(0),launchTimer=useRef(0),closeTimer=useRef(0),volTimer=useRef(0),wakeTimer=useRef(0),wakeRun=useRef(null),wakeOrigin=useRef(null),wakeBusy=useRef(false),wakeFocus=useRef(false);
+ const [unlocked,setUnlocked]=useState(false),[homeSettled,setHomeSettled]=useState(false),[launching,setLaunching]=useState(null),[closing,setClosing]=useState(null),[collection,setCollection]=useState(null),[toast,setToast]=useState('');
  const [wakePhase,setWakePhase]=useState('idle');
  const [glassesState,setGlassesState]=useState('idle'),[glassesOrigin,setGlassesOrigin]=useState(null),[warm,setWarm]=useState(false);
  const [volume,setVolume]=useState(0.7),[volumeHud,setVolumeHud]=useState(false);
@@ -132,6 +132,7 @@ export default memo(function BeyondCvSection(){
   setLaunching(null);
   setClosing(null);
   setCollection(null);
+  setHomeSettled(false);
   setUnlocked(false);
  };
 
@@ -141,15 +142,19 @@ export default memo(function BeyondCvSection(){
   sound.current?.play('select');
   clearTimeout(closeTimer.current);
   setClosing(null);
+  setHomeSettled(true);
   const node=triggerNode||appRefs.current[index];
-  appRefs.current[index]=node;
+  if(node&&!triggerNode?.closest('.bcv-os-dock'))appRefs.current[index]=node;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced&&screenRef.current&&node){
    const s=screenRef.current.getBoundingClientRect(),r=node.getBoundingClientRect();
-   setLaunching({index,x:r.left+r.width/2-s.left-s.width/2,y:r.top+r.height/2-s.top-s.height/2});
+   const origin={x:r.left+r.width/2-s.left-s.width/2,y:r.top+r.height/2-s.top-s.height/2};
+   iconOriginRef.current=origin;
+   setLaunching({index,...origin});
    clearTimeout(launchTimer.current);
    launchTimer.current=setTimeout(()=>{setCollection(index);setLaunching(null);},230);
   }else{
+   iconOriginRef.current=null;
    setCollection(index);
   }
  };
@@ -157,13 +162,17 @@ export default memo(function BeyondCvSection(){
  const closeApp=()=>{
   if(collection===null||closing)return;
   sound.current?.play('select');
-  const node=appRefs.current[collection];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduced&&screenRef.current&&node){
-   const s=screenRef.current.getBoundingClientRect(),r=node.getBoundingClientRect();
-   setClosing({x:r.left+r.width/2-s.left-s.width/2,y:r.top+r.height/2-s.top-s.height/2});
+  if(!reduced&&screenRef.current){
+   let origin=iconOriginRef.current;
+   const node=appRefs.current[collection];
+   if(!origin&&node&&node.isConnected){
+    const s=screenRef.current.getBoundingClientRect(),r=node.getBoundingClientRect();
+    origin={x:r.left+r.width/2-s.left-s.width/2,y:r.top+r.height/2-s.top-s.height/2};
+   }
+   setClosing(origin||{x:0,y:0});
    clearTimeout(closeTimer.current);
-   closeTimer.current=setTimeout(()=>{setCollection(null);setClosing(null);},230);
+   closeTimer.current=setTimeout(()=>{setCollection(null);setClosing(null);},310);
   }else{
    setCollection(null);
   }
@@ -171,7 +180,7 @@ export default memo(function BeyondCvSection(){
 
  const timeLabel=clock.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 
- return <section id="beyond-cv" ref={root} className="bcv-ipad-section" data-sleeping={!unlocked} data-waking={wakePhase} data-app-open={collection!==null} aria-labelledby="beyond-cv-title">
+ return <section id="beyond-cv" ref={root} className="bcv-ipad-section" data-sleeping={!unlocked} data-waking={wakePhase} data-app-open={collection!==null} data-app-closing={closing!==null} aria-labelledby="beyond-cv-title">
   <div ref={deskHost} className="bcv-desk-3d-host" aria-hidden="true"/>
   {!unlocked&&<div className="bcv-sleep-journal-wallpaper" aria-hidden="true"><PerspectiveScene wallpaper/></div>}
   <div className="bcv-section-header"><span className="section-label">BEYOND THE CV</span></div>
@@ -262,24 +271,7 @@ export default memo(function BeyondCvSection(){
          </div>
         </div>
 
-        {collection!==null?(
-         <BeyondIpadAppView
-          index={collection}
-          book={bookFor(collection)}
-          trailIndex={trailIndex}
-          setTrailIndex={setTrailIndex}
-          musicIndex={musicIndex}
-          setMusicIndex={setMusicIndex}
-          movieIndex={movieIndex}
-          setMovieIndex={setMovieIndex}
-          gameIndex={gameIndex}
-          setGameIndex={setGameIndex}
-          volume={volume}
-          closingStyle={closing?{'--close-x':`${closing.x}px`,'--close-y':`${closing.y}px`}:null}
-          onHome={closeApp}
-         />
-        ):(
-         <div className="bcv-homescreen">
+        <div className={`bcv-homescreen${closing?' is-returning':''}${homeSettled?' is-settled':''}`} aria-hidden={(collection!==null&&!closing)||Boolean(closing)||undefined} style={collection!==null&&!closing?{display:'none'}:undefined}>
           <div className="bcv-home-grid">
            <h2 id="beyond-cv-title" className="sr-only">Beyond the CV</h2>
            <IpadSmartStack onOpen={openCollection}/>
@@ -314,6 +306,22 @@ export default memo(function BeyondCvSection(){
            </nav>
           </div>
          </div>
+        {collection!==null&&(
+         <BeyondIpadAppView
+          index={collection}
+          book={bookFor(collection)}
+          trailIndex={trailIndex}
+          setTrailIndex={setTrailIndex}
+          musicIndex={musicIndex}
+          setMusicIndex={setMusicIndex}
+          movieIndex={movieIndex}
+          setMovieIndex={setMovieIndex}
+          gameIndex={gameIndex}
+          setGameIndex={setGameIndex}
+          volume={volume}
+          closingStyle={closing?{'--close-x':`${closing.x}px`,'--close-y':`${closing.y}px`}:null}
+          onHome={closeApp}
+         />
         )}
 
         {launching&&<div className={`bcv-app-launch-zoom bcv-app-icon-${appMeta[launching.index].cls}`} style={{'--launch-x':`${launching.x}px`,'--launch-y':`${launching.y}px`}} aria-hidden="true"><AppGlyph index={launching.index}/></div>}
